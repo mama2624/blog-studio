@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>블로그 작업 현황 · 2026-11-29</title>
+<meta name="description" content="블로그 10곳·제미나이 스킬 5곳·정기 작업·확인 대기 항목을 한 화면에 정리한 작업 현황판 (기준 2026-11-29, 작업실 v2.5.3)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#f6f3ef; --card:#ffffff; --ink:#22201d; --ink-2:#5b554e; --ink-3:#8d857c;
+  --line:#e6e0d8; --accent:#e8603c; --accent-2:#b8452a; --accent-soft:#fdefe9;
+  --green:#1f7a5c; --green-soft:#e8f4ee; --blue:#3f63a8; --blue-soft:#edf1f9;
+  --gold:#c2872a; --gold-soft:#fdf4e4; --gray-soft:#f1eee9;
+  --radius:16px; --shadow:0 1px 2px rgba(34,32,29,.05), 0 8px 24px rgba(34,32,29,.05);
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",system-ui,-apple-system,sans-serif;
+  font-size:16px; line-height:1.62; -webkit-text-size-adjust:100%;
+}
+a{color:var(--accent-2);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3,h4{margin:0;line-height:1.34;letter-spacing:-.01em}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:40;background:rgba(246,243,239,.93);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:62px;padding:8px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand-mark{font-size:22px}
+.brand strong{display:block;font-size:16px;letter-spacing:-.01em}
+.brand span{display:block;font-size:11.5px;color:var(--ink-3)}
+.top-right{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{font-size:11.5px;padding:4px 10px;border-radius:999px;background:#eee7de;color:var(--ink-2);white-space:nowrap}
+.chip.on{background:var(--green-soft);color:var(--green);font-weight:600}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:12.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:#d6cec3;text-decoration:none}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.primary:hover{background:var(--accent-2);border-color:var(--accent-2)}
+
+/* hero */
+.hero{padding:30px 0 4px}
+.hero h1{font-size:31px;letter-spacing:-.025em}
+.hero .lead{margin:10px 0 0;font-size:15px;color:var(--ink-2);max-width:800px}
+.meta{display:flex;gap:7px;flex-wrap:wrap;margin-top:14px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:20px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow)}
+.stat .k{font-size:12px;font-weight:700;color:var(--ink-3)}
+.stat .v{font-size:26px;font-weight:800;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
+.stat .v small{font-size:12.5px;font-weight:600;color:var(--ink-2);letter-spacing:0}
+.stat .n{font-size:12px;color:var(--ink-3);margin-top:6px;line-height:1.5}
+
+/* blocks */
+section.block{margin-top:34px}
+.block-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.block-head h2{font-size:19px}
+.block-head .cnt{font-size:12px;font-weight:700;color:var(--accent-2);background:var(--accent-soft);border-radius:999px;padding:2px 9px}
+.block-head p{margin:2px 0 0;font-size:12.5px;color:var(--ink-3);flex:1 1 100%;line-height:1.55}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+
+/* quick links */
+.ql-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}
+.ql{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 14px;box-shadow:var(--shadow);transition:.15s}
+.ql:hover{border-color:#d6cec3;transform:translateY(-1px);text-decoration:none}
+.ql .ico{font-size:19px;line-height:1.25}
+.ql b{display:block;font-size:14px;color:var(--ink)}
+.ql small{display:block;font-size:11.5px;color:var(--ink-3);margin-top:3px;word-break:break-all;line-height:1.45}
+
+/* table */
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:640px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:#faf7f2;font-size:12px;color:var(--ink-2);font-weight:700;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+td.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+td .pf{display:block;color:var(--ink-3);font-size:11.5px;margin-top:2px}
+td .note{display:block;color:var(--ink-3);font-size:11.5px;margin-top:2px}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.pill.progress{background:var(--blue-soft);color:var(--blue)}
+.pill.wait{background:var(--gold-soft);color:#8a5c10}
+.pill.done{background:var(--green-soft);color:var(--green)}
+.pill.paused{background:var(--gray-soft);color:#6f675e}
+.tbl-note{padding:11px 14px;font-size:12px;color:var(--ink-3);background:#faf7f2;border-top:1px solid var(--line);line-height:1.6}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+.skill{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:15px 16px;box-shadow:var(--shadow)}
+.skill h4{font-size:14.5px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.skill .ver{font-size:10.5px;font-weight:700;color:var(--green);background:var(--green-soft);padding:2px 7px;border-radius:999px;letter-spacing:0}
+.skill .ver.alt{color:#8a5c10;background:var(--gold-soft)}
+.skill dl{margin:9px 0 0;display:grid;grid-template-columns:auto 1fr;gap:3px 10px;font-size:12px}
+.skill dt{color:var(--ink-3);white-space:nowrap}
+.skill dd{margin:0;color:var(--ink-2);word-break:break-all}
+.skill .ok{display:block;margin-top:9px;font-size:12px;color:var(--green);line-height:1.5}
+.skill .warn{display:block;margin-top:9px;font-size:12px;color:#8a5c10;line-height:1.5}
+
+/* filters */
+.filters{position:sticky;top:62px;z-index:30;background:rgba(246,243,239,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0;margin-top:34px}
+.filters-in{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tab{font:inherit;font-size:13px;font-weight:600;color:var(--ink-2);background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.tab:hover{border-color:#d6cec3}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.tab .c{font-size:11px;opacity:.72;margin-left:4px;font-variant-numeric:tabular-nums}
+.search{position:relative;margin-left:auto}
+.search .mag{position:absolute;left:11px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.55;pointer-events:none}
+.search input{width:215px;font:inherit;font-size:13px;padding:8px 12px 8px 31px;border-radius:999px;border:1.5px solid var(--line);background:#fff;outline:none}
+.search input:focus{border-color:var(--accent)}
+.count{font-size:12px;color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* groups & items */
+.group{margin-top:20px}
+.group-head{display:flex;align-items:center;gap:9px;margin:0 0 8px 2px;flex-wrap:wrap}
+.group-head h3{font-size:15.5px}
+.group-head .gcnt{font-size:11.5px;font-weight:700;color:var(--ink-2);background:#eee7de;border-radius:999px;padding:2px 8px;font-variant-numeric:tabular-nums}
+.group-head .ghint{font-size:11.5px;color:var(--ink-3)}
+.item{display:flex;gap:14px;align-items:flex-start;padding:14px 16px;border-top:1px solid var(--line);flex-wrap:wrap}
+.item:first-child{border-top:0}
+.when{flex:0 0 96px;width:96px;font-variant-numeric:tabular-nums}
+.when b{display:block;font-size:14px;letter-spacing:-.01em}
+.when span{display:block;font-size:11px;color:var(--ink-3);margin-top:2px;line-height:1.4}
+.item .body{flex:1 1 300px;min-width:0}
+.item h4{font-size:14.5px}
+.item p{margin:4px 0 0;font-size:12.8px;color:var(--ink-2);line-height:1.56}
+.tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:7px}
+.tag{font-size:10.5px;color:var(--ink-2);background:#f3efe9;border-radius:6px;padding:2px 7px;white-space:nowrap}
+.tag.hard{background:var(--accent-soft);color:var(--accent-2)}
+.badge{flex:0 0 auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;margin-left:auto}
+.badge.progress{background:var(--blue-soft);color:var(--blue)}
+.badge.wait{background:var(--gold-soft);color:#8a5c10}
+.badge.done{background:var(--green-soft);color:var(--green)}
+.badge.paused{background:var(--gray-soft);color:#6f675e}
+.empty{padding:36px 16px;text-align:center;color:var(--ink-3);font-size:13.5px}
+
+/* footer */
+footer{margin:42px 0 64px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--ink-3);line-height:1.6}
+footer strong{color:var(--ink-2)}
+footer ul{margin:8px 0 0;padding-left:18px}
+footer li{margin:3px 0}
+
+/* responsive */
+@media (max-width:980px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .ql-grid{grid-template-columns:repeat(2,1fr)}
+  .skills{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .wrap{padding:0 14px}
+  .hero{padding-top:22px}
+  .hero h1{font-size:23px}
+  .hero .lead{font-size:14px}
+  .stats{gap:8px}
+  .stat{padding:12px 13px}
+  .stat .v{font-size:21px}
+  .ql-grid{gap:8px}
+  .ql{padding:11px 12px}
+  .filters{position:static;margin-top:26px}
+  .filters-in{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}
+  .search{margin-left:0;flex:1 1 100%;order:9}
+  .search input{width:100%}
+  .count{order:10}
+  .item{gap:6px;padding:13px 14px}
+  .when{flex:1 1 100%;width:auto;display:flex;gap:8px;align-items:baseline}
+  .when span{margin:0}
+  .badge{margin-left:0}
+  .brand span{display:none}
+  .top-right .chip{display:none}
+}
+@media print{
+  body{background:#fff}
+  .topbar,.filters{position:static;background:#fff;backdrop-filter:none}
+  .btn,.search{display:none}
+  .card,.stat,.ql,.skill{box-shadow:none}
+  .item{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">📊</span>
+      <div>
+        <strong>블로그 작업 현황</strong>
+        <span>작업실 v2.5.3 · 2026-11-29 기준</span>
+      </div>
+    </div>
+    <div class="top-right">
+      <span class="chip on">마지막 업데이트 2026-11-29 07:55 KST</span>
+      <a class="btn" href="#board">작업 항목 보기</a>
+      <a class="btn primary" href="https://mama2624.github.io/blog-studio/">작업실 열기 ↗</a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>블로그 작업 현황판</h1>
+    <p class="lead">블로그 10곳과 제미나이 스킬 5곳, 정기 작업 29건, 확인·결정 대기 항목을 한 화면에 모았습니다. 위쪽은 지금 상태 요약, 아래쪽은 상태별 작업 목록입니다.</p>
+    <div class="meta">
+      <span class="chip">글 4,936편 · 11-27 21:09 수집</span>
+      <span class="chip">스킬 4종 · 5곳 v2.5.3</span>
+      <span class="chip">정기 작업 활성 13 · 정지 16</span>
+      <span class="chip">확인·결정 대기 13</span>
+    </div>
+  </section>
+
+  <section class="stats" aria-label="요약">
+    <div class="stat">
+      <div class="k">블로그 10곳 글</div>
+      <div class="v">4,936<small>편</small></div>
+      <div class="n">네이버 4곳 3,834 · 구글 블로거 5 · 티스토리 1,097</div>
+    </div>
+    <div class="stat">
+      <div class="k">제미나이 스킬</div>
+      <div class="v">5<small>곳</small></div>
+      <div class="n">4종 · v2.5.3 동기화 완료 · 긍정예찬 전용젬 11-28 재구성</div>
+    </div>
+    <div class="stat">
+      <div class="k">정기 작업</div>
+      <div class="v">13 / 16</div>
+      <div class="n">활성 13건 · 일시정지 16건 (고정 제외 2건 별도)</div>
+    </div>
+    <div class="stat">
+      <div class="k">결정·확인 대기</div>
+      <div class="v">13<small>건</small></div>
+      <div class="n">그중 11-30에 확인할 것 1건(서치콘솔), 마감 있는 것 5건</div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="ql-h">
+    <div class="block-head">
+      <h2 id="ql-h">🔗 바로가기</h2>
+      <p>작업실·정본 규칙·사이트 4곳·유튜브 비서 시트. 모두 새 탭에서 열립니다.</p>
+    </div>
+    <div class="ql-grid">
+      <a class="ql" href="https://mama2624.github.io/blog-studio/" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">✍️</span>
+        <span><b>작업실</b><small>mama2624.github.io/blog-studio</small></span>
+      </a>
+      <a class="ql" href="https://github.com/mama2624/blog-studio/blob/main/_BIBLE.md" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📘</span>
+        <span><b>정본 규칙 _BIBLE.md</b><small>github.com/mama2624/blog-studio</small></span>
+      </a>
+      <a class="ql" href="https://www.gold-queen.com/" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🌐</span>
+        <span><b>www — 영문 블로거</b><small>www.gold-queen.com</small></span>
+      </a>
+      <a class="ql" href="https://sub.gold-queen.com/" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">📰</span>
+        <span><b>sub — 부자닷컴</b><small>sub.gold-queen.com</small></span>
+      </a>
+      <a class="ql" href="https://saju.gold-queen.com/" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🌙</span>
+        <span><b>달빛 한 스푼</b><small>saju.gold-queen.com</small></span>
+      </a>
+      <a class="ql" href="https://link.gold-queen.com/" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🔗</span>
+        <span><b>골드퀸 허브</b><small>link.gold-queen.com</small></span>
+      </a>
+      <a class="ql" href="https://docs.google.com/spreadsheets/d/1f5jHrm8o2xwYOu6IYp5IqT-AYcmmDEklO4qdCvT7iYI/edit" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">🎬</span>
+        <span><b>0원 유튜브 떡상 비서</b><small>Google 시트 · 로그인 필요</small></span>
+      </a>
+      <a class="ql" href="https://github.com/mama2624/blog-studio" target="_blank" rel="noopener">
+        <span class="ico" aria-hidden="true">⌨️</span>
+        <span><b>blog-studio 저장소</b><small>커밋·판본 이력 (README)</small></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="blog-h">
+    <div class="block-head">
+      <h2 id="blog-h">📚 블로그 &amp; 제미나이 스킬</h2>
+      <span class="cnt">10곳 · 5곳</span>
+      <p>글 수와 최근 발행일은 2026-11-27 21:09 수집 글목록 기준입니다. 그 뒤 11-28에 9편(생활픽스 2 · 행복한긍정씨 3 · 긍정예찬 4)이 더 올라갔습니다.</p>
+    </div>
+    <div class="card">
+      <div class="tbl-wrap">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">블로그 10곳 현황</caption>
+          <thead>
+            <tr><th scope="col">블로그</th><th scope="col">플랫폼</th><th scope="col">글 수</th><th scope="col">최근 발행</th><th scope="col">상태</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>생활픽스</b></td>
+              <td>네이버<span class="pf">패션·미용·연예·살림</span></td>
+              <td class="num">1,052</td><td class="num">11-27</td>
+              <td><span class="pill progress">운영 중</span></td>
+            </tr>
+            <tr>
+              <td><b>행복한긍정씨</b></td>
+              <td>네이버<span class="pf">경제·복지·보험·부동산</span></td>
+              <td class="num">1,463</td><td class="num">11-27</td>
+              <td><span class="pill progress">운영 중</span></td>
+            </tr>
+            <tr>
+              <td><b>긍정예찬</b></td>
+              <td>네이버<span class="pf">여행·식단·식재료·생활건강</span></td>
+              <td class="num">996</td><td class="num">11-27</td>
+              <td><span class="pill progress">운영 중</span></td>
+            </tr>
+            <tr>
+              <td><b>긍정사랑</b></td>
+              <td>네이버<span class="pf">질병·증상·의학</span></td>
+              <td class="num">323</td><td class="num">11-16</td>
+              <td><span class="pill wait">보호조치 해제 대기</span></td>
+            </tr>
+            <tr>
+              <td><b>부자닷컴</b></td>
+              <td>구글 블로거 (sub)<span class="pf">한국어 · 티스토리 광고 제한 대체</span></td>
+              <td class="num">4</td><td class="num">11-27</td>
+              <td><span class="pill progress">운영 중</span></td>
+            </tr>
+            <tr>
+              <td><b>Daily Health &amp; Pain Guide</b></td>
+              <td>구글 블로거 (www)<span class="pf">영문 · 긍정사랑 글 변환판</span></td>
+              <td class="num">1</td><td class="num">11-15</td>
+              <td><span class="pill progress">운영 중</span><span class="note">21:00 점검은 진진 이관</span></td>
+            </tr>
+            <tr>
+              <td><b>긍정뿜뿜</b></td>
+              <td>티스토리<span class="pf">blog-gold-queen</span></td>
+              <td class="num">839</td><td class="num">11-13</td>
+              <td><span class="pill progress">운영 중</span><span class="note">최근 발행 뜸함</span></td>
+            </tr>
+            <tr>
+              <td><b>InsureWise</b></td>
+              <td>티스토리<span class="pf">in-gold-queen</span></td>
+              <td class="num">257</td><td class="num">08-15</td>
+              <td><span class="pill paused">휴면</span></td>
+            </tr>
+            <tr>
+              <td><b>행복의 발견</b></td>
+              <td>티스토리<span class="pf">travel-gold-queen</span></td>
+              <td class="num">0</td><td class="num">—</td>
+              <td><span class="pill paused">글 없음</span></td>
+            </tr>
+            <tr>
+              <td><b>gold_queen</b></td>
+              <td>티스토리<span class="pf">taste-gold-queen</span></td>
+              <td class="num">1</td><td class="num">2024-03-10</td>
+              <td><span class="pill paused">점검 제외</span><span class="note">진진 동의</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="tbl-note">
+        네이버 4곳은 하루 09·12·15·18시 슬롯으로 발행하고, 원고는 제미나이 스킬 2곳에서 뽑습니다. 긍정사랑은 11-16 이후 발행이 없고, 이웃소통·서이추에서도 빠져 있습니다. 지식iN은 영구 제외입니다.
+      </div>
+    </div>
+
+    <div class="block-head" style="margin-top:18px">
+      <h3 style="font-size:15.5px">🧩 제미나이 스킬 5곳</h3>
+      <span class="cnt" style="font-size:11.5px">4종 · 사본 포함 5곳</span>
+      <p>지침 글자 수와 sha256은 저장 후 브라우저를 완전히 새로고침하고 스킬에 다시 들어가 대조한 값입니다.</p>
+    </div>
+    <div class="skills">
+      <div class="skill">
+        <h4>올인원-슈퍼-젬-v3-3 <span class="ver">v2.5.3</span></h4>
+        <dl>
+          <dt>역할</dt><dd>4대 블로그 원고·숏폼·스레드·카드뉴스·이미지 프롬프트 (원본)</dd>
+          <dt>지침</dt><dd>10,557자 · 22,162 bytes</dd>
+          <dt>sha256</dt><dd>ee77c6e8…</dd>
+        </dl>
+        <span class="ok">✅ 11-28 저장 → 새로고침·재진입 대조에서 정본과 글자 단위 일치 · 실채팅 실테스트 통과</span>
+      </div>
+      <div class="skill">
+        <h4>올인원-슈퍼-젬-v3-3-062624-원본-복제 <span class="ver">v2.5.3</span></h4>
+        <dl>
+          <dt>역할</dt><dd>원본의 사본 (두 번째 줄만 사본 문구)</dd>
+          <dt>지침</dt><dd>10,587자 · 22,204 bytes</dd>
+          <dt>sha256</dt><dd>94d5c82b…</dd>
+        </dl>
+        <span class="warn">✅ 대조 완료 · ⚠️ 첨부에 옛 지식 파일(v2.4.3)이 남아 있음 — 모델에 전달되진 않지만 교체 권장</span>
+      </div>
+      <div class="skill">
+        <h4>긍정예찬-질환-증상-검사-전용젬 <span class="ver">11-28 재구성</span></h4>
+        <dl>
+          <dt>역할</dt><dd>긍정예찬 전용 — 증상 → 어떤 검사 → 내 상황이면 무엇부터</dd>
+          <dt>지침</dt><dd>10,908자 · 112줄</dd>
+          <dt>sha256</dt><dd>6bf572f4…</dd>
+        </dl>
+        <span class="ok">✅ 덧붙임 블록을 걷어내고 통째 재구성 · 새로고침 대조 일치 · 실채팅 제목 6종+🏆 통과</span>
+      </div>
+      <div class="skill">
+        <h4>실시간-키워드-제목-발굴-젬 <span class="ver">v2.5.3</span></h4>
+        <dl>
+          <dt>역할</dt><dd>키워드·제목만 뽑는 리서처 (원고 없음) — 원본</dd>
+          <dt>지침</dt><dd>8,675자 · 17,691 bytes</dd>
+          <dt>sha256</dt><dd>86b9e33c…</dd>
+        </dl>
+        <span class="ok">✅ 11-29 01:05 대조 일치 · 같은 날 공식 1차 소스 3갈래(나라일터·잡알리오 / 정책브리핑·보조금24 / 청약홈) 추가</span>
+      </div>
+      <div class="skill">
+        <h4>실시간-키워드-제목-발굴-젬 — 사본 <span class="ver">v2.5.3</span></h4>
+        <dl>
+          <dt>역할</dt><dd>위 스킬의 사본 (첫 줄만 사본 문구)</dd>
+          <dt>지침</dt><dd>8,657자 · 17,644 bytes</dd>
+          <dt>sha256</dt><dd>cf827cc3…</dd>
+        </dl>
+        <span class="ok">✅ 11-29 01:05 대조 일치</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="filters" id="board">
+    <div class="wrap" style="padding:0">
+      <div class="filters-in" role="group" aria-label="상태 필터">
+        <button class="tab" type="button" data-state="all" aria-selected="true">전체<span class="c" data-count="all">0</span></button>
+        <button class="tab" type="button" data-state="progress" aria-selected="false">진행 중<span class="c" data-count="progress">0</span></button>
+        <button class="tab" type="button" data-state="wait" aria-selected="false">대기·확인 필요<span class="c" data-count="wait">0</span></button>
+        <button class="tab" type="button" data-state="done" aria-selected="false">완료<span class="c" data-count="done">0</span></button>
+        <button class="tab" type="button" data-state="paused" aria-selected="false">일시정지<span class="c" data-count="paused">0</span></button>
+        <label class="search">
+          <span class="mag" aria-hidden="true">🔎</span>
+          <input type="search" id="q" placeholder="키워드로 찾기 (예: 서치콘솔, 젬, 설문)" aria-label="작업 검색">
+        </label>
+        <span class="count" id="shown" aria-live="polite">0개 표시</span>
+      </div>
+    </div>
+  </div>
+
+  <section class="block" aria-labelledby="active-h" style="margin-top:26px">
+    <div class="block-head">
+      <h2 id="active-h">🔁 정기 작업 — 활성</h2>
+      <span class="cnt">13건</span>
+      <p>예약이 살아 있어 정해진 시각에 실제로 도는 작업입니다. 시각은 한국 시간(KST)입니다.</p>
+    </div>
+    <div class="card" id="g-active">
+      <article class="item" data-state="progress">
+        <div class="when"><b>07:00</b><span>매일 · lead 10분</span></div>
+        <div class="body">
+          <h4>☀️ 아침 브리핑</h4>
+          <p>4대 블로그 80선 리포트와 뉴스·날씨·중복 배제 목록을 한 번에 정리합니다.</p>
+          <div class="tags"><span class="tag">블로그</span><span class="tag">메일 발송</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>09:00</b><span>12:30 · 15:30</span></div>
+        <div class="body">
+          <h4>💬 네이버 이웃소통·답글</h4>
+          <p>하루 3회, 회차마다 1개 계정만 로그인해 이웃 새글 댓글과 내 글 답글을 처리합니다. 긍정사랑은 빠져 있습니다.</p>
+          <div class="tags"><span class="tag">네이버 3계정</span><span class="tag">댓글·답글</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>10:30</b><span>매일</span></div>
+        <div class="body">
+          <h4>🎁 체험단 모니터링·발표 확인</h4>
+          <p>레뷰·리뷰노트 발표 결과를 확인하고 배송형 생활용품 위주로 신규 공고를 신청합니다.</p>
+          <div class="tags"><span class="tag">레뷰</span><span class="tag">리뷰노트</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>11:00</b><span>화·금</span></div>
+        <div class="body">
+          <h4>🎁 공공기관 설문 탐색·접수</h4>
+          <p>무인증으로 참여할 수 있는 공공기관 설문을 찾아 접수합니다.</p>
+          <div class="tags"><span class="tag">주간 2회</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>11:30</b><span>월·목</span></div>
+        <div class="body">
+          <h4>🎁 0원 샘플·무TM·추가 체험단</h4>
+          <p>0원 샘플과 무TM 이벤트, 새로 열린 체험단을 주 2회 훑습니다.</p>
+          <div class="tags"><span class="tag">주간 2회</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>13:00</b><span>19:00</span></div>
+        <div class="body">
+          <h4>📌 보류·미결정 작업 확인</h4>
+          <p>대화하다 멈춘 일을 하루 두 번, 1~2개씩 짚어 확인합니다.</p>
+          <div class="tags"><span class="tag">결정 유도</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>14:00</b><span>17:00</span></div>
+        <div class="body">
+          <h4>🤝 네이버 서로이웃 신청</h4>
+          <p>계정별로 서이추를 신청하고 결과만 짧게 보고합니다. 긍정사랑은 보호조치 해체 전까지 제외입니다.</p>
+          <div class="tags"><span class="tag">네이버 3계정</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>16:00</b><span>매일</span></div>
+        <div class="body">
+          <h4>☕ 네이버 카페 30819883 최신 분석</h4>
+          <p>새 글을 훑어 바로 적용할 점만 골라 보고합니다.</p>
+          <div class="tags"><span class="tag">카페</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>17:30</b><span>매일</span></div>
+        <div class="body">
+          <h4>👀 알파남(@alphamale__2025) 체크</h4>
+          <p>하루 1회 새 글을 확인해 글감과 구조를 뽑습니다.</p>
+          <div class="tags"><span class="tag">벤치마크</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>18:00</b><span>매일</span></div>
+        <div class="body">
+          <h4>👀 @salesking_onal 새 글·무료 자료</h4>
+          <p>새 글과 무료 배포 자료를 확인합니다.</p>
+          <div class="tags"><span class="tag">벤치마크</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>20:30</b><span>매일</span></div>
+        <div class="body">
+          <h4>💎 젬 내부링크 갱신·숏폼거리 추천</h4>
+          <p>글목록과 Drive 경량본을 새로 만들고, 서치콘솔 boost 목록도 함께 갱신합니다.</p>
+          <div class="tags"><span class="tag">내부링크</span><span class="tag">경량본</span><span class="tag">boost</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>11-30 14:00</b><span>1회</span></div>
+        <div class="body">
+          <h4>🔍 서치콘솔 리디렉션 재검증 결과 확인</h4>
+          <p>11-28에 시작한 gold-queen.com 리디렉션 오류 4건 재검증의 통과·실패와 대표 글 2건 색인 여부를 봅니다.</p>
+          <div class="tags"><span class="tag">검색</span><span class="tag hard">결과 대기</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+      <article class="item" data-state="progress">
+        <div class="when"><b>2027-01-01 00:05</b><span>1회</span></div>
+        <div class="body">
+          <h4>🌙 달빛 한 스푼 2027 토정비결 1순위 배치</h4>
+          <p>새해 첫 화면에 토정비결 메뉴를 맨 앞으로 올립니다.</p>
+          <div class="tags"><span class="tag">사이트</span></div>
+        </div>
+        <span class="badge progress">활성</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="paused-h">
+    <div class="block-head">
+      <h2 id="paused-h">⏸ 일시정지·고정 제외</h2>
+      <span class="cnt">18건</span>
+      <p>예약이 멈춰 있거나 아예 하지 않기로 정한 작업입니다. 다시 시작할 시점은 지시가 있을 때입니다.</p>
+    </div>
+    <div class="card" id="g-paused">
+      <article class="item" data-state="paused">
+        <div class="when"><b>21:30</b><span>매일</span></div>
+        <div class="body">
+          <h4>🧵 스레드 맞춤 글 전날 예약 배달</h4>
+          <p>11-24 “스레드도 당분간 보류”로 멈췄습니다. 11-25분 5종도 보내지 않았습니다.</p>
+          <div class="tags"><span class="tag hard">11-24 지시</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>15:00</b><span>매일</span></div>
+        <div class="body">
+          <h4>🔑 @naeo.kr 황금 키워드 대조</h4>
+          <p>11-24 “키워드 찾는 거는 당분간 중지, 진진에게도 전달”로 멈췄습니다. 진진 쪽 키워드 작업 2건도 함께 멈춘 상태입니다.</p>
+          <div class="tags"><span class="tag hard">11-24 지시</span><span class="tag">20일차까지 완료</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>21:00</b><span>매일</span></div>
+        <div class="body">
+          <h4>🌐 영문 블로그 정기 점검</h4>
+          <p>11-18 역할 분담으로 진진 쪽으로 넘겼습니다. 우리 예약만 멈춰 있습니다.</p>
+          <div class="tags"><span class="tag">이관</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>확인 작업</span></div>
+        <div class="body">
+          <h4>🔍 전체 블로그 검색엔진 색인 확인</h4>
+          <p>10곳 색인 상태를 한 번에 보는 점검입니다. 서치콘솔 재검증이 끝난 뒤 다시 볼 후보입니다.</p>
+          <div class="tags"><span class="tag">검색</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>매일</span></div>
+        <div class="body">
+          <h4>💰 네이버페이 출석·무료체험단</h4>
+          <p>11-18 mama2624 계정 잠금 이후 멈춰 있습니다.</p>
+          <div class="tags"><span class="tag">네이버</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>안내형</span></div>
+        <div class="body">
+          <h4>🌐 구글 블로거 광고·서브도메인 이어서 안내</h4>
+          <p>블로거 설정을 이어서 안내하던 1회성 예약입니다.</p>
+          <div class="tags"><span class="tag">사이트</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>공고 확인</span></div>
+        <div class="body">
+          <h4>🛍️ G마켓 큐레이터 앰버서더 공고 확인</h4>
+          <p>공고는 11-25 확인을 마쳤습니다. 지원 여부는 아래 ‘확인·결정 대기’에 있습니다.</p>
+          <div class="tags"><span class="tag">G마켓</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>1회성</span></div>
+        <div class="body">
+          <h4>🛍️ 네이버 크리에이터샵 오픈 크루 마감 리마인드</h4>
+          <p>11-19 신청을 마쳐 리마인드가 필요 없어졌습니다.</p>
+          <div class="tags"><span class="tag">네이버</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>1회성</span></div>
+        <div class="body">
+          <h4>👟 나이키 보메로 플러스 저녁 8시 안내</h4>
+          <p>지난 안내 1회로 끝난 예약입니다.</p>
+          <div class="tags"><span class="tag">안내</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>배송</span></div>
+        <div class="body">
+          <h4>💧 제주퓨어워터 배송 확인</h4>
+          <p>배송이 끝나 확인 예약을 내렸습니다.</p>
+          <div class="tags"><span class="tag">택배</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>배송</span></div>
+        <div class="body">
+          <h4>💧 제주퓨어워터 운송장·도착 확인</h4>
+          <p>같은 건으로 함께 내렸습니다.</p>
+          <div class="tags"><span class="tag">택배</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>30분 간격</span></div>
+        <div class="body">
+          <h4>💧 제주퓨어워터 배송완료 확인 (조건 감시)</h4>
+          <p>운송장 상태를 보던 조건 감시 예약입니다. 배송완료로 멈췄습니다.</p>
+          <div class="tags"><span class="tag">택배</span><span class="tag">check.sh</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>—</b><span>24시간</span></div>
+        <div class="body">
+          <h4>📊 화재안심보험 스레드 24시간 인사이트</h4>
+          <p>스레드 1건의 24시간 성과를 보던 1회성 예약입니다.</p>
+          <div class="tags"><span class="tag">스레드</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>06:00</b><span>지난 1회</span></div>
+        <div class="body">
+          <h4>⏰ 11-16 기상 알림</h4>
+          <p>날짜가 지난 1회성 알림입니다.</p>
+          <div class="tags"><span class="tag">알림</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>12:15</b><span>발행</span></div>
+        <div class="body">
+          <h4>🧵 스레드 2번 계정 발행</h4>
+          <p>스레드 정기 중지에 묶여 멈췄습니다.</p>
+          <div class="tags"><span class="tag">스레드</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>08:15</b><span>발행</span></div>
+        <div class="body">
+          <h4>🧵 스레드 3번 계정 발행</h4>
+          <p>같은 이유로 멈춰 있습니다.</p>
+          <div class="tags"><span class="tag">스레드</span></div>
+        </div>
+        <span class="badge paused">정지</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>⛔</b><span>영구</span></div>
+        <div class="body">
+          <h4>지식iN 작업 영구 제외</h4>
+          <p>11-18 “앞으로 지식인 작업 하지마”. 계정 잠금과 답변 6건 삭제 직후의 지시라 정기 목록에서도 뺐습니다.</p>
+          <div class="tags"><span class="tag hard">영구 제외</span></div>
+        </div>
+        <span class="badge paused">제외</span>
+      </article>
+      <article class="item" data-state="paused">
+        <div class="when"><b>⛔</b><span>해제 전까지</span></div>
+        <div class="body">
+          <h4>긍정사랑 이웃소통·서이추 제외</h4>
+          <p>보호조치가 풀릴 때까지 긍정사랑 계정은 소통·서이추에서 빼 둡니다.</p>
+          <div class="tags"><span class="tag hard">보호조치</span></div>
+        </div>
+        <span class="badge paused">제외</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="wait-h">
+    <div class="block-head">
+      <h2 id="wait-h">📌 확인·결정 대기</h2>
+      <span class="cnt">13건</span>
+      <p>지연님 결정이나 본인 확인이 있어야 다음으로 넘어가는 항목입니다. 마감이 있는 것은 날짜를 함께 적었습니다.</p>
+    </div>
+    <div class="card" id="g-wait">
+      <article class="item" data-state="wait">
+        <div class="when"><b>11-30</b><span>결과 확인</span></div>
+        <div class="body">
+          <h4>서치콘솔 gold-queen.com 리디렉션 오류 4건</h4>
+          <p>11-28 08:15 구글이 재확인을 시작했고 며칠 걸린다고 안내했습니다. 같은 날 실시간 URL 테스트와 302→?m=1→200 실측은 정상이었습니다. 11-30 14:00에 통과·실패를 확인합니다.</p>
+          <div class="tags"><span class="tag">검색</span><span class="tag">WNC-10030260</span></div>
+        </div>
+        <span class="badge wait">확인 필요</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>≈12-27</b><span>Gmail 중단</span></div>
+        <div class="body">
+          <h4>보조 Google 계정 AI Pro 종료 — 백업·정리</h4>
+          <p>스토리지 20.38GB/15GB(36% 초과). 포토 백업과 Drive 업로드는 이미 멈췄고, Gmail 송·수신은 메일 문구대로면 ‘29일 후’(약 12-27) 중단입니다. 정리하거나 스토리지를 살지 정해야 합니다. 주 사용 계정은 정상입니다.</p>
+          <div class="tags"><span class="tag hard">결정 필요</span><span class="tag">스토리지</span></div>
+        </div>
+        <span class="badge wait">결정 대기</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>—</b><span>본인 확인</span></div>
+        <div class="body">
+          <h4>긍정사랑 네이버 보호조치 해제</h4>
+          <p>‘본인 확인하기’ 휴대폰 인증을 하면 풀린다고 안내했지만 실제로 했는지는 확인되지 않았습니다. 11-16 이후 발행 0편이 이 건에 묶여 있습니다.</p>
+          <div class="tags"><span class="tag hard">본인 인증</span><span class="tag">긍정사랑</span></div>
+        </div>
+        <span class="badge wait">확인 필요</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>—</b><span>앱에서만</span></div>
+        <div class="body">
+          <h4>인스타 @mama062624 광고 제한 이의신청</h4>
+          <p>11-26 통지 뒤 추가 통지는 없습니다. 인스타 앱 ‘계정 품질’ 화면에서만 이의신청할 수 있습니다.</p>
+          <div class="tags"><span class="tag hard">앱 작업</span><span class="tag">인스타</span></div>
+        </div>
+        <span class="badge wait">결정 대기</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>~12-09</b><span>마감</span></div>
+        <div class="body">
+          <h4>G마켓 쇼핑 앰버서더 지원</h4>
+          <p>식품·뷰티·리빙 각 20명, 2027년 1~3월, 월 활동비 30만 원+판매 수수료. 의류·속옷 카테고리가 없어 무엇으로 낼지 골라야 합니다. 폼 제출 + 스토리 공유 + ‘참여 완료’ 댓글이 한 세트입니다.</p>
+          <div class="tags"><span class="tag hard">카테고리 선택</span><span class="tag">구글폼</span></div>
+        </div>
+        <span class="badge wait">결정 대기</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>12-04~12-16</b><span>마감</span></div>
+        <div class="body">
+          <h4>공공기관 설문 4건 — 참여 범위 선택</h4>
+          <p>경기도뉴스포털 ~12-04 · 중앙응급의료센터 ~12-04 · 국립중앙도서관 ~12-07 · 행안부 착한가격업소 ~12-16. 이전 건 평택시문화재단(~11-30)과 복권위원회(~12-04)도 남아 있습니다.</p>
+          <div class="tags"><span class="tag hard">4건 선택</span><span class="tag">마감 임박</span></div>
+        </div>
+        <span class="badge wait">결정 대기</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>—</b><span>발송 승인</span></div>
+        <div class="body">
+          <h4>숏폼 3종 네이트 메일 발송</h4>
+          <p>21.5초 무음 MP4 3편과 썸네일·검수표가 완성돼 Drive(14개·42.5MB)에 올라가 있습니다. 메일 발송만 승인을 기다립니다.</p>
+          <div class="tags"><span class="tag hard">발송 승인</span><span class="tag">숏폼</span></div>
+        </div>
+        <span class="badge wait">결정 대기</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>—</b><span>집필/발송</span></div>
+        <div class="body">
+          <h4>긍정예찬 검사비교 시리즈 글감 842줄</h4>
+          <p>글감 파일은 완성돼 있습니다. 집필로 갈지, 메일로 보낼지만 정하면 됩니다.</p>
+          <div class="tags"><span class="tag hard">집필 결정</span><span class="tag">글감</span></div>
+        </div>
+        <span class="badge wait">결정 대기</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>11-27 이후</b><span>갱신 멈춤</span></div>
+        <div class="body">
+          <h4>내 블로그 전체 글목록 갱신 복구</h4>
+          <p>최신본이 11-27 21:09(4,936편)에서 멈춰 11-28·11-29 파일이 없습니다. 내부링크와 경량본이 이 목록을 기준으로 도니 자동 갱신을 되살려야 합니다.</p>
+          <div class="tags"><span class="tag hard">복구 필요</span><span class="tag">내부링크</span></div>
+        </div>
+        <span class="badge wait">확인 필요</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>9일째</b><span>미확인</span></div>
+        <div class="body">
+          <h4>레뷰 심사 중 6건</h4>
+          <p>자체 로그인이 저장돼 있지 않고 캡차가 막아 심사 상태를 보지 못했습니다. 로그인 저장이나 직접 확인이 필요합니다.</p>
+          <div class="tags"><span class="tag hard">로그인 필요</span><span class="tag">레뷰</span></div>
+        </div>
+        <span class="badge wait">확인 필요</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>—</b><span>정리</span></div>
+        <div class="body">
+          <h4>복제 젬 첨부의 옛 지식 파일 교체</h4>
+          <p>모델에는 전달되지 않지만 v2.4.3 시절 지식 파일이 첨부에 남아 있습니다. 헷갈리지 않게 지우거나 새 판으로 바꾸는 편이 좋습니다.</p>
+          <div class="tags"><span class="tag">스킬</span></div>
+        </div>
+        <span class="badge wait">확인 필요</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>—</b><span>조율 중</span></div>
+        <div class="body">
+          <h4>www 검색 설명(meta·og:description)</h4>
+          <p>11-27 확인 때 www 홈의 검색 설명이 비어 있었습니다. sub는 설명이 들어간 것을 오늘 실측으로 확인했고, www는 진진 쪽 적용 여부를 확인해야 합니다.</p>
+          <div class="tags"><span class="tag">검색</span><span class="tag">진진 조율</span></div>
+        </div>
+        <span class="badge wait">확인 필요</span>
+      </article>
+      <article class="item" data-state="wait">
+        <div class="when"><b>11-30~12-03</b><span>발표</span></div>
+        <div class="body">
+          <h4>11번가 0원 체험단 19건 발표</h4>
+          <p>11-26 응모를 마쳤습니다. 발표 기간이 11-30~12-03이라 이 기간에 결과를 확인합니다.</p>
+          <div class="tags"><span class="tag">체험단</span></div>
+        </div>
+        <span class="badge wait">확인 필요</span>
+      </article>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="done-h">
+    <div class="block-head">
+      <h2 id="done-h">✅ 완료 — 최근 마일스톤</h2>
+      <span class="cnt">10건</span>
+      <p>11-25 이후 끝난 일 중 판본과 수치가 확인된 것만 골랐습니다.</p>
+    </div>
+    <div class="card" id="g-done">
+      <article class="item" data-state="done">
+        <div class="when"><b>11-28</b><span>v2.5.3</span></div>
+        <div class="body">
+          <h4>제목 균형 3기둥 + 본문 다섯 단 + 목적형 글감</h4>
+          <p>불편·궁금증 / 수치·기한·손익 / 신뢰를 한 제목에 넣고, 소제목마다 정답→원리→계산→함정→행동 다섯 단을 채우게 했습니다. 본문은 공백 제외 2,000자 이상. 젬 지침은 10,564→10,557자로 줄였습니다.</p>
+          <div class="tags"><span class="tag">작업실</span><span class="tag">젬 지침</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-28~29</b><span>4곳</span></div>
+        <div class="body">
+          <h4>올인원 젬 2곳·키워드 젬 2곳 v2.5.3 저장</h4>
+          <p>저장 뒤 새로고침·재진입해 줄 수·글자 수·sha256을 정본과 대조했습니다. 네 곳 모두 글자 단위로 일치했습니다.</p>
+          <div class="tags"><span class="tag">스킬</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-28</b><span>실테스트</span></div>
+        <div class="body">
+          <h4>실채팅 실테스트 통과</h4>
+          <p>청년주택드림청약통장 주제로 제목 후보 7종과 🏆 추천, 본문 2,678자, H2 5개 다섯 단, 썸네일 반타블랙 프롬프트까지 확인했습니다.</p>
+          <div class="tags"><span class="tag">검수</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-28</b><span>10,908자</span></div>
+        <div class="body">
+          <h4>긍정예찬 전용젬 통째 재구성</h4>
+          <p>11-27 덧붙임 블록을 걷어내고 질문형 제목 기준(상황·검진 질문 + 질환·검사명 + 기준, 40~70자)으로 다시 썼습니다. 실채팅에서 제목 6종+🏆가 나왔습니다.</p>
+          <div class="tags"><span class="tag">스킬</span><span class="tag">긍정예찬</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-28</b><span>정본</span></div>
+        <div class="body">
+          <h4>_BIBLE.md 정본 신설</h4>
+          <p>규칙을 여러 파일에 복사해 두던 구조를 걷어내고, 경로 지도·고정 규칙·변경 기록 3단으로 한 곳에 모았습니다. 규칙을 바꾸면 이 문서·코드·젬·기록을 한 번에 고칩니다.</p>
+          <div class="tags"><span class="tag">문서</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-29 00:53</b><span>키워드젬</span></div>
+        <div class="body">
+          <h4>공식 1차 소스 3갈래 추가</h4>
+          <p>나라일터·잡알리오, 정책브리핑·보조금24, 청약홈을 키워드젬에 넣어 공고 원문까지 확인하게 했습니다.</p>
+          <div class="tags"><span class="tag">스킬</span><span class="tag">키워드</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-27</b><span>시트</span></div>
+        <div class="body">
+          <h4>0원 유튜브 떡상 비서 시트</h4>
+          <p>유튜브 영상 정보를 모아 구독자 대비 조회수 배율로 떡상·선방·평범을 가르는 시트입니다. 자막·제목·주소 복사 버튼도 함께 만들었습니다.</p>
+          <div class="tags"><span class="tag">시트</span><span class="tag">숏폼</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-25~26</b><span>904편</span></div>
+        <div class="body">
+          <h4>내부링크 경량본 904편</h4>
+          <p>전체 4,922편 78만 자를 8개 블로그 최근 150편 수준 16.6만 자로 줄여 채팅에 붙일 수 있게 했습니다. 매일 20:30에 새 글 여부를 봅니다.</p>
+          <div class="tags"><span class="tag">내부링크</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-26</b><span>애드센스</span></div>
+        <div class="body">
+          <h4>수동 광고 2종 + 무료 CMP</h4>
+          <p>www·sub에 본문 중간·하단 수동 광고를 넣고 GDPR·미국 주 규정용 무료 CMP를 붙였습니다. 노출 하락 원인은 해외 봇 85.9%와 티스토리 무수익으로 진단했습니다.</p>
+          <div class="tags"><span class="tag">애드센스</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+      <article class="item" data-state="done">
+        <div class="when"><b>11-29</b><span>실측</span></div>
+        <div class="body">
+          <h4>sub(부자닷컴) 검색 설명 적용 확인</h4>
+          <p>부자닷컴 홈에 검색 설명 meta가 들어간 것을 오늘 직접 확인했습니다. www는 아직 확인이 필요해 위 대기 목록에 있습니다.</p>
+          <div class="tags"><span class="tag">검색</span><span class="tag">sub</span></div>
+        </div>
+        <span class="badge done">완료</span>
+      </article>
+    </div>
+  </section>
+
+  <p class="empty" id="empty" hidden>조건에 맞는 항목이 없습니다. 필터를 ‘전체’로 바꾸거나 다른 키워드로 찾아보세요.</p>
+
+  <footer>
+    <strong>기준 자료</strong>
+    <ul>
+      <li>정본 규칙 — <code>repos/blog-studio/_BIBLE.md</code> (v2.5.3, 2026-11-28 갱신)</li>
+      <li>아침 스캔 — <code>reports/아침스캔_2026-11-29.md</code> (수집 구간 2026-11-28 06:50 ~ 11-29 06:50)</li>
+      <li>예약 목록 — <code>scheduled-actions/</code> 29개 폴더의 action.md·meta.json (2026-11-29 확인)</li>
+      <li>글 수 — <code>downloads/내_블로그_전체_글목록_2026-11-27.txt</code> (4,936편)</li>
+      <li>저장소 — <code>mama2624/blog-studio</code> 최신 커밋 <code>a0bee4c</code> (2026-11-29 07:48, 키워드 자동 갱신) · v2.5.3 기능 커밋 <code>80db0bf</code></li>
+    </ul>
+    <p style="margin-top:12px">이 페이지는 공개 저장소에 있습니다. 전화번호·비밀번호·이메일 주소·집 주소는 싣지 않았습니다. 검색엔진에는 노출되지 않게 <code>noindex, nofollow</code>를 걸었습니다. 화면의 시각은 모두 한국 시간입니다.</p>
+  </footer>
+
+</main>
+
+<script>
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.tab'));
+  var items = Array.prototype.slice.call(document.querySelectorAll('.item[data-state]'));
+  var input = document.getElementById('q');
+  var shown = document.getElementById('shown');
+  var empty = document.getElementById('empty');
+  var state = 'all';
+
+  // 상태별 개수
+  var counts = { all: items.length, progress: 0, wait: 0, done: 0, paused: 0 };
+  items.forEach(function (el) { counts[el.dataset.state] = (counts[el.dataset.state] || 0) + 1; });
+  document.querySelectorAll('[data-count]').forEach(function (n) {
+    n.textContent = counts[n.dataset.count] || 0;
+  });
+
+  function apply() {
+    var q = (input.value || '').trim().toLowerCase();
+    var n = 0;
+    items.forEach(function (el) {
+      var okState = state === 'all' || el.dataset.state === state;
+      var okText = !q || el.textContent.toLowerCase().indexOf(q) !== -1;
+      var show = okState && okText;
+      el.hidden = !show;
+      if (show) n++;
+    });
+    // 항목이 하나도 안 남은 묶음은 접는다
+    document.querySelectorAll('.card[id^="g-"]').forEach(function (card) {
+      var any = Array.prototype.some.call(card.querySelectorAll('.item[data-state]'), function (el) { return !el.hidden; });
+      var block = card.closest('section.block');
+      if (block) block.hidden = !any;
+    });
+    shown.textContent = n + '개 표시';
+    empty.hidden = n !== 0;
+  }
+
+  tabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      state = tab.dataset.state;
+      tabs.forEach(function (t) { t.setAttribute('aria-selected', t === tab ? 'true' : 'false'); });
+      apply();
+    });
+  });
+
+  var timer = null;
+  input.addEventListener('input', function () {
+    clearTimeout(timer);
+    timer = setTimeout(apply, 120);
+  });
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { input.value = ''; apply(); }
+  });
+
+  apply();
+})();
+</script>
+</body>
+</html>
