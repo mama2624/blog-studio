@@ -28,7 +28,7 @@ python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html �
 
 ## 📺 홈쇼핑 채널 & 편성표 — 12채널 공식 라이브 · ON AIR · 판매상품 취합표 (v2.6.1 · 2026-12-01)
 
-작업실에 **📺 홈쇼핑 채널·편성표** 탭을 더했습니다. 국내 TV홈쇼핑·T커머스 **12개 채널**의 공식 라이브·공식 편성표를 한 화면에 모으고, 수집되는 채널은 **오늘 편성표와 판매상품까지** 자동으로 가져옵니다.
+작업실에 **📺 홈쇼핑 채널·편성표** 탭을 더했습니다. 국내 TV홈쇼핑·T커머스 **12개 채널**의 공식 라이브·공식 편성표를 한 화면에 모으고, 수집되는 **10개 채널**은 **오늘 편성표와 판매상품까지** 자동으로 가져옵니다(2026-12-01 현대·신세계·GS 3곳 추가 → 편성 340건·상품 476개 실측).
 
 ### 1) 채널 정본 (2026-12-01 실측 — 실제로 접속해 200 을 확인한 주소)
 
@@ -41,11 +41,11 @@ python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html �
 | 5 | SK스토아 | T커머스 | `www.skstoa.com/tv_shopping` | `www.skstoa.com/tv_schedule` | ✅ HTML(`p-name`/`timebox`) |
 | 6 | W쇼핑 | T커머스 | `www.w-shopping.co.kr/broadcast/onair` | `www.w-shopping.co.kr/broadcast/main` | ✅ HTML(`tv_schedule_list`) |
 | 7 | NS홈쇼핑 | TV홈쇼핑 | `www.nsmall.com` | `m.nsmall.com/store/fixed/schedule` | ✅ JSON `mapi.nsmall.com/.../schedule/tv` |
-| 8 | 현대홈쇼핑 | TV홈쇼핑 | `www.hmall.com/md/dpl/homeOnAir` | `www.hmall.com/md/dpl/brodPordPbdv` | 링크만(데이터 API 미확보) |
-| 9 | 신세계라이브쇼핑 | TV홈쇼핑 | `m.shinsegaetvshopping.com/cp/broadcast/main` | `.../cp/broadcast/tvschedule` | 링크만(데이터 API 미확보) |
-| 10 | GS SHOP | TV홈쇼핑 | `m.gsshop.com/main/tv/tvLiveMain` | `www.gsshop.com/shop/tv/tvScheduleMain.gs` | 링크만(봇 차단 403 — 편성표 200 확인 실패, 카드에 ⚠) |
-| 11 | KT알파 쇼핑 | T커머스 | `www.kshop.co.kr` | 같은 주소 | 링크만(외 IP 403 '차단안내', ⚠) |
-| 12 | 쇼핑엔티 | T커머스 | `www.shoppingntmall.com` | 같은 주소 | 링크만(접속 타임아웃, ⚠) |
+| 8 | 현대홈쇼핑 | TV홈쇼핑 | `www.hmall.com/md/dpl/brodPordPbdv` | `www.hmall.com/md/dpl/index?mainDispSeq=2&brodType=all` | ✅ JSON `main-tv-new/tv-list`(TV·TV+·쇼라 3채널) |
+| 9 | 신세계라이브쇼핑 | TV홈쇼핑 | `m.shinsegaetvshopping.com/cp/broadcast/main` | `.../cp/broadcast/tvschedule` | ✅ JSON `broadcast/allSchedule-ajax` |
+| 10 | GS SHOP | TV홈쇼핑 | `m.gsshop.com/main/tv/tvLiveMain` | `m.gsshop.com/main/broadSchedule?mseq=W00323` | ✅ HTML(`prd-group-wrap`, LIVE·MY SHOP·SHOPPY) |
+| 11 | KT알파 쇼핑 | T커머스 | `www.kshop.co.kr` | `www.kshop.co.kr/?gnbMenuId=G000000002` | 링크만(외 IP 403 '차단안내', ⚠) |
+| 12 | 쇼핑엔티 | T커머스 | `www.shoppingntmall.com` | `www.shoppingntmall.com/broadcast/tvBroadcastMain` | 링크만(외 IP 접속 타임아웃, ⚠) |
 
 - **수집이 막힌 채널에 가짜 편성을 넣지 않습니다.** 카드에는 `자동 수집` / `링크 연동` / `확인 필요` 배지가 붙습니다.
 - 임베드: 12곳 모두 `X-Frame-Options`·`CSP frame-ancestors` 헤더가 없음을 확인했고, 헤드리스 브라우저로 iframe 삽입 실측해 실제 로드되는 채널만 **작업실 안 인라인 플레이어**를 켰습니다(막히면 `새 창으로 크게 보기`).

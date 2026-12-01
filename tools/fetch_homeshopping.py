@@ -3,7 +3,7 @@
 """📺 홈쇼핑 채널·편성표 수집기 (2026-12-01 신설)
 
 작업실 `📺 홈쇼핑 채널 & 편성표` 탭이 읽는 data/homeshopping.json 을 만든다.
-키·계정·유료 API 없이 **공개 페이지만** 쓴다. 2026-12-01 실측으로 아래 7곳이 실제로 수집된다.
+키·계정·유료 API 없이 **공개 페이지만** 쓴다. 2026-12-01 실측으로 아래 10곳이 실제로 수집된다.
 
   1) CJ온스타일   GET  display.cjonstyle.com/c/rest/tv/tvSchedule?bdDt=YYYYMMDD&broadType=live  (JSON)
   2) 롯데홈쇼핑   GET  www.lotteimall.com/main/scheduleLive.lotte                              (JSON, 라이브TV)
@@ -12,13 +12,13 @@
   5) SK스토아     GET  www.skstoa.com/tv_schedule                                              (HTML)
   6) W쇼핑        GET  www.w-shopping.co.kr/broadcast/main                                     (HTML)
   7) NS홈쇼핑     GET  mapi.nsmall.com/md/api/v1/display/media/schedule/tv/YYYYMMDD            (JSON)
+  8) 현대홈쇼핑   GET  www.hmall.com/api/hf/dp/v1/main-tv-new/tv-list?brodDt=&brodPrrgPage=N    (JSON, TV·TV+·쇼라)
+  9) 신세계라이브쇼핑 GET m.shinsegaetvshopping.com/broadcast/allSchedule-ajax?&fromDate=YYYY/MM/DD (JSON)
+ 10) GS SHOP     GET  m.gsshop.com/main/broadSchedule?mseq=W00323                            (HTML, LIVE·MY SHOP·SHOPPY)
 
 수집하지 못한 채널(공식 링크만 안내 — 억지 데이터를 만들지 않는다)
-  현대홈쇼핑   : 편성표·라이브 페이지는 200 이지만 편성 데이터 API 미확보
-  신세계라이브쇼핑: 페이지 200, 데이터 API 미확보
-  GS샵        : www.gsshop.com 이 이 네트워크에서 403(봇 차단) — 편성표 200 검증 실패
-  KT알파 쇼핑   : www.kshop.co.kr 403 '차단안내'(해외/데이터센터 IP 차단)
-  쇼핑엔티     : www.shoppingntmall.com 접속 타임아웃
+  KT알파 쇼핑   : www.kshop.co.kr·m.kshop.co.kr 모두 403 '차단안내'(Akamai 해외/데이터센터 IP 차단)
+  쇼핑엔티     : www/m.shoppingntmall.com 접속 타임아웃(해외/데이터센터 IP 차단) — 국내 IP 브라우저에서는 정상
 
 쓰기
   python3 tools/fetch_homeshopping.py              # data/homeshopping.json
@@ -102,38 +102,38 @@ CHANNELS = [
     },
     {
         "id": "hyundai", "name": "현대홈쇼핑", "kind": "TV홈쇼핑", "short": "현대",
-        "liveUrl": "https://www.hmall.com/md/dpl/homeOnAir",
-        "scheduleUrl": "https://www.hmall.com/md/dpl/brodPordPbdv",
-        "embed": True, "collect": False, "verified": True,
-        "note": "편성 데이터 API 미확보 — 공식 편성표에서 확인",
+        "liveUrl": "https://www.hmall.com/md/dpl/brodPordPbdv",
+        "scheduleUrl": "https://www.hmall.com/md/dpl/index?mainDispSeq=2&brodType=all",
+        "embed": True, "collect": True, "verified": True,
+        "note": "TV·TV+·쇼라 3채널 편성 자동 수집 — 편성표 API(방송상품)",
     },
     {
         "id": "shinsegae", "name": "신세계라이브쇼핑", "kind": "TV홈쇼핑", "short": "신세계",
         "liveUrl": "https://m.shinsegaetvshopping.com/cp/broadcast/main",
         "scheduleUrl": "https://m.shinsegaetvshopping.com/cp/broadcast/tvschedule",
-        "embed": True, "collect": False, "verified": True,
-        "note": "모바일 페이지 200 실측 · 데이터 API 미확보",
+        "embed": True, "collect": True, "verified": True,
+        "note": "TV 편성 자동 수집 — 모바일 라이브 편성은 공식 편성표에서",
     },
     {
         "id": "gs", "name": "GS SHOP", "kind": "TV홈쇼핑", "short": "GS",
         "liveUrl": "https://m.gsshop.com/main/tv/tvLiveMain",
-        "scheduleUrl": "https://www.gsshop.com/shop/tv/tvScheduleMain.gs",
-        "embed": True, "collect": False, "verified": False,
-        "note": "편성표 주소는 www.gsshop.com 봇 차단(403)으로 200 확인 실패 — 브라우저에서 열립니다",
+        "scheduleUrl": "https://m.gsshop.com/main/broadSchedule?mseq=W00323",
+        "embed": True, "collect": True, "verified": True,
+        "note": "GS SHOP LIVE·GS MY SHOP·SHOPPY 편성 자동 수집(모바일 편성표)",
     },
     {
         "id": "ktalpha", "name": "KT알파 쇼핑", "kind": "T커머스", "short": "KTα",
         "liveUrl": "https://www.kshop.co.kr/",
-        "scheduleUrl": "https://www.kshop.co.kr/",
+        "scheduleUrl": "https://www.kshop.co.kr/?gnbMenuId=G000000002",
         "embed": False, "collect": False, "verified": False,
-        "note": "해외/데이터센터 IP 차단(403 '차단안내') — 주소만 안내",
+        "note": "해외/데이터센터 IP 차단(403 '차단안내') — 국내에서는 정상, 자동 수집 불가",
     },
     {
         "id": "ntmall", "name": "쇼핑엔티", "kind": "T커머스", "short": "엔티",
-        "liveUrl": "https://www.shoppingntmall.com",
-        "scheduleUrl": "https://www.shoppingntmall.com",
+        "liveUrl": "https://www.shoppingntmall.com/",
+        "scheduleUrl": "https://www.shoppingntmall.com/broadcast/tvBroadcastMain",
         "embed": False, "collect": False, "verified": False,
-        "note": "접속 타임아웃 — 주소만 안내",
+        "note": "해외/데이터센터 IP 접속 차단(타임아웃) — 국내에서는 정상, 자동 수집 불가",
     },
 ]
 
@@ -470,6 +470,114 @@ def collect_ns(date: str) -> list[dict]:
     return out
 
 
+# ────────────────────────────── 8) 현대홈쇼핑
+# 편성표 페이지(/md/dpl/index?mainDispSeq=2&brodType=all)가 부르는 공개 JSON API.
+# tv-list 는 편성을 페이지로 나눠 주고, 마지막 페이지를 넘기면 전체 목록을 다시 준다 → 새 항목이 없으면 멈춘다.
+HYUNDAI_CH = {"etv": "TV", "dtv": "TV+", "mtv": "쇼라", "mlive": "쇼라"}
+
+
+def collect_hyundai(date: str) -> list[dict]:
+    base = "https://www.hmall.com/api/hf/dp/v1/main-tv-new/tv-list"
+    referer = "https://www.hmall.com/md/dpl/index?mainDispSeq=2&brodType=all"
+    rows, seen = [], set()
+    for page in range(1, 13):
+        j = json.loads(fetch(f"{base}?brodDt={date}&brodPrrgPage={page}", referer=referer))
+        items = (j.get("respData") or {}).get("broadItemList") or []
+        fresh = 0
+        for it in items:
+            key = (it.get("brodStrtDtmParam"), it.get("brodEndDtmParam"),
+                   it.get("brodChnlNm"), it.get("slitmCd"))
+            if key in seen:
+                continue
+            seen.add(key)
+            rows.append(it)
+            fresh += 1
+        if not fresh:
+            break
+    out, index = [], {}
+    for it in rows:
+        name = strip_tags(it.get("slitmNm") or "")
+        s = norm_time(it.get("brodStrtDtmParam") or "")
+        if not name or not s:
+            continue
+        e = norm_time(it.get("brodEndDtmParam") or "")
+        ch = HYUNDAI_CH.get(it.get("brodChnlNm") or "", "")
+        key = (s, e, ch)
+        if key not in index:
+            brand = strip_tags(it.get("brndNm") or "")
+            index[key] = {"s": s, "e": e,
+                          "t": ((ch + " · ") if ch else "") + (brand or name[:30]),
+                          "p": []}
+            out.append(index[key])
+        index[key]["p"].append({"n": name, "pr": to_int(it.get("sellPrc")),
+                                "b": strip_tags(it.get("brndNm") or ""), "u": ""})
+    for o in out:
+        o["p"] = o["p"][:8]
+    return out
+
+
+# ────────────────────────────── 9) 신세계라이브쇼핑
+# 모바일 편성표가 AJAX 로 부르는 공개 JSON (TV 편성). 모바일 라이브는 별도 목록이라 다루지 않는다.
+def collect_shinsegae(date: str) -> list[dict]:
+    d = f"{date[:4]}/{date[4:6]}/{date[6:]}"
+    url = f"https://m.shinsegaetvshopping.com/broadcast/allSchedule-ajax?&fromDate={d}"
+    j = json.loads(fetch(url, mobile=True,
+                         referer="https://m.shinsegaetvshopping.com/cp/broadcast/tvschedule"))
+    out = []
+    for pgm in j.get("scheduleList") or []:
+        s = norm_time(pgm.get("bdBtime") or "")
+        if not s:
+            continue
+        e = norm_time(pgm.get("bdEtime") or "")
+        prods = []
+        for g in (pgm.get("broadcastGoodsList") or [])[:8]:
+            name = strip_tags(g.get("goodsName") or "")
+            if not name:
+                continue
+            prods.append({"n": name, "pr": to_int(g.get("salePrice")),
+                          "b": strip_tags(g.get("brandName") or ""), "u": ""})
+        if not prods:
+            continue
+        out.append({"s": s, "e": e,
+                    "t": strip_tags(pgm.get("progName") or "") or prods[0]["n"][:30],
+                    "p": prods})
+    return out
+
+
+# ────────────────────────────── 10) GS SHOP
+# 모바일 편성표는 오늘 편성을 서버에서 그려서 준다(www.gsshop.com 은 403 이지만 m.gsshop.com 은 200).
+def collect_gs(date: str) -> list[dict]:
+    page = fetch("https://m.gsshop.com/main/broadSchedule?mseq=W00323", mobile=True,
+                 referer="https://m.gsshop.com/")
+    out = []
+    for block in re.split(r"<div class='prd-group-wrap'", page)[1:]:
+        st = re.search(r'data-broadStartDate="(\d{14})"', block)
+        if not st:
+            continue
+        en = re.search(r'data-broadEndDate="(\d{14})"', block)
+        badge = re.search(r'<i class="ics-(?:gsshop_live|myshop|shoppy_live)">([^<]*)</i>', block)
+        ch = strip_tags(badge.group(1)) if badge else ""
+        prods = []
+        for art in re.findall(r'<article class="prd-item card prime[^"]*"(.*?)</article>', block, re.S):
+            nm = re.search(r'<span class="prd-name">(.*?)</span>', art, re.S)
+            name = strip_tags(nm.group(1)) if nm else ""
+            if not name:
+                continue
+            price = re.search(r'<span class="set-price">.*?<strong>([\d,]+)</strong>', art, re.S)
+            brand = re.search(r'<em class="brand-name">(.*?)</em>', art, re.S)
+            code = re.search(r'href="/prd/prd\.gs\?prdid=(\d+)', art)
+            prods.append({"n": name,
+                          "pr": to_int(price.group(1)) if price else 0,
+                          "b": strip_tags(brand.group(1)) if brand else "",
+                          "u": ("https://m.gsshop.com/prd/prd.gs?prdid=" + code.group(1)) if code else ""})
+        if not prods:
+            continue
+        out.append({"s": norm_time(st.group(1)),
+                    "e": norm_time(en.group(1)) if en else "",
+                    "t": ch or prods[0]["n"][:30], "p": prods[:8]})
+    return out
+
+
 COLLECTORS = {
     "cj": collect_cj,
     "lotte": collect_lotte,
@@ -478,6 +586,9 @@ COLLECTORS = {
     "sk": collect_sk,
     "wsh": collect_wsh,
     "ns": collect_ns,
+    "hyundai": collect_hyundai,
+    "shinsegae": collect_shinsegae,
+    "gs": collect_gs,
 }
 
 
