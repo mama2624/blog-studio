@@ -125,7 +125,7 @@ TEMPLATE = """<!doctype html>
   function lockButton() {
     try {
       var base = "border-radius:999px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;" +
-        "opacity:.92;box-shadow:0 6px 18px rgba(0,0,0,.28)";
+        "opacity:.92;box-shadow:0 6px 18px rgba(0,0,0,.28);";
       var bar = document.createElement("div");
       bar.setAttribute("data-bs-floatbar", "1");
       bar.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:2147483647;display:flex;" +
