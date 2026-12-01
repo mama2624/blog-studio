@@ -32,6 +32,21 @@ PLAIN_DEFAULT = os.path.join(ROOT, ".src", "secretary-index.html")
 
 STATE_CLASS = {"done": "done", "now": "now", "todo": ""}
 
+# ── 담당·지시 복사 기본값 (today.json 에 해당 필드가 없어도 이 값으로 동작 = 하위 호환) ──
+ASSIGNEE_DEFAULT = "크리"
+COPY_PREFIX = "[비서실 지시]"
+COPY_HINT_DEFAULT = "여력 있는 비서 우선 처리"
+COPY_VERB_DEFAULT = "진행해 주세요"
+COPY_VERB_FREEBIE = "응모·설문 진행해 주세요"
+TEAM_TONES = ("ok", "wait", "busy", "off")
+TEAM_DEFAULT = {
+    "members": [
+        {"name": "크리", "state": "정상 가동", "tone": "ok"},
+        {"name": "진진", "state": "협업 대기", "tone": "wait"},
+    ],
+    "note": "한도 소진 시 상호 자동 백업",
+}
+
 
 def esc(v) -> str:
     return html.escape("" if v is None else str(v), quote=False)
@@ -77,6 +92,20 @@ CSS = """
     border-radius:999px;padding:6px 11px;font-size:12px;font-weight:600;box-shadow:0 3px 10px rgba(122,100,74,.07);white-space:nowrap}
   .chip.warn{background:#FFF1EC;border-color:#FFD9CD;color:#B4553D}
   .chip.mint{background:#EFFAF4;border-color:#CDEBDF;color:#3C7A66}
+
+  /* ── 크리·진진 협업 상태 바 ── */
+  .team{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;margin-top:9px;
+    padding:8px 12px;border-radius:14px;background:rgba(255,253,248,.86);border:1px solid var(--line);
+    box-shadow:0 3px 10px rgba(122,100,74,.06)}
+  .team-row{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px 12px}
+  .tm{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:#6E5F4D;white-space:nowrap}
+  .tm .dt{width:6px;height:6px;border-radius:50%;background:#C0B7AA;flex:0 0 auto}
+  .tm.ok .dt{background:#5FBF97;box-shadow:0 0 0 3px rgba(95,191,151,.18)}
+  .tm.wait .dt{background:#E9B44C;box-shadow:0 0 0 3px rgba(233,180,76,.18)}
+  .tm.busy .dt{background:#E88A7D;box-shadow:0 0 0 3px rgba(232,138,125,.18)}
+  .tm b{font-weight:800;color:#4A3F35}
+  .team-note{font-size:10.8px;color:var(--dim);font-weight:600;line-height:1.4}
+  @media (max-width:420px){ .team{flex-direction:column;gap:4px} }
 
   /* ── 방 ── */
   .room{position:relative;border-radius:26px;overflow:hidden;box-shadow:var(--shadow);
@@ -166,9 +195,28 @@ CSS = """
   .free .go{display:inline-flex;align-items:center;gap:4px;margin-top:6px;text-decoration:none;
     font-size:11.5px;font-weight:800;color:#8A5A2B;background:#FFF9EE;border:1px solid var(--line);
     border-radius:10px;padding:5px 9px}
+  .free .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
+  .free .row .go,.free .row .copy{margin-top:0}
   .auth{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:1px;white-space:nowrap}
   .auth.ok{background:#EFFAF4;color:#3C7A66;border:1px solid #CDEBDF}
   .auth.warn{background:#FFF1EC;color:#B4553D;border:1px solid #FFD9CD}
+
+  /* 담당 뱃지 (크리 / 진진 / 여력 있는 쪽) */
+  .asg{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;
+    margin-left:3px;vertical-align:1.5px;white-space:nowrap;border:1px solid transparent}
+  .asg.k{background:#FFF0EA;color:#C4653F;border-color:#FFD9CD}
+  .asg.j{background:#FDEFF3;color:#B4577A;border-color:#F8D5E0}
+  .asg.a{background:#EFF6FA;color:#3D7590;border-color:#CFE6F2}
+
+  /* 📋 지시 복사 */
+  .copy{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:5px 9px;border-radius:10px;
+    border:1px solid #E6D8C0;background:#FFFDF8;color:#8A6A45;font-family:inherit;font-size:11px;
+    font-weight:800;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  .copy:hover{background:#FFF4DC;border-color:#E3CA9E;color:#7A5A34}
+  .copy:active{transform:translateY(1px)}
+  .copy:focus-visible{outline:2px solid #E3A857;outline-offset:2px}
+  .copy.ok{background:#EFFAF4;border-color:#9FD3BC;color:#2F7A5E}
+  .copy[disabled]{opacity:1;cursor:default}
 
   .links{display:flex;flex-wrap:wrap;gap:8px}
   .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#5C4F41;
@@ -278,6 +326,62 @@ ROOM_SVG = """<svg viewBox="0 0 480 540" role="img" aria-label="햇살 드는 �
 
 
 # ─────────────────────────────────────────────────────────── 조각들
+def owner_name(item) -> str:
+    """항목 담당 — 없으면 기본값(크리). today.json 은 값을, 렌더는 기본값을 책임진다."""
+    name = (item.get("assignee") or "").strip() if isinstance(item, dict) else ""
+    return name or ASSIGNEE_DEFAULT
+
+
+def owner_class(name: str) -> str:
+    if name == "진진":
+        return "j"
+    if name == "크리":
+        return "k"
+    return "a"
+
+
+def owner_badge(item) -> str:
+    name = owner_name(item)
+    return '<span class="asg %s" title="담당">%s</span>' % (owner_class(name), esc(name))
+
+
+def copy_text(item, verb: str, hint: str) -> str:
+    """클립보드로 나가는 지시문 — 제목·담당만 담는다(이메일·전화·성함 같은 개인정보는 절대 넣지 않는다)."""
+    explicit = (item.get("copy") or "").strip() if isinstance(item, dict) else ""
+    if explicit:
+        return explicit
+    title = (item.get("title") or "").strip()
+    return '%s "%s" %s. (담당: %s / %s)' % (COPY_PREFIX, title, verb, owner_name(item),
+                                           hint or COPY_HINT_DEFAULT)
+
+
+def copy_button(text: str) -> str:
+    return ('<button type="button" class="copy" data-copy="%s" aria-label="이 항목 지시문을 클립보드로 복사">'
+            '📋 지시 복사</button>' % attr(text))
+
+
+def render_team(data) -> str:
+    team = data.get("team") or {}
+    members = team.get("members") or TEAM_DEFAULT["members"]
+    note = team.get("note", TEAM_DEFAULT["note"])
+    pills = []
+    for m in members:
+        if not isinstance(m, dict):
+            continue
+        tone = (m.get("tone") or "ok").strip()
+        cls = "tm" + (" " + tone if tone in TEAM_TONES else "")
+        pills.append('      <span class="%s"><i class="dt"></i>%s <b>%s</b></span>'
+                     % (cls, esc(m.get("name")), esc(m.get("state"))))
+    out = ['    <div class="team" aria-label="크리·진진 협업 상태">',
+           '      <div class="team-row">']
+    out.extend(pills)
+    out.append('      </div>')
+    if note:
+        out.append('      <span class="team-note">%s</span>' % esc(note))
+    out.append('    </div>')
+    return "\n".join(out)
+
+
 def render_chips(chips) -> str:
     out = []
     for c in chips or []:
@@ -287,15 +391,17 @@ def render_chips(chips) -> str:
     return "\n".join(out)
 
 
-def render_urgent(items) -> str:
+def render_urgent(items, hint: str = COPY_HINT_DEFAULT) -> str:
     out = []
     for it in items or []:
         cls = "dday hot" if it.get("hot") else "dday"
+        note = '<small>%s</small>' % esc(it.get("note")) if it.get("note") else ""
         out.append(
             '      <div class="%s">\n'
             '        <div class="n">%s</div>\n'
-            '        <div class="t"><b>%s</b><small>%s</small></div>\n'
-            '      </div>' % (cls, esc(it.get("badge")), esc(it.get("title")), esc(it.get("note"))))
+            '        <div class="t"><b>%s</b>%s%s%s</div>\n'
+            '      </div>' % (cls, esc(it.get("badge")), esc(it.get("title")), owner_badge(it), note,
+                             copy_button(copy_text(it, COPY_VERB_DEFAULT, hint))))
     return "\n".join(out)
 
 
@@ -326,23 +432,28 @@ def render_details(items) -> str:
     return "\n".join(out)
 
 
-def render_freebies(fb) -> str:
+def render_freebies(fb, hint: str = COPY_HINT_DEFAULT) -> str:
     out = []
     for it in fb.get("items") or []:
         tone = it.get("auth_tone") or "ok"
+        note = '<div class="mt">%s</div>' % esc(it.get("note")) if it.get("note") else ""
         out.append(
             '      <div class="free">\n'
             '        <div class="dd">%s</div>\n'
             '        <div class="bb">\n'
-            '          <div class="tt">%s <span class="auth %s">%s</span></div>\n'
+            '          <div class="tt">%s <span class="auth %s">%s</span>%s</div>\n'
             '          <span class="og">%s</span>\n'
             '          <div class="mt">%s</div>\n'
-            '          <div class="mt">%s</div>\n'
-            '          <a class="go" href="%s" target="_blank" rel="noopener noreferrer">응모·설문 열기 ↗</a>\n'
+            '          %s\n'
+            '          <div class="row">\n'
+            '            <a class="go" href="%s" target="_blank" rel="noopener noreferrer">응모·설문 열기 ↗</a>\n'
+            '            %s\n'
+            '          </div>\n'
             '        </div>\n'
             '      </div>' % (
                 esc(it.get("deadline")), esc(it.get("title")), tone, esc(it.get("auth")),
-                esc(it.get("org")), esc(it.get("perk")), esc(it.get("note")), attr(it.get("url"))))
+                owner_badge(it), esc(it.get("org")), esc(it.get("perk")), note,
+                attr(it.get("url")), copy_button(copy_text(it, COPY_VERB_FREEBIE, hint))))
     return "\n".join(out)
 
 
@@ -360,10 +471,15 @@ def render_routine(items) -> str:
     return "\n".join(out)
 
 
-def render_list(items) -> str:
-    return "\n".join(
-        '        <li><span class="ic">%s</span><div><b>%s</b><small>%s</small></div></li>'
-        % (esc(it.get("icon", "")), esc(it.get("title")), esc(it.get("note"))) for it in items or [])
+def render_list(items, hint: str = COPY_HINT_DEFAULT) -> str:
+    out = []
+    for it in items or []:
+        note = '<small>%s</small>' % esc(it.get("note")) if it.get("note") else ""
+        out.append(
+            '        <li><span class="ic">%s</span><div><b>%s</b>%s%s%s</div></li>'
+            % (esc(it.get("icon", "")), esc(it.get("title")), owner_badge(it), note,
+               copy_button(copy_text(it, COPY_VERB_DEFAULT, hint))))
+    return "\n".join(out)
 
 
 def render_links(items) -> str:
@@ -382,6 +498,7 @@ def render(data: dict) -> str:
     foot = data.get("foot") or {}
     meta = data.get("_meta") or {}
     title_txt = "비서실 · %s" % (meta.get("date") or "")
+    hint = (data.get("copy_hint") or COPY_HINT_DEFAULT).strip() or COPY_HINT_DEFAULT
 
     titles_block = ""
     if br.get("titles"):
@@ -402,7 +519,7 @@ def render(data: dict) -> str:
             '    <div class="bd">\n'
             '      <p class="sect-note">%s</p>\n%s\n'
             '    </div>\n'
-            '  </section>\n' % (len(fb["items"]), esc(fb.get("note")), render_freebies(fb)))
+            '  </section>\n' % (len(fb["items"]), esc(fb.get("note")), render_freebies(fb, hint)))
 
     install_block = ""
     if inst.get("paras"):
@@ -448,6 +565,7 @@ def render(data: dict) -> str:
     <div class="chips">
 __CHIPS__
     </div>
+__TEAM__
   </header>
 
   <!-- ── 방 ── -->
@@ -536,6 +654,56 @@ __FOOT_LINES__
   </p>
 </div>
 <script>
+/* 📋 지시 복사 — 클립보드에 제목·담당만 담긴 지시문을 넣고 1.5초 '✅ 복사됨' 으로 바꿔 보여준다. */
+(function () {
+  "use strict";
+  var FLASH_MS = 1500, LABEL = "📋 지시 복사", DONE = "✅ 복사됨";
+  function flash(btn) {
+    var label = btn.getAttribute("data-label") || LABEL;
+    btn.setAttribute("data-label", label);
+    btn.classList.add("ok");
+    btn.textContent = DONE;
+    btn.disabled = true;
+    window.setTimeout(function () {
+      btn.classList.remove("ok");
+      btn.textContent = label;
+      btn.disabled = false;
+    }, FLASH_MS);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.setAttribute("aria-hidden", "true");
+    ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyText(text, btn) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { flash(btn); },
+        function () { if (legacyCopy(text)) flash(btn); });
+      return;
+    }
+    if (legacyCopy(text)) flash(btn);
+  }
+  document.addEventListener("click", function (ev) {
+    var el = ev.target;
+    var btn = el && el.closest ? el.closest(".copy") : null;
+    if (!btn) return;
+    ev.preventDefault();
+    copyText(btn.getAttribute("data-copy") || "", btn);
+  }, false);
+})();
+</script>
+<script>
 (function () {
   if (!("serviceWorker" in navigator)) return;
   window.addEventListener("load", function () {
@@ -551,11 +719,12 @@ __FOOT_LINES__
    .replace("__TITLE_H1__", raw(g.get("title"))) \
    .replace("__SUB__", esc(g.get("sub"))) \
    .replace("__CHIPS__", render_chips(g.get("chips"))) \
+   .replace("__TEAM__", render_team(data)) \
    .replace("__ROOM__", ROOM_SVG) \
    .replace("__HERO_TOP__", esc(hero.get("top"))) \
    .replace("__HERO_WHO__", esc(hero.get("who"))) \
    .replace("__HERO_BUBBLE__", raw(hero.get("bubble"))) \
-   .replace("__URGENT__", render_urgent(data.get("urgent"))) \
+   .replace("__URGENT__", render_urgent(data.get("urgent"), hint)) \
    .replace("__BRIEF_CARDS__", render_minis(br.get("cards"))) \
    .replace("__BRIEF_NEWS__", render_news(br.get("news"))) \
    .replace("__BRIEF_TITLES__", titles_block) \
@@ -565,7 +734,7 @@ __FOOT_LINES__
    .replace("__FREE__\n", free_block + "\n") \
    .replace("__ROUTINE__", render_routine(data.get("routine"))) \
    .replace("__APPROVAL_COUNT__", str(len(data.get("approvals") or []))) \
-   .replace("__APPROVALS__", render_list(data.get("approvals"))) \
+   .replace("__APPROVALS__", render_list(data.get("approvals"), hint)) \
    .replace("__LINKS__", render_links(data.get("links"))) \
    .replace("__INSTALL__\n", install_block + "\n") \
    .replace("__FOOT_TITLE__", esc(foot.get("title"))) \

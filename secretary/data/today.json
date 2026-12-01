@@ -4,7 +4,7 @@
     "public_repo_safe": true,
     "rule": "이 저장소는 PUBLIC이다. 이메일 주소·전화번호·비밀번호·성함 원문은 절대 넣지 않는다(주 계정/보조 계정 표기). 화면 본문은 build_room.py가 AES-256으로 잠가 배포한다.",
     "date": "2026-12-01",
-    "generated_at": "2026-12-01 11:20 KST",
+    "generated_at": "2026-12-01 11:36 KST",
     "source": "reports/아침스캔_2026-12-01.md · 진진 05:53 80선 메일(49개) · 2026-12-01 대화록 · scheduled-actions/"
   },
 
@@ -26,30 +26,44 @@
     "bubble": "오늘 챙길 건 <b>4가지</b>예요. 나머지는 제가 계속 보고 있을게요 ☕"
   },
 
+  "team": {
+    "members": [
+      {"name": "크리", "state": "정상 가동", "tone": "ok"},
+      {"name": "진진", "state": "협업 대기", "tone": "wait"}
+    ],
+    "note": "한도 소진 시 상호 자동 백업"
+  },
+
+  "copy_hint": "여력 있는 비서 우선 처리",
+
   "urgent": [
     {
       "badge": "D-2",
       "hot": true,
       "title": "11번가 0원 체험단 19건 발표",
-      "note": "11/30~12/03 · 당첨 확인 필요"
+      "note": "11/30~12/03 · 당첨 확인 필요",
+      "assignee": "크리"
     },
     {
       "badge": "오늘",
       "hot": false,
       "title": "희귀·중증난치 건보 10% → 7% 시행",
-      "note": "산정특례 등록자는 신청 없이 자동 적용 · 연 22만 원"
+      "note": "산정특례 등록자는 신청 없이 자동 적용 · 연 22만 원",
+      "assignee": "여력 있는 쪽"
     },
     {
       "badge": "12/02",
       "hot": false,
       "title": "고양이캔 24개입 마감",
-      "note": "반려묘 여부 아직 답이 없어요 (원하시면 제가 넘길게요)"
+      "note": "반려묘 여부 아직 답이 없어요 (원하시면 제가 넘길게요)",
+      "assignee": "크리"
     },
     {
       "badge": "D-27",
       "hot": false,
       "title": "보조 계정 Gmail 정지 (12/28)",
-      "note": "스토리지 초과 · 정리 방법 3가지 준비돼 있어요"
+      "note": "스토리지 초과 · 정리 방법 3가지 준비돼 있어요",
+      "assignee": "진진"
     }
   ],
 
@@ -122,7 +136,8 @@
         "auth": "무인증 확인",
         "auth_tone": "ok",
         "note": "휴대폰번호만 · 18문항 · 발표 12/18",
-        "url": "https://survey.gg.go.kr/app/onvy/qestnnm.do?onvySn=548"
+        "url": "https://survey.gg.go.kr/app/onvy/qestnnm.do?onvySn=548",
+        "assignee": "여력 있는 쪽"
       },
       {
         "deadline": "12/04",
@@ -132,7 +147,8 @@
         "auth": "무인증 확인",
         "auth_tone": "ok",
         "note": "로그인 없음 · 경품은 이메일만 · 약 5~8분",
-        "url": "https://docs.google.com/forms/d/e/1FAIpQLScJqGT9Hc6rmeytNYhnNzbhvRteo7ZLYCi1i1grbMR_aVtEnQ/viewform"
+        "url": "https://docs.google.com/forms/d/e/1FAIpQLScJqGT9Hc6rmeytNYhnNzbhvRteo7ZLYCi1i1grbMR_aVtEnQ/viewform",
+        "assignee": "여력 있는 쪽"
       },
       {
         "deadline": "12/07",
@@ -142,7 +158,8 @@
         "auth": "무인증 확인",
         "auth_tone": "ok",
         "note": "성명·휴대폰 입력 · 응답 많으면 조기 마감",
-        "url": "https://www.nl.go.kr/NL/contents/N41000000000.do?schM=surveyreg&svIdx=840"
+        "url": "https://www.nl.go.kr/NL/contents/N41000000000.do?schM=surveyreg&svIdx=840",
+        "assignee": "크리"
       },
       {
         "deadline": "12/16",
@@ -152,7 +169,8 @@
         "auth": "무인증 확인",
         "auth_tone": "ok",
         "note": "구글폼 5페이지 · 약 5분 · 성명·휴대폰",
-        "url": "https://forms.gle/ZUA4nJT8RPz4Vvo28"
+        "url": "https://forms.gle/ZUA4nJT8RPz4Vvo28",
+        "assignee": "진진"
       },
       {
         "deadline": "12/04",
@@ -162,7 +180,8 @@
         "auth": "로그인 필요",
         "auth_tone": "warn",
         "note": "소통24 로그인 → 제가 대신 못 넣어요. 원하시면 화면 안내만 해드릴게요",
-        "url": "https://www.modu.go.kr/"
+        "url": "https://www.modu.go.kr/",
+        "assignee": "크리"
       }
     ]
   },
@@ -183,9 +202,9 @@
   ],
 
   "approvals": [
-    {"icon": "📼", "title": "숏폼 3편 네이트 메일 발송", "note": "완성본 14개 파일 · 42.5MB · 보내기만 하면 끝"},
-    {"icon": "📄", "title": "검사비교 842줄 글감 정리본", "note": "메일 발송 대기"},
-    {"icon": "🛍️", "title": "G마켓 쇼핑 앰버서더 지원", "note": "리빙 / 뷰티 중 카테고리만 정해 주시면 ~12/09 마감 전에 넣을게요"}
+    {"icon": "📼", "title": "숏폼 3편 네이트 메일 발송", "note": "완성본 14개 파일 · 42.5MB · 보내기만 하면 끝", "assignee": "크리"},
+    {"icon": "📄", "title": "검사비교 842줄 글감 정리본", "note": "메일 발송 대기", "assignee": "여력 있는 쪽"},
+    {"icon": "🛍️", "title": "G마켓 쇼핑 앰버서더 지원", "note": "리빙 / 뷰티 중 카테고리만 정해 주시면 ~12/09 마감 전에 넣을게요", "assignee": "크리"}
   ],
 
   "links": [
@@ -205,7 +224,7 @@
   },
 
   "foot": {
-    "title": "크리 비서실 v1.0",
+    "title": "크리 비서실 v1.1",
     "lines": [
       "AES-256-GCM · PBKDF2-SHA256 (600,000회) 잠금 · 매일 오전 7:00 브리핑 뒤 자동 갱신",
       "화면 자료: 2026-12-01 아침 스캔 · 진진 05:53 80선"
