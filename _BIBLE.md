@@ -57,7 +57,7 @@ git add -A && git commit && git push
 |---|---|
 | 저장소 | `@mama2624/blog-studio` (공개 · `.nojekyll` · `noindex,nofollow`) |
 | 배포 주소 | https://mama2624.github.io/blog-studio/ |
-| 현재 판본 | **규칙 `v2.6.3` · 잠금 `v2.6.0` · 화면 `v2.6.2`** (`js/config.js` `BS.VERSION`=2.6.3 · 잠금 번들 `js/sealed.js` · 캐시 버스터 `style.css?v=2.6.2`·`vault.js?v=2.6.2` → `app.js?v=2.6.2` · 푸터 "최신 v2.6.2") |
+| 현재 판본 | **규칙 `v2.6.3` · 잠금 `v2.6.0` · 화면 `v2.6.2`** (`js/config.js` `BS.VERSION`=2.6.3 · 잠금 번들 `js/sealed.js` · 캐시 버스터 `sealed.js?v=2.6.3`·`style.css?v=2.6.2`·`vault.js?v=2.6.2` → `app.js?v=2.6.2` · 푸터 "최신 v2.6.2") |
 | 최신 커밋(이 문서 작성 시점) | `v2.6.3` 커밋 (2026-12-01) |
 | 회귀 테스트 | `python3 work/bs-kwmix-test/test_v263.py` → v2.5.3·v2.5.2 규칙 회귀 + v2.6.3 신규 검사(키워드 3층·월초 선점·이미지 기준선 불변) |
 
