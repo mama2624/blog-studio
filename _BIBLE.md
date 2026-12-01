@@ -14,6 +14,41 @@ repos/blog-studio/_BIBLE.md 먼저 읽고 시작해. 오늘 할 일: [한 줄].
 
 ---
 
+## 0. 🔒 잠금 = 암호화 (v2.6.0 · 2026-12-01)
+
+**화면 가림이 아니라 암호화입니다.** 규칙 데이터·프롬프트·젬 원문은 `js/sealed.js` 안에 **AES-256-GCM 암호문**으로만 있고, `js/vault.js` 가 비밀번호로 열쇠를 만들어 **복호화한 뒤에야 `js/app.js` 를 불러옵니다**(잠금 전에는 앱 자체가 뜨지 않습니다).
+
+| 항목 | 값 |
+|---|---|
+| 열쇠 만들기 | 비밀번호 → **PBKDF2-SHA256 600,000회** → 256비트 |
+| 암호 | **AES-256-GCM** (12바이트 IV · 16바이트 인증 태그) |
+| 공개되는 것 | `salt` · `iv` · `iters` · 암호문(base64)뿐 — 비밀번호·열쇠는 저장소에 없음 |
+| 비밀번호 | 지연님이 정한 6자리(저장소·문서에 적지 않습니다). 바꾸면 다시 잠그면 됩니다 |
+| 기억 | 이 브라우저에는 **파생 열쇠**만 `localStorage['bs.vault.v3']` · 현황판은 `sessionStorage`(탭을 닫으면 사라짐) |
+| 다시 잠그기 | ⚙️ 설정 → **🔒 화면 잠그기** (열쇠 삭제 + 새로고침) · 현황판은 오른쪽 아래 **🔒 잠그기** |
+| 크롤링 차단 | `robots.txt`(`Disallow: /`) + 두 HTML 의 `noindex, nofollow` |
+
+### 0-1. 평문 파일은 저장소에서 지웠습니다
+`js/config.js` · `js/gem_raw.js` · `js/prompts.js` · `gems/keyword-gem-*.txt` → **삭제**(암호문 `js/sealed.js` 안에만 있음). `js/app.js` 의 옛 비밀번호 해시(`LOCK_HASH` · SHA-256)와 `display:none` 방식은 제거.
+
+> ⚠️ **깃 히스토리에는 옛 평문이 그대로 남아 있습니다**(2026-11-19~12-01, 332커밋). "앞으로 안 새게" 막은 것이지 "이미 새지 않은 것"이 아닙니다. 저장소가 공개라 소스를 내려받아 과거 커밋을 보면 옛 파일이 보입니다.
+
+### 0-2. 평문을 고칠 때 (반드시 이 순서)
+```
+python3 repos/blog-studio/tools/unseal_bundle.py     # 비밀번호 입력 → .src/ 에 평문이 풀린다(.src/ 는 .gitignore)
+# .src/js/config.js · gem_raw.js · prompts.js · .src/gems/*.txt 를 고친다
+python3 repos/blog-studio/tools/seal_bundle.py       # 다시 잠근다 → js/sealed.js 갱신
+git add -A && git commit && git push
+```
+- `.src/` 는 **절대 커밋하지 않습니다**(`.gitignore` 에 있음). 평문 사본은 작업 공간 `work/bs-src-2026-12-01/` 에도 있습니다.
+- 젬 지침을 고쳤으면 `python3 repos/blog-studio/tools/build_keyword_gem.py`(정본 `.src/gems/...` → 사본·붙여넣기·`gems/keyword-gem-meta.json`).
+- `index.html`·`js/app.js`·`README.md`·`_BIBLE.md`·`data/*.json` 은 예전처럼 그대로 고치고 커밋합니다(암호화 대상 아님).
+
+### 0-3. 블로그-작업현황.html
+본문 전체가 암호문입니다. 원본은 `.src/블로그-작업현황.html` 이고, 고친 뒤 `python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html 블로그-작업현황.html` 로 다시 잠급니다.
+
+---
+
 ## 1. 정본 경로 & 연동 지도
 
 ### 1-1. 작업실(코드 정본) — `blog-studio`
@@ -22,15 +57,17 @@ repos/blog-studio/_BIBLE.md 먼저 읽고 시작해. 오늘 할 일: [한 줄].
 |---|---|
 | 저장소 | `@mama2624/blog-studio` (공개 · `.nojekyll` · `noindex,nofollow`) |
 | 배포 주소 | https://mama2624.github.io/blog-studio/ |
-| 현재 판본 | **`v2.5.3`** (`js/config.js` `BS.VERSION` · 캐시 버스터 `?v=2.5.3.1` · 푸터 "최신 v2.5.3") |
+| 현재 판본 | **규칙 `v2.5.3` · 잠금 `v2.6.0`** (`js/config.js` `BS.VERSION`=2.5.3 · 잠금 번들 `js/sealed.js` · 캐시 버스터 `?v=2.6.0` · 푸터 "최신 v2.5.3") |
 | 최신 커밋(이 문서 작성 시점) | `v2.5.3` 커밋 (2026-11-28) |
 | 회귀 테스트 | `python3 work/bs253-test/test_v253.py` → **147 PASS · 0 FAIL**(v2.5.2 회귀 포함) |
 
 | 파일 | 무엇이 정본인가 |
 |---|---|
-| `js/config.js` | 규칙 데이터의 정본. `BS.VERSION`·`BS.RULESET`(판본 요약), `BS.IMAGE_BASELINE`(썸네일 1·2·본문 이미지 영문 프롬프트), `BS.HUB_BANNER`(3:1 배너), `BS.SLOP_RULES`(AI 말투), `BS.TITLE_TREND`(7각도·5대 필터·클릭 3축·금지어·**frontHook 1초 훅**·**existingTitle 기존 제목 규칙**)·`BS.TITLE_BALANCE`(**제목 균형 3기둥**·v2.5.3)·`BS.TOPIC_PURPOSE`(**목적형 글감 5가지**·v2.5.3), `BS.TITLE_FILTERS`, `BS.SEARCH_BODY`(검색 유입·체류·전환), `BS.COMPARE`(비교 3열 표), `BS.READER_CENTER`(구독자 중심), `BS.DEPTH`(2,000자·소제목 4~5·**소제목마다 다섯 단**), `BS.SNS_DISCLOSURE`(대가성), `BS.BLOGS`(4대 블로그), `BS.INTERNAL_LINKS`(내부링크·긍정사랑 제외) |
-| `js/prompts.js` | 1단계 초안·2단계 검수 프롬프트 조립. 위 상수를 읽어 프롬프트에 싣는다(`blogArticlePrompt`·`searchBodyBlock`·`compareBlock`·`gemRawRules` 등). **규칙 문장을 새로 쓰지 않는다 — config.js 문장을 그대로 쓴다.** |
-| `js/gem_raw.js` | **제미나이 스킬에 넣는 글의 원본.** `directive`(지침, 10,557자 · v2.5.3) + `knowledge`(지식 파일, 36,836자 · v2.5.3 숫자·15자 잔재 정리) + `sources`(chars/bytes/sha256). 작업실이 이 전문을 프롬프트에 그대로 싣고, 젬에는 같은 글을 저장한다 |
+| `js/sealed.js` | **잠금 번들(2026-12-01~).** 아래 `js/config.js`·`js/gem_raw.js`·`js/prompts.js`·`gems/*.txt` 전문이 **AES-256-GCM 암호문**으로 들어 있다. 평문이 아니다 |
+| `js/vault.js` | 잠금 화면·비밀번호 검증·복호화·앱 로더(PBKDF2-SHA256 600,000회 → AES-256-GCM). 복호화 성공 뒤 `js/app.js` 를 부른다 |
+| `js/config.js` | *(잠금 번들 안 — `unseal_bundle.py` 로 `.src/js/config.js`)* 규칙 데이터의 정본. `BS.VERSION`·`BS.RULESET`(판본 요약), `BS.IMAGE_BASELINE`(썸네일 1·2·본문 이미지 영문 프롬프트), `BS.HUB_BANNER`(3:1 배너), `BS.SLOP_RULES`(AI 말투), `BS.TITLE_TREND`(7각도·5대 필터·클릭 3축·금지어·**frontHook 1초 훅**·**existingTitle 기존 제목 규칙**)·`BS.TITLE_BALANCE`(**제목 균형 3기둥**·v2.5.3)·`BS.TOPIC_PURPOSE`(**목적형 글감 5가지**·v2.5.3), `BS.TITLE_FILTERS`, `BS.SEARCH_BODY`(검색 유입·체류·전환), `BS.COMPARE`(비교 3열 표), `BS.READER_CENTER`(구독자 중심), `BS.DEPTH`(2,000자·소제목 4~5·**소제목마다 다섯 단**), `BS.SNS_DISCLOSURE`(대가성), `BS.BLOGS`(4대 블로그), `BS.INTERNAL_LINKS`(내부링크·긍정사랑 제외) |
+| `js/prompts.js` | *(잠금 번들 안 — `.src/js/prompts.js`)* 1단계 초안·2단계 검수 프롬프트 조립. 위 상수를 읽어 프롬프트에 싣는다(`blogArticlePrompt`·`searchBodyBlock`·`compareBlock`·`gemRawRules` 등). **규칙 문장을 새로 쓰지 않는다 — config.js 문장을 그대로 쓴다.** |
+| `js/gem_raw.js` | *(잠금 번들 안 — `.src/js/gem_raw.js`)* **제미나이 스킬에 넣는 글의 원본.** `directive`(지침, 10,557자 · v2.5.3) + `knowledge`(지식 파일, 36,836자 · v2.5.3 숫자·15자 잔재 정리) + `sources`(chars/bytes/sha256). 작업실이 이 전문을 프롬프트에 그대로 싣고, 젬에는 같은 글을 저장한다 |
 | `js/app.js` | 화면·후처리(목차 앵커 자동 제거, 본문 밖 이미지 프롬프트 분리, 글자 수 계산 등) |
 | `js/jinjin-posts.js` | 긍정사랑(000jinjin000) 기존 글 201편 — 자동 내부링크 대상에서 제외된 블로그의 수동 링크 후보 |
 | `index.html` | 화면 골격·푸터 업데이트 기록(접기)·캐시 버스터 6곳 |
@@ -46,15 +83,15 @@ repos/blog-studio/_BIBLE.md 먼저 읽고 시작해. 오늘 할 일: [한 줄].
 
 | # | 계정 | 스킬 이름 | 역할 | 반영 판본 | 저장·검증 상태 |
 |---|---|---|---|---|---|
-| 1 | `mama062624@gmail.com` | `올인원-슈퍼-젬-v3-3` | **원본.** 4대 블로그 원고·숏폼·스레드·카드뉴스·이미지 프롬프트 | **v2.5.3** (지침 10,557자) | ✅ 11-28 저장 → 페이지 새로고침·재진입 후 **102줄·22,162 bytes** = sha256 `ee77c6e8…` 정본과 **글자 단위 일치** · 같은 날 실채팅 실테스트 PASS(균형 제목 7종 + 본문 5단·2,678자) |
-| 2 | `mama2624@gmail.com` | `올인원-슈퍼-젬-v3-3-062624-원본-복제` | 1의 사본(2번째 줄만 사본 문구) | **v2.5.3** (10,587자) | ✅ 저장 → 새로고침·재진입 후 **102줄·22,204 bytes** = sha256 `94d5c82b…` · ⚠️ 첨부에 옛 지식 파일(v2.4.3 시절)이 남아 있음 — 모델에 전달되진 않지만 교체 권장 |
-| 3 | `mama2624@gmail.com` | `긍정예찬-질환-증상-검사-전용젬` | 긍정예찬(2sunshines) 전용 질환·검사 원고 | **긍정사랑 검증 제목 모델**(11-28 통째 재구성, 10,908자) | ✅ 11-28 저장 → 새로고침·재진입 대조 **112줄·10,908자(UTF-16 10,911)·sha256 `6bf572f4…`** = `work/gems-1128-geungjeongyechan/new_directive.txt` · 옛 `[2026-11-28 갱신]` 덧붙임·아이보리 썸네일 문구 0건 · 실채팅 `@` 호출 제목 6종+🏆 PASS |
-| 4 | `mama062624@gmail.com` | `실시간-키워드-제목-발굴-젬` | 키워드·제목만 뽑는 리서처(원고 없음) | **v2.5.3 + 공식 1차 소스**(11-29, 8,064 → **8,675자**) | ✅ 11-29 저장 → 새로고침·재진입 후 **97줄** = `gems/keyword-gem-original-062624.txt`(sha256 `86b9e33c…`)와 글자 단위 일치 |
-| 5 | `mama2624@gmail.com` | `실시간-키워드-제목-발굴-젬` | 4의 사본(첫 줄만 사본 문구) | **v2.5.3 + 공식 1차 소스**(11-29, 8,046 → **8,657자**) | ✅ 11-29 저장 → 새로고침·재진입 후 **97줄** = `gems/keyword-gem-copy-062624.txt`(sha256 `cf827cc3…`)와 글자 단위 일치 |
+| 1 | `보조 계정` | `올인원-슈퍼-젬-v3-3` | **원본.** 4대 블로그 원고·숏폼·스레드·카드뉴스·이미지 프롬프트 | **v2.5.3** (지침 10,557자) | ✅ 11-28 저장 → 페이지 새로고침·재진입 후 **102줄·22,162 bytes** = sha256 `ee77c6e8…` 정본과 **글자 단위 일치** · 같은 날 실채팅 실테스트 PASS(균형 제목 7종 + 본문 5단·2,678자) |
+| 2 | `주 계정` | `올인원-슈퍼-젬-v3-3-062624-원본-복제` | 1의 사본(2번째 줄만 사본 문구) | **v2.5.3** (10,587자) | ✅ 저장 → 새로고침·재진입 후 **102줄·22,204 bytes** = sha256 `94d5c82b…` · ⚠️ 첨부에 옛 지식 파일(v2.4.3 시절)이 남아 있음 — 모델에 전달되진 않지만 교체 권장 |
+| 3 | `주 계정` | `긍정예찬-질환-증상-검사-전용젬` | 긍정예찬(2sunshines) 전용 질환·검사 원고 | **긍정사랑 검증 제목 모델**(11-28 통째 재구성, 10,908자) | ✅ 11-28 저장 → 새로고침·재진입 대조 **112줄·10,908자(UTF-16 10,911)·sha256 `6bf572f4…`** = `work/gems-1128-geungjeongyechan/new_directive.txt` · 옛 `[2026-11-28 갱신]` 덧붙임·아이보리 썸네일 문구 0건 · 실채팅 `@` 호출 제목 6종+🏆 PASS |
+| 4 | `보조 계정` | `실시간-키워드-제목-발굴-젬` | 키워드·제목만 뽑는 리서처(원고 없음) | **v2.5.3 + 공식 1차 소스**(11-29, 8,064 → **8,675자**) | ✅ 11-29 저장 → 새로고침·재진입 후 **97줄** = `gems/keyword-gem-original-062624.txt`(sha256 `86b9e33c…`)와 글자 단위 일치 |
+| 5 | `주 계정` | `실시간-키워드-제목-발굴-젬` | 4의 사본(첫 줄만 사본 문구) | **v2.5.3 + 공식 1차 소스**(11-29, 8,046 → **8,657자**) | ✅ 11-29 저장 → 새로고침·재진입 후 **97줄** = `gems/keyword-gem-copy-062624.txt`(sha256 `cf827cc3…`)와 글자 단위 일치 |
 
 - 스킬 이름은 **4종**, 계정별 사본까지 세면 **5곳**입니다. "젬 4곳"이라고 할 때는 이 4종을 말합니다.
 - 1·2번의 지침·지식 **글자 수·sha256은 `js/gem_raw.js` `sources`에** 있습니다(`directive` sha256 `a712a0c6…`, 22,403 bytes / `knowledge` sha256 `ddab9e7e…`, 70,057 bytes).
-- 4·5번 `실시간-키워드-제목-발굴-젬` 지침 정본은 **`gems/keyword-gem-original-062624.txt`**(사본은 `...-copy...`), 글자 수·sha256은 `gems/keyword-gem-meta.json`에 있습니다. 정본을 고치면 `python3 repos/blog-studio/tools/build_keyword_gem.py`로 사본·붙여넣기 파일·해시를 한 번에 맞춥니다.
+- 4·5번 `실시간-키워드-제목-발굴-젬` 지침 정본은 **잠금 번들 안의 `gems/keyword-gem-original-062624.txt`**(사본은 `...-copy...` · 2026-12-01 부터 평문 파일은 저장소에 없고 `.src/gems/` 에 풀어서 씁니다), 글자 수·sha256은 `gems/keyword-gem-meta.json`에 있습니다. 정본을 고치면 `python3 repos/blog-studio/tools/build_keyword_gem.py`로 사본·붙여넣기 파일·해시를 한 번에 맞춥니다.
 - 3번은 1·2번과 **역할 경계**가 다릅니다: 질환 자체의 소견·수치·치료는 긍정사랑 몫이고, 이 스킬은 "대표 증상 → 어떤 검사로 확인 → 내 상황이면 무엇부터" 축만 씁니다. 영양제·건기식 효능 섹션은 만들지 않습니다.
 - 레거시(수정 대상 아님, 참고만): `mama2624`의 `긍정사랑-전용-프롬프트-v4`·`슈퍼프롬프트-v3`·`긍정사랑-해외영문-블로그-변환-v3`.
 
@@ -68,7 +105,7 @@ repos/blog-studio/_BIBLE.md 먼저 읽고 시작해. 오늘 할 일: [한 줄].
 | `link.gold-queen.com` | **골드퀸 허브** (`@mama2624/gold-queen-link`) | 모든 원고·스레드·숏폼의 **유일한 유도 링크**(서명 `블로그명 · https://link.gold-queen.com`). GA4 `G-W5QVTMMRBY`. 애드센스는 `enabled=false` |
 | `mama2624.github.io/blog-studio/` | 작업실 | 이 문서의 코드 정본. 공개 저장소·`noindex` |
 
-- 애드센스 게시자 ID `ca-pub-3479064308586347`(`mama2624@gmail.com`), 4곳 `ads.txt` 200 OK.
+- 애드센스 게시자 ID `ca-pub-3479064308586347`(`주 계정`), 4곳 `ads.txt` 200 OK.
 - **세트 동기화(11-17 지시)**: `dalbit-spoon`·`gold-queen-link`·`blog-studio` 중 하나를 고치면 제목·칩·푸터·메타태그·`sitemap.xml`까지 **묻지 말고 함께** 맞춥니다.
 
 ### 1-4. 네이버 4대 블로그
@@ -89,7 +126,7 @@ repos/blog-studio/_BIBLE.md 먼저 읽고 시작해. 오늘 할 일: [한 줄].
 |---|---|
 | **지연님(사용자)** | 최종 결정 · 직접 발행 · 결제 · 본인인증/로그인. **창 밖으로 나가는 행동의 승인권자** |
 | **크리(우리)** | 지시·검수·조율 + 작업실·젬·문서 같은 **내부 제작 실행**. 메일·댓글·DM·전화·외부 1:1 문의·발행은 승인 후 |
-| **진진** — 박지연 님(`@parkjiyeon18`)의 피클 | `blog-studio` 개발 · `www` 영문 21:00 점검(우리 예약 `paused`) · 직접 결제. **모든 작업은 진진과 공유**(11-24 지시) |
+| **진진** — 협업 파트너 님의 피클 | `blog-studio` 개발 · `www` 영문 21:00 점검(우리 예약 `paused`) · 직접 결제. **모든 작업은 진진과 공유**(11-24 지시) |
 | 서브에이전트·GitHub Actions | 실질 실행(원고·브라우저 작업·수집·배포) |
 
 ---
@@ -216,6 +253,7 @@ curl -s https://mama2624.github.io/blog-studio/js/config.js | grep -m1 'BS.VERSI
 
 | 날짜 | 판본 | 무엇을 바꿨나 | 반영 대상 | 검증 |
 |---|---|---|---|---|
+| 2026-12-01 | **잠금 v2.6.0** | **진짜 암호화 잠금 + 개인정보 정리.** ① `js/sealed.js` 신설 — 설정·프롬프트·젬 원문(AES-256-GCM · PBKDF2-SHA256 600,000회)으로 통합, 평문 `js/config.js`·`js/gem_raw.js`·`js/prompts.js`·`gems/*.txt` 삭제. ② `js/vault.js` — 잠금 화면·복호화·앱 로더, **복호화 성공 뒤에만 `js/app.js` 로드**. ③ `js/app.js` 의 단일 SHA-256 `LOCK_HASH`·`display:none` 잠금 제거. ④ `블로그-작업현황.html` 본문 전체 암호화(+탭 세션 기억·🔒 잠그기 버튼). ⑤ `robots.txt`(`Disallow: /`) 추가. ⑥ 이메일 2개 → `주 계정`·`보조 계정`, 협업 파트너 실명·핸들 마스킹. ⑦ `tools/seal_bundle.py`·`unseal_bundle.py`·`seal_page.py`·`seal_lib.py` 추가 | `js/sealed.js`·`js/vault.js`·`js/app.js`·`index.html`·`블로그-작업현황.html`·`robots.txt`·`_BIBLE.md`·`README.md`·`gems/README.md`·`gems/keyword-gem-meta.json`·`tools/*` | `work/bs-seal-test/test_seal.py` · GitHub Pages 라이브 확인(오답 거부·정답 복호화·필터·검색) |
 | 2026-11-28 | **v2.5.3** | **제목 균형 + 본문 깊이 다섯 단**. ① `BS.TITLE_BALANCE` 신설 — 3기둥(불편·궁금증 / 수치·기한·손익 / 신뢰)을 한 제목에, 가벼운 감탄 구어체(`~날리고 있었네요`)·백과사전 끝말·제도 안내문 3종 배제(지연님 "제목도 저거에 균형맞춰서"). ② `BS.DEPTH` — 공백 제외 **2,000자 이상**(표준 2,000~2,500)·소제목 4~5개·하나당 **350~500자**, 소제목마다 **다섯 단**(정답→원리→계산 한 줄→실수·함정→할 행동 1가지). ③ `BS.TOPIC_PURPOSE` 신설 — 목적형·불편 해결형 5가지 우선(스레드 `BAXjnR6vMv`·`_1JOT48Ls`). ④ 젬 지침 다이어트 — 형식 설명 약 1,900자 압축하고 위 세 블록을 최상단에 넣어 **10,564 → 10,557자**(지연님 "글 작성한거 볼때마다 부족해보여"). ⑤ SEO 1번이 "검색어를 제목 맨 앞에"라고 v2.5.2와 모순되던 문장 수정 | `js/config.js`(`TITLE_BALANCE`·`TOPIC_PURPOSE`·`DEPTH`·`TITLE_TREND`·`AUDIT_PASS1`·`CLUSTER`·`PLAN`·`LENGTHS`) · `js/prompts.js`(`titleBalanceBlock`·`topicPurposeBlock`·1·2단계·묶음·지도) · `js/gem_raw.js` directive · `index.html`·`README.md`·이 문서 | `work/bs253-test/test_v253.py` · 젬 4곳 반영은 §3-2 |
 | 2026-11-28 | **v2.5.2** | **홈판 클릭형 제목 중심**: 제목 맨 앞을 검색어(앞 15자)에서 **1초 훅(내 돈·손해·기한·반전·공감)**으로 바꾸고, 메인 검색 키워드는 제목 문장 안에·정확한 검색어는 본문 첫 화면(3초 핵심정리 첫 줄·서두 첫 문장·H2)에서 챙기게 했다. 입력의 `[실시간 선점] 추천 제목:`은 소재로만 받고 **7각도 후보 7종 + 🏆 추천 1선**을 강제했다. 제도 안내문 어조(`~안 하고 ~두면 ~손해 봅니다`·`~하는 이유`·`~알아보기`) 금지 예시 추가. 지연님 `"여전히 제목 설정이 검색형으로 나온다"` | `js/config.js`(`TITLE_TREND.keywordRule`·`frontHook`·`existingTitle`·`SEARCH_BODY`·`PLAN`·`LINKGUIDE.titleRules`·`AUDIT_PASS1`) · `js/prompts.js`(1단계·검수·블로거·지도) · `js/gem_raw.js` directive(9,675→**10,564자**)·knowledge(35,239→**36,287자**) | `work/bs252-test/test_v252.py` · 젬 4곳 반영은 §3-2 |
 | 2026-11-27 | **v2.4.8** | **검색 유입·체류·수익 전환 본문** 신설(`BS.SEARCH_BODY`): 검색 키워드 앞 15자·서두 첫 문장, 수치 시뮬레이션(새 표 없이 본문 한 줄), 2열/3열 표 지시 충돌 해소, 전환 지점 1곳. **첨부 파일 없이 실행** 가드(`gemRawRules` 앞 3줄) 추가 | `js/config.js`(SEARCH_BODY) · `js/prompts.js`(`searchBodyBlock`, 1·2단계, AUDIT_PASS1) · `js/gem_raw.js` **불변** | `12a11b8` → `afd62ac` → `e02a393` · `work/bs248-test/test_v248.py` |

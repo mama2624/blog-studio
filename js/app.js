@@ -9953,189 +9953,25 @@
 
   /* ---------------- 초기화 ---------------- */
   /* ============================================================
-     🔒 입장 잠금 (v2.1.1 · 2026-11-18)
-     지연님·크리 님만 들어오는 전용 작업실이다. 그래서 앱 화면은 잠금을 풀기 전에는
-     아예 보이지 않고(html.locked → body 의 잠금 화면 말고 전부 숨김), 비밀번호도
-     소스에 평문으로 두지 않는다 — 입력값을 SHA-256 으로 해싱해 해시하고 비교만 한다.
-       · crypto.subtle(https·localhost) 우선, 없으면 같은 SHA-256 순수 JS 폴백
-         (http 로컬 테스트·구형 브라우저도 같은 결과로 통과)
-       · 해제하면 localStorage 'bs.unlock.v2' 에 그 해시를 남겨 새로고침해도 유지된다
-       · ⚙️ 설정의 '🔒 화면 잠그기' 로 언제든 다시 잠근다 (기억도 함께 지운다)
-       · 해제 기억 키에 버전(v2)을 붙였다 — 이전 버전이 남긴 기억은 아예 읽지 않으므로,
-         비밀번호를 바꾸면 예전에 풀어 둔 브라우저도 첫 화면부터 다시 잠긴다.
+     🔒 입장 잠금 (v2.6.0 · 2026-12-01) — 이제 **암호화**다
+     설정·프롬프트·젬 원문은 js/sealed.js(AES-256-GCM)에만 있고, js/vault.js 가
+     비밀번호로 열쇠를 만들어 복호화한 **뒤에야** 이 파일을 불러온다.
+       · 예전 단일 SHA-256 비밀번호 해시(LOCK_HASH)와 화면 가림(html.locked) 방식은 지웠다
+       · 해제 기억은 vault 가 이 브라우저에 파생 열쇠만 둔다(localStorage 'bs.vault.v3')
+       · ⚙️ 설정의 '🔒 화면 잠그기' → 열쇠를 지우고 새로고침(복호문도 메모리에서 사라진다)
      ============================================================ */
-  var K_UNLOCK = "bs.unlock.v2";        // v2.2.0 — 이전 키(bs.unlocked)의 해제 기억은 무효
-  var K_UNLOCK_OLD = "bs.unlocked";     // 지우기만 한다(예전 기억 청소)
-  /* SHA-256("비밀번호") — 평문은 코드 어디에도 없다. 바꿀 때는 이 값만 새 해시로 교체한다. */
-  var LOCK_HASH = "af6dab2207e14431a4137029b4dbd46f3b78f63579c001420767f76d63bcdbed";
-  var SHA_K = [
-    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
-    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
-    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
-    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
-    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
-    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
-    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
-    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
-  ];
-  var lockOn = false;      // 지금 잠겨 있는지 (화면 상태)
-  var lockBound = false;   // 잠금 화면 이벤트를 걸었는지
-  var booted = false;      // 앱 초기화(init)를 한 번이라도 마쳤는지
+  var booted = false;      // 앱 초기화(initApp)를 한 번이라도 마쳤는지
 
-  function lockRotr(x, n) { return (x >>> n) | (x << (32 - n)); }
-
-  /* 문자열 → UTF-8 바이트 (비밀번호는 숫자지만 한글·기호도 같은 방식으로 다룬다) */
-  function lockBytes(str) {
-    var out = [], i, c, c2, cp;
-    for (i = 0; i < str.length; i++) {
-      c = str.charCodeAt(i);
-      if (c < 0x80) out.push(c);
-      else if (c < 0x800) out.push(0xc0 | (c >> 6), 0x80 | (c & 63));
-      else if (c < 0xd800 || c >= 0xe000) out.push(0xe0 | (c >> 12), 0x80 | ((c >> 6) & 63), 0x80 | (c & 63));
-      else {
-        c2 = str.charCodeAt(++i);
-        cp = 0x10000 + (((c & 0x3ff) << 10) | (c2 & 0x3ff));
-        out.push(0xf0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
-      }
-    }
-    return out;
-  }
-
-  /* 순수 JS SHA-256 — crypto.subtle 이 없는 http·구형 환경용. 결과는 subtle 과 같다. */
-  function lockSha256Js(str) {
-    var bytes = lockBytes(str), len = bytes.length, bitLen = len * 8;
-    var total = (((len + 8) >> 6) + 1) * 16, w = [], wv = [], i, off;
-    for (i = 0; i < total; i++) w[i] = 0;
-    for (i = 0; i < len; i++) w[i >> 2] |= bytes[i] << (24 - (i % 4) * 8);
-    w[len >> 2] |= 0x80 << (24 - (len % 4) * 8);
-    w[total - 2] = Math.floor(bitLen / 4294967296) | 0;
-    w[total - 1] = bitLen | 0;
-    var H = [0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
-             0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19];
-    for (i = 0; i < 64; i++) wv[i] = 0;
-    for (off = 0; off < total; off += 16) {
-      var a, b, c, d, e, f, g, h, t1, t2;
-      for (i = 0; i < 16; i++) wv[i] = w[off + i] | 0;
-      for (i = 16; i < 64; i++) {
-        wv[i] = (wv[i - 16]
-          + (lockRotr(wv[i - 15], 7) ^ lockRotr(wv[i - 15], 18) ^ (wv[i - 15] >>> 3))
-          + wv[i - 7]
-          + (lockRotr(wv[i - 2], 17) ^ lockRotr(wv[i - 2], 19) ^ (wv[i - 2] >>> 10))) | 0;
-      }
-      a = H[0]; b = H[1]; c = H[2]; d = H[3]; e = H[4]; f = H[5]; g = H[6]; h = H[7];
-      for (i = 0; i < 64; i++) {
-        t1 = (h + (lockRotr(e, 6) ^ lockRotr(e, 11) ^ lockRotr(e, 25))
-              + ((e & f) ^ (~e & g)) + SHA_K[i] + wv[i]) | 0;
-        t2 = ((lockRotr(a, 2) ^ lockRotr(a, 13) ^ lockRotr(a, 22))
-              + ((a & b) ^ (a & c) ^ (b & c))) | 0;
-        h = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
-      }
-      H[0] = (H[0] + a) | 0; H[1] = (H[1] + b) | 0; H[2] = (H[2] + c) | 0; H[3] = (H[3] + d) | 0;
-      H[4] = (H[4] + e) | 0; H[5] = (H[5] + f) | 0; H[6] = (H[6] + g) | 0; H[7] = (H[7] + h) | 0;
-    }
-    var hex = "";
-    for (i = 0; i < 8; i++) hex += ("00000000" + (H[i] >>> 0).toString(16)).slice(-8);
-    return hex;
-  }
-
-  /* 입력값 → SHA-256 16진 문자열 (subtle 있으면 subtle, 없으면 순수 JS) — 항상 Promise */
-  function lockHashPin(pin) {
-    var text = String(pin == null ? "" : pin);
-    var cr = (typeof window !== "undefined" && window.crypto) ? window.crypto : null;
-    if (cr && cr.subtle && typeof cr.subtle.digest === "function" && typeof TextEncoder === "function") {
-      try {
-        return cr.subtle.digest("SHA-256", new TextEncoder().encode(text)).then(function (buf) {
-          var b = new Uint8Array(buf), s = "";
-          for (var i = 0; i < b.length; i++) s += ("0" + b[i].toString(16)).slice(-2);
-          return s;
-        });
-      } catch (e) { /* 아래 순수 JS 폴백 */ }
-    }
-    return Promise.resolve(lockSha256Js(text));
-  }
-
-  function lockStored() { try { return localStorage.getItem(K_UNLOCK) || ""; } catch (e) { return ""; } }
-  function lockOpen() { return LOCK_HASH.length === 64 && lockStored() === LOCK_HASH; }
-  function lockVerify(pin) { return lockHashPin(pin).then(function (h) { return h === LOCK_HASH; }); }
-
-  /* 잠금 화면 ↔ 작업실 화면 전환 — html.locked 클래스 하나로 CSS 가 본문·헤더·설정창을 모두 숨긴다 */
-  function lockSet(on) {
-    lockOn = !!on;
-    var html = document.documentElement;
-    if (html && html.classList) {
-      if (lockOn) html.classList.add("locked"); else html.classList.remove("locked");
-    }
-    var box = $("#lockScreen");
-    if (box) box.setAttribute("aria-hidden", lockOn ? "false" : "true");
-    if (lockOn) {
-      var inp = $("#lockInput");
-      if (inp) { inp.value = ""; try { inp.focus(); } catch (e) {} }
-      var err = $("#lockErr");
-      if (err) { err.hidden = true; err.textContent = ""; }
-    }
-  }
-
-  function lockError(msg) {
-    var err = $("#lockErr");
-    if (!err) return;
-    err.textContent = msg;
-    err.hidden = false;
-  }
-
-  function lockSubmit() {
-    var input = $("#lockInput");
-    var pin = input ? String(input.value || "").trim() : "";
-    var err = $("#lockErr");
-    if (err) { err.hidden = true; err.textContent = ""; }
-    if (!pin) { lockError("비밀번호를 입력해 주세요."); return; }
-    lockVerify(pin).then(function (ok) {
-      if (!ok) {
-        lockError("비밀번호가 맞지 않습니다.");
-        if (input) { input.value = ""; try { input.focus(); } catch (e) {} }
-        return;
-      }
-      try { localStorage.setItem(K_UNLOCK, LOCK_HASH); } catch (e) {}   // 새로고침에도 유지
-      lockSet(false);
-      if (!booted) lockBoot();      // 처음 풀 때만 앱을 깨운다 (다시 잠갔다 풀면 화면만 되돌린다)
-    });
-  }
-
-  /* 잠금 화면 입력 — Enter(폼 submit)와 '잠금 해제' 버튼이 같은 길로 들어온다 */
-  function lockBind() {
-    if (lockBound) return;
-    lockBound = true;
-    try { localStorage.removeItem(K_UNLOCK_OLD); } catch (e) {}   // v2.2.0 — 예전 버전 해제 기억 청소
-    var form = $("#lockForm");
-    var input = $("#lockInput");
-    if (form) {
-      form.addEventListener("submit", function (e) {
-        if (e && e.preventDefault) e.preventDefault();
-        lockSubmit();
-      });
-    }
-    if (input) { input.value = ""; try { input.focus(); } catch (e) {} }
-  }
-
-  /* ⚙️ 설정의 '🔒 화면 잠그기' — 이 브라우저의 해제 기억까지 지우고 다시 잠근다 */
   function lockNow() {
-    try { localStorage.removeItem(K_UNLOCK); } catch (e) {}
-    try { localStorage.removeItem(K_UNLOCK_OLD); } catch (e) {}
-    lockSet(true);
+    if (window.BS_VAULT && typeof window.BS_VAULT.relock === "function") { window.BS_VAULT.relock(); return; }
+    try { location.reload(); } catch (e) { location.href = location.pathname; }
   }
 
-  function lockBoot() {
-    if (booted) return;
-    booted = true;
-    lockSet(false);
-    initApp();
-  }
-
-  /* 앱 진입점 — 잠겨 있으면 잠금 화면만 보여 주고 앱은 깨우지 않는다 */
+  /* 앱 진입점 — vault 가 복호화에 성공한 뒤에만 이 파일이 불러진다 */
   function init() {
     if (booted) return;
-    lockBind();
-    if (!lockOpen()) { lockSet(true); return; }
-    lockBoot();
+    booted = true;
+    initApp();
   }
 
   function initApp() {
@@ -10804,18 +10640,11 @@
       '</tr></thead><tbody>' + p.groups.map(mapRowHtml).join("") + "</tbody></table>";
   };
   BS.stageLabels = function () { return { draft: stageLabel("draft"), audit: stageLabel("audit") }; };
-  /* v2.1.1 검증용 — 잠금 해시·해제 여부·해제/재잠금을 콘솔에서 직접 확인
-     예: BS.lock.hash("입력값")  ·  BS.lock.open()  ·  BS.lock.verify(x) */
+  /* v2.6.0 검증용 — 잠금은 js/vault.js 가 관리한다(콘솔: BS.lock.lockNow() · BS.lock.vault()) */
   BS.lock = {
-    key: K_UNLOCK,
-    hash: LOCK_HASH,
-    sha256: lockSha256Js,
-    hashPin: lockHashPin,
-    verify: lockVerify,
-    open: lockOpen,
-    on: function () { return lockOn; },
-    lockNow: lockNow,
-    unlock: lockSubmit
+    on: function () { return false; },          // 잠금 화면은 vault 가 걷는다(이 파일은 이미 열린 뒤에 뜬다)
+    vault: function () { return window.BS_VAULT || null; },
+    lockNow: lockNow
   };
 
   /* v2.3.7 검증용 — 🏷️ 의도 태그·급상승 배지를 콘솔에서 직접 확인

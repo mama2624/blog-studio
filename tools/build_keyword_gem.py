@@ -4,8 +4,12 @@
 
   python3 repos/blog-studio/tools/build_keyword_gem.py
 
-· 정본: gems/keyword-gem-original-062624.txt  (mama062624@gmail.com 스킬 지침)
-· 사본: gems/keyword-gem-copy-062624.txt      (mama2624@gmail.com 사본 — 첫 줄만 다르다)
+· 정본: .src/gems/keyword-gem-original-062624.txt  (보조 계정 스킬 지침 · 잠금 번들 안)
+· 사본: .src/gems/keyword-gem-copy-062624.txt      (주 계정 사본 — 첫 줄만 다르다)
+
+※ v2.6.0(2026-12-01) — 젬 지침 평문은 저장소에 두지 않는다. js/sealed.js(AES-256-GCM)에 들어 있고,
+   고치려면 python3 tools/unseal_bundle.py 로 .src/ 에 풀어 이 스크립트를 돌린 뒤
+   python3 tools/seal_bundle.py 로 다시 잠근다.
 · 붙여넣기: work/bs253/keyword-gem-v253-062624.txt / -copy.txt (제미나이 편집기에 붙이는 파일)
 · 로그:  gems/keyword-gem-meta.json (글자 수·bytes·sha256 — 테스트가 이 값을 본다)
 
@@ -17,16 +21,16 @@ import os
 
 ROOT = "/workspace"
 REPO = os.path.join(ROOT, "repos/blog-studio")
-GEMS = os.path.join(REPO, "gems")
+GEMS = os.path.join(REPO, ".src", "gems")   # v2.6.0 — 정본·사본은 잠금 번들을 푼 .src/ 에서 읽는다
 ORIG = os.path.join(GEMS, "keyword-gem-original-062624.txt")
 COPY = os.path.join(GEMS, "keyword-gem-copy-062624.txt")
-META = os.path.join(GEMS, "keyword-gem-meta.json")
+META = os.path.join(REPO, "gems", "keyword-gem-meta.json")   # 해시·글자 수 색인만 공개한다
 PASTE_DIR = os.path.join(ROOT, "work/bs253")
 PASTE_ORIG = os.path.join(PASTE_DIR, "keyword-gem-v253-062624.txt")
 PASTE_COPY = os.path.join(PASTE_DIR, "keyword-gem-v253-062624-copy.txt")
 
-COPY_HEADER = ("※ 이 Gem은 mama062624@gmail.com의 '실시간 키워드·제목 발굴 젬'을 그대로 복제한 "
-               "사본입니다. [원본: mama062624@gmail.com]")
+COPY_HEADER = ("※ 이 Gem은 보조 계정의 '실시간 키워드·제목 발굴 젬'을 그대로 복제한 "
+               "사본입니다. [원본: 보조 계정]")
 
 
 def stat(text):
@@ -57,8 +61,8 @@ def main():
                 "(나라일터·잡알리오 / 정책브리핑·보조금24·부처 보도자료 / 청약홈). "
                 "v2.5.3 규칙·해시는 그대로 두고 키워드 젬 본문에만 [공식 1차 소스] 절과 검색 실행 순서 한 줄을 더했다.",
         "copyHeader": COPY_HEADER,
-        "original": dict(stat(orig_text), file="gems/keyword-gem-original-062624.txt"),
-        "copy": dict(stat(copy_text), file="gems/keyword-gem-copy-062624.txt"),
+        "original": dict(stat(orig_text), file=".src/gems/keyword-gem-original-062624.txt"),
+        "copy": dict(stat(copy_text), file=".src/gems/keyword-gem-copy-062624.txt"),
         "paste": {
             "original": os.path.relpath(PASTE_ORIG, ROOT),
             "copy": os.path.relpath(PASTE_COPY, ROOT),

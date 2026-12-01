@@ -7,7 +7,7 @@
 **내 블로그 전체 글목록**을 대조해 data/seo-opportunities.json 한 파일을 만든다.
 
 ■ 입력
-  1) 서치콘솔 실적 ZIP — mama2624@gmail.com 서치콘솔 → 실적 → 28일 → 내보내기 → CSV 다운로드
+  1) 서치콘솔 실적 ZIP — 주 계정 서치콘솔 → 실적 → 28일 → 내보내기 → CSV 다운로드
      · sc-domain:gold-queen.com (blog.gold-queen.com·in.gold-queen.com·sub·www·saju·link 전부 포함)
      · 티스토리 URL 속성(blog-gold-queen.tistory.com 등)을 따로 내려받았으면 --zip 을 여러 번 준다
      · ZIP 안에서 '페이지.csv'(페이지별 클릭·노출·CTR·게재순위)와 '검색어 수.csv'를 읽는다
