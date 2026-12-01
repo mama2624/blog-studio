@@ -19,6 +19,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
 import os
@@ -196,7 +197,7 @@ CSS = """
     font-size:11.5px;font-weight:800;color:#8A5A2B;background:#FFF9EE;border:1px solid var(--line);
     border-radius:10px;padding:5px 9px}
   .free .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:6px}
-  .free .row .go,.free .row .copy{margin-top:0}
+  .free .row .go,.free .row .copy,.free .row .del{margin-top:0}
   .auth{display:inline-block;font-size:9.5px;font-weight:800;padding:1px 6px;border-radius:999px;vertical-align:1px;white-space:nowrap}
   .auth.ok{background:#EFFAF4;color:#3C7A66;border:1px solid #CDEBDF}
   .auth.warn{background:#FFF1EC;color:#B4553D;border:1px solid #FFD9CD}
@@ -208,15 +209,26 @@ CSS = """
   .asg.j{background:#FDEFF3;color:#B4577A;border-color:#F8D5E0}
   .asg.a{background:#EFF6FA;color:#3D7590;border-color:#CFE6F2}
 
-  /* 📋 지시 복사 */
-  .copy{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:5px 9px;border-radius:10px;
-    border:1px solid #E6D8C0;background:#FFFDF8;color:#8A6A45;font-family:inherit;font-size:11px;
-    font-weight:800;line-height:1.2;cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+  /* ⚡ 바로 지시 / 🗑 삭제 */
+  .copy,.del{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:5px 9px;border-radius:10px;
+    font-family:inherit;font-size:11px;font-weight:800;line-height:1.2;cursor:pointer;
+    transition:background .15s,border-color .15s,color .15s}
+  .copy{border:1px solid #E6D8C0;background:#FFFDF8;color:#8A6A45}
   .copy:hover{background:#FFF4DC;border-color:#E3CA9E;color:#7A5A34}
   .copy:active{transform:translateY(1px)}
   .copy:focus-visible{outline:2px solid #E3A857;outline-offset:2px}
   .copy.ok{background:#EFFAF4;border-color:#9FD3BC;color:#2F7A5E}
   .copy[disabled]{opacity:1;cursor:default}
+  .del{border:1px solid #EADFD8;background:#FFFCFB;color:#9A6F63}
+  .del:hover{background:#FFF1EC;border-color:#F3CFC4;color:#B4553D}
+  .del:active{transform:translateY(1px)}
+  .del:focus-visible{outline:2px solid #E3A857;outline-offset:2px}
+  [data-hide-key].is-hidden{display:none !important}
+  .restore{margin:10px 0 0;padding:0;border:0;background:none;font-family:inherit;font-size:11px;font-weight:800;
+    color:#A08A72;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+  .restore:hover{color:#7A5A34}
+  .restore:focus-visible{outline:2px solid #E3A857;outline-offset:2px}
+  .restore[hidden]{display:none}
 
   .links{display:flex;flex-wrap:wrap;gap:8px}
   .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#5C4F41;
@@ -355,8 +367,24 @@ def copy_text(item, verb: str, hint: str) -> str:
 
 
 def copy_button(text: str) -> str:
-    return ('<button type="button" class="copy" data-copy="%s" aria-label="이 항목 지시문을 클립보드로 복사">'
-            '📋 지시 복사</button>' % attr(text))
+    return ('<button type="button" class="copy" data-copy="%s" aria-label="이 항목 지시문을 복사하고 피클 앱을 엽니다">'
+            '⚡ 바로 지시</button>' % attr(text))
+
+
+# ── 🗑 삭제 (2026-12-01 지시) — 화면에서만 숨긴다. today.json 은 건드리지 않는다. ──
+def hide_key(sec: str, item) -> str:
+    """항목 키 = 섹션 + 제목 해시. 날짜는 localStorage 키 쪽에 붙으므로 같은 항목은 날마다 새로 산다."""
+    title = (item.get("title") or "").strip() if isinstance(item, dict) else ""
+    return "%s-%s" % (sec, hashlib.sha1(title.encode("utf-8")).hexdigest()[:10])
+
+
+def hide_attrs(sec: str, item) -> str:
+    return ' data-hide-key="%s" data-sec="%s"' % (attr(hide_key(sec, item)), attr(sec))
+
+
+def delete_button() -> str:
+    return ('<button type="button" class="del" aria-label="이 항목을 오늘 화면에서 숨기기">'
+            '🗑 삭제</button>')
 
 
 def render_team(data) -> str:
@@ -396,11 +424,12 @@ def render_urgent(items, hint: str = COPY_HINT_DEFAULT) -> str:
         cls = "dday hot" if it.get("hot") else "dday"
         note = '<small>%s</small>' % esc(it.get("note")) if it.get("note") else ""
         out.append(
-            '      <div class="%s">\n'
+            '      <div class="%s"%s>\n'
             '        <div class="n">%s</div>\n'
-            '        <div class="t"><b>%s</b>%s%s%s</div>\n'
-            '      </div>' % (cls, esc(it.get("badge")), esc(it.get("title")), owner_badge(it), note,
-                             copy_button(copy_text(it, COPY_VERB_DEFAULT, hint))))
+            '        <div class="t"><b>%s</b>%s%s%s %s</div>\n'
+            '      </div>' % (cls, hide_attrs("urgent", it), esc(it.get("badge")), esc(it.get("title")),
+                             owner_badge(it), note, copy_button(copy_text(it, COPY_VERB_DEFAULT, hint)),
+                             delete_button()))
     return "\n".join(out)
 
 
@@ -437,7 +466,7 @@ def render_freebies(fb, hint: str = COPY_HINT_DEFAULT) -> str:
         tone = it.get("auth_tone") or "ok"
         note = '<div class="mt">%s</div>' % esc(it.get("note")) if it.get("note") else ""
         out.append(
-            '      <div class="free">\n'
+            '      <div class="free"%s>\n'
             '        <div class="dd">%s</div>\n'
             '        <div class="bb">\n'
             '          <div class="tt">%s <span class="auth %s">%s</span>%s</div>\n'
@@ -447,12 +476,14 @@ def render_freebies(fb, hint: str = COPY_HINT_DEFAULT) -> str:
             '          <div class="row">\n'
             '            <a class="go" href="%s" target="_blank" rel="noopener noreferrer">응모·설문 열기 ↗</a>\n'
             '            %s\n'
+            '            %s\n'
             '          </div>\n'
             '        </div>\n'
             '      </div>' % (
+                hide_attrs("free", it),
                 esc(it.get("deadline")), esc(it.get("title")), tone, esc(it.get("auth")),
                 owner_badge(it), esc(it.get("org")), esc(it.get("perk")), note,
-                attr(it.get("url")), copy_button(copy_text(it, COPY_VERB_FREEBIE, hint))))
+                attr(it.get("url")), copy_button(copy_text(it, COPY_VERB_FREEBIE, hint)), delete_button()))
     return "\n".join(out)
 
 
@@ -475,9 +506,9 @@ def render_list(items, hint: str = COPY_HINT_DEFAULT) -> str:
     for it in items or []:
         note = '<small>%s</small>' % esc(it.get("note")) if it.get("note") else ""
         out.append(
-            '        <li><span class="ic">%s</span><div><b>%s</b>%s%s%s</div></li>'
-            % (esc(it.get("icon", "")), esc(it.get("title")), owner_badge(it), note,
-               copy_button(copy_text(it, COPY_VERB_DEFAULT, hint))))
+            '        <li%s><span class="ic">%s</span><div><b>%s</b>%s%s%s %s</div></li>'
+            % (hide_attrs("approvals", it), esc(it.get("icon", "")), esc(it.get("title")), owner_badge(it),
+               note, copy_button(copy_text(it, COPY_VERB_DEFAULT, hint)), delete_button()))
     return "\n".join(out)
 
 
@@ -514,9 +545,11 @@ def render(data: dict) -> str:
         free_block = (
             '  <!-- ── 무인증 무료응모·설문 ── -->\n'
             '  <section class="card">\n'
-            '    <div class="hd"><h2>🎁 무인증 무료응모·설문</h2><span class="sub">마감 유효 %d건</span></div>\n'
+            '    <div class="hd"><h2>🎁 무인증 무료응모·설문</h2><span class="sub">마감 유효 '
+            '<span data-count-for="free" data-count-unit="건">%d</span>건</span></div>\n'
             '    <div class="bd">\n'
             '      <p class="sect-note">%s</p>\n%s\n'
+            '      <button type="button" class="restore" data-sec="free" hidden></button>\n'
             '    </div>\n'
             '  </section>\n' % (len(fb["items"]), esc(fb.get("note")), render_freebies(fb, hint)))
 
@@ -583,6 +616,7 @@ __ROOM__
     <div class="hd"><h2>🔥 지금 먼저</h2><span class="sub">놓치면 손해</span></div>
     <div class="bd">
 __URGENT__
+      <button type="button" class="restore" data-sec="urgent" hidden></button>
     </div>
   </section>
 
@@ -628,11 +662,12 @@ __ROUTINE__
 
   <!-- ── 승인 대기 ── -->
   <section class="card">
-    <div class="hd"><h2>✋ 승인만 기다리는 일</h2><span class="sub">__APPROVAL_COUNT__건</span></div>
+    <div class="hd"><h2>✋ 승인만 기다리는 일</h2><span class="sub"><span data-count-for="approvals">__APPROVAL_COUNT__</span>건</span></div>
     <div class="bd">
       <ul class="list">
 __APPROVALS__
       </ul>
+      <button type="button" class="restore" data-sec="approvals" hidden></button>
     </div>
   </section>
 
@@ -649,10 +684,10 @@ __LINKS__
 __INSTALL__
 </div>
 <script>
-/* 📋 지시 복사 — 클립보드에 제목·담당만 담긴 지시문을 넣고 1.5초 '✅ 복사됨' 으로 바꿔 보여준다. */
+/* ⚡ 바로 지시 — 지시문을 클립보드에 담고 1.5초 '✅ 복사됨 · 피클 열기' 로 바꾼 뒤 피클 앱을 연다. */
 (function () {
   "use strict";
-  var FLASH_MS = 1500, LABEL = "📋 지시 복사", DONE = "✅ 복사됨";
+  var FLASH_MS = 1500, LABEL = "⚡ 바로 지시", DONE = "✅ 복사됨 · 피클 열기", OPEN_MS = 120;
   function flash(btn) {
     var label = btn.getAttribute("data-label") || LABEL;
     btn.setAttribute("data-label", label);
@@ -664,6 +699,12 @@ __INSTALL__
       btn.textContent = label;
       btn.disabled = false;
     }, FLASH_MS);
+  }
+  function openPickle() {
+    /* 앱이 있으면 피클이 열리고, 없으면 브라우저가 아무 일도 하지 않는다 — 페이지는 그대로 남는다. */
+    window.setTimeout(function () {
+      try { window.location.href = "pickle://chat"; } catch (e) {}
+    }, OPEN_MS);
   }
   function legacyCopy(text) {
     var ta = document.createElement("textarea");
@@ -683,11 +724,11 @@ __INSTALL__
   function copyText(text, btn) {
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(text).then(
-        function () { flash(btn); },
-        function () { if (legacyCopy(text)) flash(btn); });
+        function () { flash(btn); openPickle(); },
+        function () { if (legacyCopy(text)) { flash(btn); openPickle(); } });
       return;
     }
-    if (legacyCopy(text)) flash(btn);
+    if (legacyCopy(text)) { flash(btn); openPickle(); }
   }
   document.addEventListener("click", function (ev) {
     var el = ev.target;
@@ -696,6 +737,103 @@ __INSTALL__
     ev.preventDefault();
     copyText(btn.getAttribute("data-copy") || "", btn);
   }, false);
+})();
+</script>
+<script>
+/* 🗑 삭제 — 오늘 화면에서만 숨긴다(localStorage·날짜별). 날짜가 바뀌면 목록이 새로 시작된다. */
+(function () {
+  "use strict";
+  var DATE = "__HIDE_DATE__", PREFIX = "bs.secretary.hidden.v1.", KEY = PREFIX + DATE;
+  function indexOf(list, key) {
+    for (var i = 0; i < list.length; i++) { if (list[i] === key) return i; }
+    return -1;
+  }
+  function load() {
+    try {
+      var v = JSON.parse(window.localStorage.getItem(KEY) || "[]");
+      return Object.prototype.toString.call(v) === "[object Array]" ? v : [];
+    } catch (e) { return []; }
+  }
+  function save(list) {
+    try { window.localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function prune() {
+    try {
+      for (var i = window.localStorage.length - 1; i >= 0; i--) {
+        var k = window.localStorage.key(i);
+        if (k && k.indexOf(PREFIX) === 0 && k !== KEY) window.localStorage.removeItem(k);
+      }
+    } catch (e) {}
+  }
+  function nodes(sec) {
+    var q = sec ? '[data-hide-key][data-sec="' + sec + '"]' : "[data-hide-key]";
+    return Array.prototype.slice.call(document.querySelectorAll(q));
+  }
+  function keyOf(el) { return el.getAttribute("data-hide-key") || ""; }
+  function isHidden(el) { return el.classList.contains("is-hidden"); }
+  function hiddenCount(sec) {
+    return nodes(sec).filter(isHidden).length;
+  }
+  function syncRestores() {
+    var slots = document.querySelectorAll(".restore[data-sec]");
+    for (var i = 0; i < slots.length; i++) {
+      var n = hiddenCount(slots[i].getAttribute("data-sec"));
+      if (n > 0) {
+        slots[i].textContent = "숨긴 " + n + "건 다시 보기";
+        slots[i].hidden = false;
+      } else {
+        slots[i].textContent = "";
+        slots[i].hidden = true;
+      }
+    }
+  }
+  function syncCounts() {
+    var cells = document.querySelectorAll("[data-count-for]");
+    for (var i = 0; i < cells.length; i++) {
+      var sec = cells[i].getAttribute("data-count-for");
+      var unit = cells[i].getAttribute("data-count-unit") || "";
+      cells[i].textContent = String(nodes(sec).length - hiddenCount(sec)) + unit;
+    }
+  }
+  function paint() {
+    var list = load();
+    var all = nodes("");
+    for (var i = 0; i < all.length; i++) {
+      var hide = indexOf(list, keyOf(all[i])) >= 0;
+      if (hide !== isHidden(all[i])) all[i].classList.toggle("is-hidden", hide);
+    }
+    syncRestores();
+    syncCounts();
+  }
+  document.addEventListener("click", function (ev) {
+    var el = ev.target;
+    if (!el || !el.closest) return;
+    var del = el.closest(".del");
+    if (del) {
+      ev.preventDefault();
+      var host = del.closest("[data-hide-key]");
+      if (!host) return;
+      var key = keyOf(host);
+      var list = load();
+      if (indexOf(list, key) < 0) list.push(key);
+      save(list);
+      host.classList.add("is-hidden");
+      syncRestores();
+      syncCounts();
+      return;
+    }
+    var rs = el.closest(".restore[data-sec]");
+    if (rs) {
+      ev.preventDefault();
+      var sec = rs.getAttribute("data-sec");
+      var keys = nodes(sec).map(keyOf);
+      var kept = load().filter(function (k) { return indexOf(keys, k) < 0; });
+      save(kept);
+      paint();
+    }
+  }, false);
+  try { prune(); } catch (e) {}
+  paint();
 })();
 </script>
 <script>
@@ -731,7 +869,8 @@ __INSTALL__
    .replace("__APPROVAL_COUNT__", str(len(data.get("approvals") or []))) \
    .replace("__APPROVALS__", render_list(data.get("approvals"), hint)) \
    .replace("__LINKS__", render_links(data.get("links"))) \
-   .replace("__INSTALL__\n", install_block + "\n")
+   .replace("__INSTALL__\n", install_block + "\n") \
+   .replace("__HIDE_DATE__", attr(meta.get("date") or ""))
 
 
 # ─────────────────────────────────────────────────────────── 실행
