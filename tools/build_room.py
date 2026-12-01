@@ -221,8 +221,7 @@ CSS = """
   .links{display:flex;flex-wrap:wrap;gap:8px}
   .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#5C4F41;
     background:#FFF9EE;border:1px solid var(--line);border-radius:12px;padding:9px 12px;font-size:12.5px;font-weight:700}
-  .foot{text-align:center;font-size:11px;color:#B3A48F;line-height:1.6;margin-top:20px}
-  .foot b{color:#8C7D6B}
+  .foot{display:none}
   @media (max-width:380px){ .greet h1{font-size:20px} .tl li{padding-left:58px} }
 """
 
@@ -495,7 +494,7 @@ def render(data: dict) -> str:
     jj = data.get("jinjin") or {}
     fb = data.get("freebies") or {}
     inst = data.get("install") or {}
-    foot = data.get("foot") or {}
+
     meta = data.get("_meta") or {}
     title_txt = "비서실 · %s" % (meta.get("date") or "")
     hint = (data.get("copy_hint") or COPY_HINT_DEFAULT).strip() or COPY_HINT_DEFAULT
@@ -535,7 +534,7 @@ def render(data: dict) -> str:
             '  </section>\n' % (esc(inst.get("summary")),
                                  "\n".join("          <p>%s</p>" % raw(p) for p in inst["paras"])))
 
-    foot_lines = "<br>".join(esc(l) for l in foot.get("lines") or [])
+    foot_lines = None  # 푸터는 화면에서 제거(2026-12-01 지시) — today.json 의 foot 값은 쓰지 않는다
 
     return """<!doctype html>
 <html lang="ko">
@@ -648,10 +647,6 @@ __LINKS__
   </section>
 
 __INSTALL__
-  <p class="foot">
-    <b>__FOOT_TITLE__</b><br>
-__FOOT_LINES__
-  </p>
 </div>
 <script>
 /* 📋 지시 복사 — 클립보드에 제목·담당만 담긴 지시문을 넣고 1.5초 '✅ 복사됨' 으로 바꿔 보여준다. */
@@ -736,9 +731,7 @@ __FOOT_LINES__
    .replace("__APPROVAL_COUNT__", str(len(data.get("approvals") or []))) \
    .replace("__APPROVALS__", render_list(data.get("approvals"), hint)) \
    .replace("__LINKS__", render_links(data.get("links"))) \
-   .replace("__INSTALL__\n", install_block + "\n") \
-   .replace("__FOOT_TITLE__", esc(foot.get("title"))) \
-   .replace("__FOOT_LINES__", foot_lines)
+   .replace("__INSTALL__\n", install_block + "\n")
 
 
 # ─────────────────────────────────────────────────────────── 실행
