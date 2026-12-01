@@ -546,7 +546,7 @@ def render(data: dict) -> str:
             '  <!-- ── 무인증 무료응모·설문 ── -->\n'
             '  <section class="card">\n'
             '    <div class="hd"><h2>🎁 무인증 무료응모·설문</h2><span class="sub">마감 유효 '
-            '<span data-count-for="free" data-count-unit="건">%d</span>건</span></div>\n'
+            '<span data-count-for="free">%d</span>건</span></div>\n'
             '    <div class="bd">\n'
             '      <p class="sect-note">%s</p>\n%s\n'
             '      <button type="button" class="restore" data-sec="free" hidden></button>\n'
