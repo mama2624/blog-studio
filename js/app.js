@@ -9860,7 +9860,14 @@
     sort: "time",
     tick: 0,           // 1분 타이머 카운터 (ON AIR 갱신용)
     timer: null,
-    rows: []           // 지금 걸러진 상품 줄 (복사·CSV용)
+    rows: [],          // 지금 걸러진 상품 줄 (복사·CSV용)
+    /* 🗂 시간대별 상품군 정리 (v2.6.2) — 첫 그림에서 지금 시간대를 골라 두고, 사용자가 고르면 그대로 둔다 */
+    hgBand: "",        // "b0"~"b3" 시간대, "" = 하루 전체 (첫 값은 hgInit 로 채운다)
+    hgCat: "",         // "" = 전체 상품군
+    hgKw: "",          // "" = 품목 전체, HS_ITEM_KWS 의 id
+    hgInit: false,
+    hgIndex: null,     // 마지막으로 그린 묶음 (요약 복사용)
+    hgRows: []         // 지금 펼친 목록 (목록 복사용)
   };
 
   var HS_DATA_URL = "data/homeshopping.json";
@@ -10228,18 +10235,20 @@
     if (HS.price === "o10") return pr >= 100000;
     return true;
   }
+  /* 취합표·시간대별 정리가 같은 기준을 쓰도록 한 곳에 모았다 (withCat: false 면 상품군 필터를 빼고 센다) */
+  function hsRowOk(r, withCat) {
+    var p = r.prog, pr = r.prod;
+    if (HS.chan !== "all" && p.c !== HS.chan) return false;
+    if (HS.kind !== "all" && r.ch.kind !== HS.kind) return false;
+    if (withCat && HS.cat !== "all" && (pr.cat || p.cat) !== HS.cat) return false;
+    if (!hsPriceOk(pr.pr)) return false;
+    if (!HS.q) return true;
+    var q = HS.q.toLowerCase();
+    return ((pr.n || "") + " " + (pr.b || "") + " " + (pr.k || "") + " " + (p.t || "") + " " + r.ch.name).toLowerCase().indexOf(q) >= 0;
+  }
   function hsRows() {
     var all = hsProducts();
-    var out = all.filter(function (r) {
-      var p = r.prog, pr = r.prod;
-      if (HS.chan !== "all" && p.c !== HS.chan) return false;
-      if (HS.kind !== "all" && r.ch.kind !== HS.kind) return false;
-      if (HS.cat !== "all" && (pr.cat || p.cat) !== HS.cat) return false;
-      if (!hsPriceOk(pr.pr)) return false;
-      if (!HS.q) return true;
-      var q = HS.q.toLowerCase();
-      return ((pr.n || "") + " " + (pr.b || "") + " " + (pr.k || "") + " " + (p.t || "") + " " + r.ch.name).toLowerCase().indexOf(q) >= 0;
-    });
+    var out = all.filter(function (r) { return hsRowOk(r, true); });
     var sort = HS.sort;
     out.sort(function (a, b) {
       if (sort === "priceDesc") return (b.prod.pr || 0) - (a.prod.pr || 0);
@@ -10296,26 +10305,270 @@
     }
   }
 
-  /* ---------- 내보내기 ---------- */
-  function hsExportRows() {
-    return HS.rows.map(function (r) {
-      var p = r.prog, pr = r.prod, k = pr.k || pr.n || "";
-      var rec = {
-        ch: r.ch.name,
-        kind: r.ch.kind,
-        s: p.s,
-        e: p.e,
-        pgm: p.t || "",
-        cat: pr.cat || p.cat || "",
-        name: pr.n || "",
-        kw: k,
-        price: pr.pr || 0,
-        orig: pr.o || 0,
-        store: pr.u || ""
-      };
-      HS_MARKETS.forEach(function (m) { rec[m.id] = k ? m.url(k) : ""; });
-      return rec;
+  /* ---------- 🗂 시간대별 상품군 정리 (v2.6.2 · 2026-12-01) ----------
+     같은 판매상품을 '시간대 × 상품군'으로 한 번 더 묶어 본다.
+     · 시간대: 00·06·12·18시 경계, 방송 시작 시각 기준 (자정을 넘겨 끝나는 방송도 시작 시각으로 센다)
+     · 상품군: 홈쇼핑사가 표시한 분류 그대로 (생활 → '생활/주방' 표기)
+     · 칸을 누르면 그 시간대·상품군 상품이 아래에 펼쳐지고, 판매처 비교·✍️ 글감은 취합표와 똑같이 동작한다 */
+  var HS_BANDS = [
+    { id: "b0", s: 0, e: 360, label: "심야", range: "00~06" },
+    { id: "b1", s: 360, e: 720, label: "오전", range: "06~12" },
+    { id: "b2", s: 720, e: 1080, label: "오후", range: "12~18" },
+    { id: "b3", s: 1080, e: 1440, label: "저녁", range: "18~24" }
+  ];
+  var HS_CAT_ORDER = ["패션", "뷰티", "식품", "건강", "생활", "가전", "여행·보험", "기타"];
+  var HS_CAT_ALIAS = { "생활": "생활/주방" };
+  /* 상품명에만 걸리는 품목 훑기 — 분류를 새로 만들지 않고, 침구·주방 같은 품목을 한 번에 본다 */
+  var HS_ITEM_KWS = [
+    { id: "bed", label: "침구·패브릭", re: /침구|이불|베개|매트리스|침대|커튼|토퍼|패브릭|쿠션|담요|매트|시트/ },
+    { id: "kitchen", label: "주방·조리", re: /냄비|프라이팬|조리|식기|텀블러|에어프라이|전기포트|커피|블렌더|그릇|수저|도마|밀폐|용기|찜기|밥솥/ },
+    { id: "clean", label: "청소·세탁", re: /청소기|세제|유연제|걸레|청소|세탁|건조기|탈취|방향제|필터|소독/ },
+    { id: "kids", label: "유아·아동", re: /유아|아동|키즈|어린이|베이비|신생아|주니어|초등/ },
+    { id: "pet", label: "반려동물", re: /반려|강아지|고양이|펫|애견|배변/ }
+  ];
+
+  function hsBandNow() {
+    var m = hsKstMinutes();
+    for (var i = 0; i < HS_BANDS.length; i++) if (m >= HS_BANDS[i].s && m < HS_BANDS[i].e) return HS_BANDS[i];
+    return HS_BANDS[0];
+  }
+  function hsBandById(id) {
+    for (var i = 0; i < HS_BANDS.length; i++) if (HS_BANDS[i].id === id) return HS_BANDS[i];
+    return null;
+  }
+  function hsBandOf(prog) {
+    var m = hsMin(prog && prog.s);
+    if (m < 0) return null;
+    for (var i = 0; i < HS_BANDS.length; i++) if (m >= HS_BANDS[i].s && m < HS_BANDS[i].e) return HS_BANDS[i];
+    return HS_BANDS[HS_BANDS.length - 1];
+  }
+  function hsBandText(b) { return b ? b.label + " " + b.range : "하루 전체"; }
+  function hsCatOf(r) {
+    var c = (r.prod && r.prod.cat) || (r.prog && r.prog.cat) || "기타";
+    return c;
+  }
+  function hsCatText(c) { return HS_CAT_ALIAS[c] || c || "기타"; }
+  function hsKwById(id) {
+    for (var i = 0; i < HS_ITEM_KWS.length; i++) if (HS_ITEM_KWS[i].id === id) return HS_ITEM_KWS[i];
+    return null;
+  }
+  function hsKwHit(prod, kw) {
+    if (!kw) return true;
+    var s = ((prod && prod.n) || "") + " " + ((prod && prod.k) || "") + " " + ((prod && prod.b) || "");
+    return kw.re.test(s);
+  }
+  function hsTimeSort(a, b) {
+    return (hsMin(a.prog.s) - hsMin(b.prog.s)) || (a.ch.name || "").localeCompare(b.ch.name || "");
+  }
+
+  /* 시간대 × 상품군으로 세어 둔다 — 칩·합계 행까지 같은 한 번의 계산으로 */
+  function hsGroupIndex() {
+    var list = hsProducts().filter(function (r) { return hsRowOk(r, false); });
+    var cols = HS_CAT_ORDER.slice();
+    list.forEach(function (r) {
+      var c = hsCatOf(r);
+      if (cols.indexOf(c) < 0) cols.push(c);
     });
+    var cell = {}, bandTot = {}, catTot = {}, tot = 0;
+    list.forEach(function (r) {
+      var b = hsBandOf(r.prog);
+      if (!b) return;
+      var c = hsCatOf(r), k = b.id + "|" + c;
+      (cell[k] = cell[k] || []).push(r);
+      bandTot[b.id] = (bandTot[b.id] || 0) + 1;
+      catTot[c] = (catTot[c] || 0) + 1;
+      tot++;
+    });
+    Object.keys(cell).forEach(function (k) { cell[k].sort(hsTimeSort); });
+    return { list: list, cols: cols, cell: cell, bandTot: bandTot, catTot: catTot, tot: tot };
+  }
+
+  function hsPaintGroupChips(g) {
+    var band = HS.hgBand, cat = HS.hgCat, nowBand = hsBandNow().id;
+    var bbox = $("#hsHgBandChips");
+    if (bbox) {
+      var bh = HS_BANDS.map(function (b) {
+        return '<button type="button" class="chip' + (band === b.id ? " on" : "") + '" data-hgband="' + b.id + '">' +
+          esc(b.label) + ' <i class="hs-hg-chipr">' + esc(b.range) + (b.id === nowBand ? " · 지금" : "") + "</i></button>";
+      }).join("");
+      bh += '<button type="button" class="chip' + (band === "" ? " on" : "") + '" data-hgband="">하루 전체</button>';
+      bbox.innerHTML = bh;
+    }
+    var cbox = $("#hsHgCatChips");
+    if (cbox) {
+      var html = '<button type="button" class="chip' + (cat === "" ? " on" : "") + '" data-hgcat="">전체 상품군</button>';
+      html += g.cols.map(function (c) {
+        var n = g.catTot[c] || 0;
+        return '<button type="button" class="chip' + (cat === c ? " on" : "") + (n ? "" : " off") + '" data-hgcat="' + esc(c) + '">' +
+          esc(hsCatText(c)) + ' <i class="hs-hg-chipr">' + n + "</i></button>";
+      }).join("");
+      cbox.innerHTML = html;
+    }
+  }
+
+  function hsGroupRows(g, band, cat) {
+    var out = g.cell[band + "|" + cat] || [];
+    if (!out.length) {
+      /* 상품군을 고르지 않았으면 그 시간대 전체, 시간대도 '하루 전체'면 전부 */
+      out = g.list.filter(function (r) {
+        var b = hsBandOf(r.prog);
+        if (band && (!b || b.id !== band)) return false;
+        if (cat && hsCatOf(r) !== cat) return false;
+        return true;
+      }).sort(hsTimeSort);
+    }
+    return out;
+  }
+
+  function hsPaintGroup() {
+    var mat = $("#hsHgMatrix");
+    if (!mat) return;
+    var g = hsGroupIndex();
+    HS.hgIndex = g;
+    if (!HS.hgInit) { HS.hgBand = hsBandNow().id; HS.hgInit = true; }
+    if (HS.hgBand && !hsBandById(HS.hgBand)) HS.hgBand = "";
+    if (HS.hgCat && g.cols.indexOf(HS.hgCat) < 0) HS.hgCat = "";
+    var band = HS.hgBand, cat = HS.hgCat, kw = hsKwById(HS.hgKw), nowBand = hsBandNow().id;
+
+    hsPaintGroupChips(g);
+
+    /* 1) 숫자판 — 행: 시간대, 열: 상품군 */
+    var h = '<thead><tr><th scope="col" class="hs-hg-corner">시간대</th>';
+    h += g.cols.map(function (c) {
+      return '<th scope="col"' + (cat === c ? ' class="on"' : '') + '><button type="button" class="hs-hg-chbtn" data-hgcat="' + esc(c) + '">' + esc(hsCatText(c)) + '</button></th>';
+    }).join("");
+    h += '<th scope="col" class="hs-hg-sumcol">합계</th></tr></thead><tbody>';
+    HS_BANDS.forEach(function (b) {
+      h += '<tr class="' + (band === b.id ? "on " : "") + (b.id === nowBand ? "now" : "") + '">';
+      h += '<th scope="row"><button type="button" class="hs-hg-band" data-hgband="' + b.id + '">' +
+        "<b>" + esc(b.label) + (b.id === nowBand ? ' <span class="hs-hg-nowlbl">지금</span>' : "") + "</b><i>" + esc(b.range) + "</i></button></th>";
+      g.cols.forEach(function (c) {
+        var n = (g.cell[b.id + "|" + c] || []).length;
+        if (!n) { h += '<td class="hs-hg-td zero">·</td>'; return; }
+        var sel = (band === b.id && cat === c);
+        h += '<td class="hs-hg-td' + (sel ? " on" : "") + '"><button type="button" data-hgcell="' + b.id + "|" + esc(c) + '" aria-label="' +
+          esc(hsBandText(b) + " " + hsCatText(c) + " " + n + "개") + '"><b>' + n + "</b></button></td>";
+      });
+      h += '<td class="hs-hg-td hs-hg-sumcol">' + (g.bandTot[b.id] || 0) + "</td></tr>";
+    });
+    h += '</tbody><tfoot><tr><th scope="row">합계</th>';
+    h += g.cols.map(function (c) { return '<td class="hs-hg-td hs-hg-sumcol">' + (g.catTot[c] || 0) + "</td>"; }).join("");
+    h += '<td class="hs-hg-td hs-hg-sumcol grand">' + g.tot + "</td></tr></tfoot>";
+    mat.innerHTML = h;
+
+    /* 2) 펼친 목록 */
+    var base = hsGroupRows(g, band, cat);
+    var rows = kw ? base.filter(function (r) { return hsKwHit(r.prod, kw); }) : base;
+    HS.hgRows = rows;
+    var kbox = $("#hsHgKwChips");
+    if (kbox) {
+      var kh = '<button type="button" class="chip' + (!kw ? " on" : "") + '" data-hgkw="">전체</button>';
+      kh += HS_ITEM_KWS.map(function (k) {
+        var n = base.filter(function (r) { return hsKwHit(r.prod, k); }).length;
+        return '<button type="button" class="chip' + (kw && kw.id === k.id ? " on" : "") + (n ? "" : " off") + '" data-hgkw="' + k.id + '">' +
+          esc(k.label) + ' <i class="hs-hg-chipr">' + n + "</i></button>";
+      }).join("");
+      kbox.innerHTML = kh;
+    }
+
+    var list = $("#hsHgList");
+    var nowMin = hsKstMinutes();
+    if (list) {
+      list.innerHTML = rows.map(function (r) {
+        var p = r.prog, pr = r.prod, on = hsIsNow(p, nowMin);
+        return '<div class="hs-hg-row' + (on ? " on" : "") + '">' +
+          '<span class="hs-hg-time">' + esc(p.s) + "–" + esc(p.e) + (on ? '<em>방송중</em>' : "") + "</span>" +
+          '<span class="hs-hg-ch">' + esc(r.ch.name) + "</span>" +
+          '<span class="hs-hg-body"><b>' + esc(pr.n) + "</b>" +
+          (pr.b ? '<i class="hs-hg-brand">' + esc(pr.b) + "</i>" : "") +
+          (pr.k ? '<span class="hs-hg-kwtag">🔎 ' + esc(pr.k) + "</span>" : "") + "</span>" +
+          '<span class="hs-hg-price">' + (pr.pr ? hsWon(pr.pr) : "—") + "</span>" +
+          '<span class="hs-hg-acts">' +
+          (pr.u ? '<a class="hs-mk hs-mk-store" href="' + esc(pr.u) + '" target="_blank" rel="noopener">상품 ↗</a>' : "") +
+          hsMarketHtml(pr) +
+          '<button type="button" class="hs-mk hs-mk-write" data-hs-write="' + esc(pr.n) + '">✍️ 글감</button>' +
+          "</span></div>";
+      }).join("");
+    }
+    var empty = $("#hsHgEmpty");
+    if (empty) {
+      empty.textContent = HS.failed
+        ? "편성 데이터를 불러오지 못했습니다 — 채널 카드의 공식 편성표 버튼을 써 주세요."
+        : "이 시간대·상품군에는 상품이 없습니다. 다른 칸을 누르거나 '하루 전체'로 넓혀 보세요.";
+      show(empty, rows.length === 0);
+    }
+    var title = $("#hsHgDetailTitle");
+    if (title) {
+      var tb = band ? hsBandById(band) : null;
+      var scope = tb ? (tb.label + " " + tb.range) : "하루 전체";
+      title.textContent = "🕒 " + scope + " · " + (cat ? hsCatText(cat) : "전체 상품군") +
+        (kw ? " · " + kw.label : "") + " · " + rows.length + "개";
+    }
+    var cnt = $("#hsGroupCount");
+    if (cnt) cnt.textContent = g.tot ? (g.tot + "개 상품 · " + g.cols.length + "개 상품군") : "";
+    var note = $("#hsHgNote");
+    if (note) {
+      note.innerHTML = "시간대는 <b>방송 시작 시각</b> 기준(00·06·12·18시 경계)이고, 상품군은 <b>홈쇼핑사가 표시한 분류</b>를 그대로 썼습니다" +
+        "(생활 → 생활/주방). 침구·주방처럼 분류가 다른 품목은 위 <b>품목</b> 칩이나 검색어로 좁혀 보세요. 위쪽 <b>구분·검색·채널·가격대</b> 필터는 이 표에도 그대로 걸립니다(카테고리 칩만 빼고).";
+    }
+  }
+
+  /* 펼친 목록·요약 숫자를 마크다운으로 */
+  function hsHgCopyRows() {
+    var rows = HS.hgRows || [];
+    if (!rows.length) { toast("복사할 상품이 없습니다 — 시간대·상품군을 바꿔 보세요"); return; }
+    var L = ["| 방송시간 | 채널 | 상품 | 상품군 | 판매가 | 정제 키워드 | 비교 검색 |", "|---|---|---|---|---|---|---|"];
+    rows.forEach(function (r) {
+      var rec = hsRowRec(r);
+      L.push("| " + rec.s + "~" + rec.e + " | " + rec.ch + " | " + mdCell(rec.name) + " | " + mdCell(rec.cat) + " | " +
+        (rec.price ? hsWon(rec.price) : "-") + " | " + mdCell(rec.kw) + " | " +
+        "[쿠팡](" + rec.coupang + ") [네이버](" + rec.naver + ") [G마켓](" + rec.gmarket + ") [다나와](" + rec.danawa + ") |");
+    });
+    L.push("");
+    L.push("_출처: 홈쇼핑사 공식 편성표 · " + ((HS.data && HS.data.date) || "") + " " + ((HS.data && HS.data.generatedAt) || "").slice(11, 16) + " 수집 · 시간대별 상품군 정리_");
+    copyPlain(L.join("\n")).then(function (ok) {
+      toast(ok ? "펼친 목록 " + rows.length + "줄을 마크다운 표로 복사했습니다" : "복사 실패 — CSV 저장을 써 주세요", 3200);
+    });
+  }
+  function hsHgCopySum() {
+    var g = HS.hgIndex;
+    if (!g || !g.tot) { toast("복사할 숫자표가 없습니다 — 편성표를 먼저 불러와 주세요"); return; }
+    var L = ["| 시간대 | " + g.cols.map(hsCatText).join(" | ") + " | 합계 |",
+      "|---" + g.cols.map(function () { return "|---"; }).join("") + "|---|"];
+    HS_BANDS.forEach(function (b) {
+      var cells = g.cols.map(function (c) { return (g.cell[b.id + "|" + c] || []).length; });
+      L.push("| " + hsBandText(b) + " | " + cells.join(" | ") + " | " + (g.bandTot[b.id] || 0) + " |");
+    });
+    L.push("| 하루 합계 | " + g.cols.map(function (c) { return g.catTot[c] || 0; }).join(" | ") + " | " + g.tot + " |");
+    L.push("");
+    L.push("_출처: 홈쇼핑사 공식 편성표 · " + ((HS.data && HS.data.date) || "") + " · 시간대(00·06·12·18시) × 상품군 상품 수_");
+    copyPlain(L.join("\n")).then(function (ok) {
+      toast(ok ? "시간대별 상품군 요약표를 복사했습니다" : "복사 실패", 3000);
+    });
+  }
+
+  /* ---------- 내보내기 ---------- */
+  /* 한 줄 → 복사·CSV용 레코드 (취합표와 시간대별 정리가 함께 쓴다) */
+  function hsRowRec(r) {
+    var p = r.prog, pr = r.prod, k = pr.k || pr.n || "";
+    var rec = {
+      ch: r.ch.name,
+      kind: r.ch.kind,
+      s: p.s,
+      e: p.e,
+      pgm: p.t || "",
+      cat: pr.cat || p.cat || "",
+      name: pr.n || "",
+      kw: k,
+      price: pr.pr || 0,
+      orig: pr.o || 0,
+      store: pr.u || ""
+    };
+    HS_MARKETS.forEach(function (m) { rec[m.id] = k ? m.url(k) : ""; });
+    return rec;
+  }
+  function hsExportRows() {
+    return HS.rows.map(hsRowRec);
   }
   function hsCopyTable() {
     var rows = hsExportRows();
@@ -10435,6 +10688,7 @@
     hsPaintOnAir();
     hsPaintChannels();
     hsPaintSchedule();
+    hsPaintGroup();
     hsPaintProducts();
   }
 
@@ -10447,11 +10701,13 @@
     $("#btnHsCopy") && $("#btnHsCopy").addEventListener("click", hsCopyTable);
     $("#btnHsCopyText") && $("#btnHsCopyText").addEventListener("click", hsCopyText);
     $("#btnHsCsv") && $("#btnHsCsv").addEventListener("click", hsCsv);
+    $("#btnHsHgCopyRow") && $("#btnHsHgCopyRow").addEventListener("click", hsHgCopyRows);
+    $("#btnHsHgCopySum") && $("#btnHsHgCopySum").addEventListener("click", hsHgCopySum);
     $("#hsSelChannel") && $("#hsSelChannel").addEventListener("change", function (e) {
-      HS.chan = e.target.value || "all"; hsPaintProducts();
+      HS.chan = e.target.value || "all"; hsPaintGroup(); hsPaintProducts();
     });
     $("#hsSelPrice") && $("#hsSelPrice").addEventListener("change", function (e) {
-      HS.price = e.target.value || "all"; hsPaintProducts();
+      HS.price = e.target.value || "all"; hsPaintGroup(); hsPaintProducts();
     });
     $("#hsSelSort") && $("#hsSelSort").addEventListener("change", function (e) {
       HS.sort = e.target.value || "time"; hsPaintProducts();
@@ -10461,18 +10717,48 @@
       search.addEventListener("input", function (e) {
         HS.q = (e && e.target ? e.target.value : search.value) || "";
         show($("#btnHsClear"), !!HS.q);
-        hsPaintSchedule(); hsPaintProducts();
+        hsPaintSchedule(); hsPaintGroup(); hsPaintProducts();
       });
     }
     $("#btnHsClear") && $("#btnHsClear").addEventListener("click", function () {
       HS.q = ""; if (search) { search.value = ""; try { search.focus(); } catch (e) {} }
       show($("#btnHsClear"), false);
-      hsPaintSchedule(); hsPaintProducts();
+      hsPaintSchedule(); hsPaintGroup(); hsPaintProducts();
     });
 
     view.addEventListener("click", function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
+      /* 🗂 시간대별 상품군 정리 — 칸·칩·행 이름 */
+      var hgCell = t.closest("[data-hgcell]");
+      if (hgCell) {
+        var parts = String(hgCell.getAttribute("data-hgcell") || "").split("|");
+        HS.hgBand = parts[0] || "";
+        HS.hgCat = parts[1] || "";
+        hsPaintGroup();
+        try { $("#hsHgList").scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e1) {}
+        return;
+      }
+      var hgCat = t.closest("[data-hgcat]");
+      if (hgCat) {
+        var cv = hgCat.getAttribute("data-hgcat") || "";
+        HS.hgCat = (HS.hgCat === cv) ? "" : cv;
+        hsPaintGroup();
+        return;
+      }
+      var hgBandChip = t.closest("[data-hgband]");
+      if (hgBandChip) {
+        HS.hgBand = hgBandChip.getAttribute("data-hgband") || "";
+        hsPaintGroup();
+        return;
+      }
+      var hgKw = t.closest("[data-hgkw]");
+      if (hgKw) {
+        var kv = hgKw.getAttribute("data-hgkw") || "";
+        HS.hgKw = (HS.hgKw === kv) ? "" : kv;
+        hsPaintGroup();
+        return;
+      }
       var chipK = t.closest("[data-kind]");
       if (chipK) { HS.kind = chipK.getAttribute("data-kind") || "all"; hsRenderAll(); return; }
       var chipC = t.closest("[data-cat]");
@@ -10504,7 +10790,7 @@
       var v = view.hidden === false;
       if (!v) return;
       HS.tick++;
-      if (HS.tick % 60 === 0) { hsPaintOnAir(); hsPaintSchedule(); hsPaintProducts(); }
+      if (HS.tick % 60 === 0) { hsPaintOnAir(); hsPaintSchedule(); hsPaintGroup(); hsPaintProducts(); }
     }, 1000);
   }
 

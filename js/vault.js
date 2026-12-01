@@ -17,7 +17,7 @@
   var S = window.BS_SEALED || null;
   var K_KEY = "bs.vault.v3";                 // 이 브라우저 기억 — 파생 열쇠(base64)
   var K_OLD = ["bs.unlock.v2", "bs.unlocked"];  // v2.1.1~v2.5.3 의 해제 기억 — 청소만 한다
-  var APP_SRC = "js/app.js?v=2.6.0";
+  var APP_SRC = "js/app.js?v=2.6.2";
   var busy = false;
   var booted = false;
 
@@ -70,14 +70,20 @@
     } catch (e) { return Promise.resolve(); }
   }
 
-  /* 복호화된 설정·프롬프트·젬 원문을 이 페이지에 그대로 넣는다(원래 <script src> 와 같은 순서) */
+  /* 복호화된 설정·프롬프트를 이 페이지에 그대로 넣는다(원래 <script src> 와 같은 순서).
+     젬 원문(.txt)은 JS 가 아니므로 <script> 로 넣지 않고 글자로만 보관한다
+     — 예전에는 .txt 까지 <script> 로 넣어 콘솔에 SyntaxError(appendChild)가 두 번 찍혔다(v2.6.2 정리) */
   function install(data) {
     var files = (data && data.files) || [];
+    var text = {};
     for (var i = 0; i < files.length; i++) {
+      var f = files[i] || {};
+      if (!/\.js$/i.test(f.n || "")) { text[f.n || ("file" + i)] = f.t || ""; continue; }
       var sc = document.createElement("script");
-      sc.textContent = files[i].t + "\n//# sourceURL=" + files[i].n;
+      sc.textContent = (f.t || "") + "\n//# sourceURL=" + f.n;
       document.body.appendChild(sc);
     }
+    try { window.BS_SEALED_TEXT = text; } catch (e) {}
   }
 
   /* 잠금 화면을 걷고 작업실을 보여 준다 */
