@@ -229,7 +229,7 @@ CSS = """
   .asg.j{background:#FDEFF3;color:#B4577A;border-color:#F8D5E0}
   .asg.a{background:#EFF6FA;color:#3D7590;border-color:#CFE6F2}
 
-  /* ⚡ 바로 지시 / 🗑 삭제 */
+  /* ⚡ 바로 지시 / 🚫 제외 */
   .copy,.del{display:inline-flex;align-items:center;gap:4px;margin-top:7px;padding:5px 9px;border-radius:10px;
     font-family:inherit;font-size:11px;font-weight:800;line-height:1.2;cursor:pointer;
     transition:background .15s,border-color .15s,color .15s}
@@ -239,8 +239,8 @@ CSS = """
   .copy:focus-visible{outline:2px solid #E3A857;outline-offset:2px}
   .copy.ok{background:#EFFAF4;border-color:#9FD3BC;color:#2F7A5E}
   .copy[disabled]{opacity:1;cursor:default}
-  .del{border:1px solid #EADFD8;background:#FFFCFB;color:#9A6F63}
-  .del:hover{background:#FFF1EC;border-color:#F3CFC4;color:#B4553D}
+  .del{border:1px solid #E6DCCE;background:#FFFCF7;color:#8A7561}
+  .del:hover{background:#F6EDDF;border-color:#DFCDB2;color:#6B563F}
   .del:active{transform:translateY(1px)}
   .del:focus-visible{outline:2px solid #E3A857;outline-offset:2px}
   [data-hide-key].is-hidden{display:none !important}
@@ -249,6 +249,15 @@ CSS = """
   .restore:hover{color:#7A5A34}
   .restore:focus-visible{outline:2px solid #E3A857;outline-offset:2px}
   .restore[hidden]{display:none}
+
+  /* 🚫 제외 안내 토스트 — 화면 아래에서 잠깐 떠 있다 사라진다 */
+  .toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom,0px));
+    transform:translateX(-50%) translateY(6px);max-width:min(440px,calc(100vw - 32px));
+    background:rgba(74,63,53,.96);color:#FFF8EC;font-size:12.5px;font-weight:700;line-height:1.45;
+    padding:10px 14px;border-radius:14px;box-shadow:0 10px 26px rgba(80,62,44,.28);
+    z-index:60;text-align:center;pointer-events:none;opacity:0;transition:opacity .18s ease,transform .18s ease}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast[hidden]{display:none}
 
   .links{display:flex;flex-wrap:wrap;gap:8px}
   .links a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:#5C4F41;
@@ -391,7 +400,14 @@ def copy_button(text: str) -> str:
             '⚡ 바로 지시</button>' % attr(text))
 
 
-# ── 🗑 삭제 (2026-12-01 지시) — 화면에서만 숨긴다. today.json 은 건드리지 않는다. ──
+# ── 🚫 제외 (2026-12-02 지시) — 화면에서만 숨기고(2026-12-01), 제외 요청 문구를 클립보드로 넘긴다.
+#    today.json 은 건드리지 않는다. 문구에는 제목만 담는다(이메일·전화·성함 같은 개인정보 금지). ──
+EXCLUDE_PREFIX = "[비서실 제외 요청]"
+EXCLUDE_SUFFIX = "— 이 항목은 앞으로 제외해 줘."
+EXCLUDE_TOAST = "제외 문구를 복사했어요. 피클에 붙여넣어 보내주세요!"
+EXCLUDE_TOAST_FAIL = "제외 문구 복사에 실패했어요 — 오늘 화면에서만 숨겼어요."
+
+
 def hide_key(sec: str, item) -> str:
     """항목 키 = 섹션 + 제목 해시. 날짜는 localStorage 키 쪽에 붙으므로 같은 항목은 날마다 새로 산다."""
     title = (item.get("title") or "").strip() if isinstance(item, dict) else ""
@@ -402,9 +418,21 @@ def hide_attrs(sec: str, item) -> str:
     return ' data-hide-key="%s" data-sec="%s"' % (attr(hide_key(sec, item)), attr(sec))
 
 
-def delete_button() -> str:
-    return ('<button type="button" class="del" aria-label="이 항목을 오늘 화면에서 숨기기">'
-            '🗑 삭제</button>')
+def exclude_text(item) -> str:
+    """피클로 붙여넣을 제외 요청 문구 — 제목만 담는다(HTML 굵게 표시는 걷어 낸다)."""
+    explicit = (item.get("exclude") or "").strip() if isinstance(item, dict) else ""
+    if explicit:
+        return explicit
+    title = (item.get("title") or "") if isinstance(item, dict) else ""
+    title = re.sub(r"<[^>]+>", "", str(title))
+    title = re.sub(r"\s+", " ", title).strip()
+    return "%s %s %s" % (EXCLUDE_PREFIX, title, EXCLUDE_SUFFIX)
+
+
+def delete_button(item) -> str:
+    return ('<button type="button" class="del" data-exclude="%s" '
+            'aria-label="이 항목을 오늘 화면에서 숨기고 제외 요청 문구를 복사한 뒤 피클을 엽니다">'
+            '🚫 제외</button>' % attr(exclude_text(item)))
 
 
 def render_team(data) -> str:
@@ -449,7 +477,7 @@ def render_urgent(items, hint: str = COPY_HINT_DEFAULT) -> str:
             '        <div class="t"><b>%s</b>%s%s%s %s</div>\n'
             '      </div>' % (cls, hide_attrs("urgent", it), esc(it.get("badge")), esc(it.get("title")),
                              owner_badge(it), note, copy_button(copy_text(it, COPY_VERB_DEFAULT, hint)),
-                             delete_button()))
+                             delete_button(it)))
     return "\n".join(out)
 
 
@@ -503,7 +531,7 @@ def render_freebies(fb, hint: str = COPY_HINT_DEFAULT) -> str:
                 hide_attrs("free", it),
                 esc(it.get("deadline")), esc(it.get("title")), tone, esc(it.get("auth")),
                 owner_badge(it), esc(it.get("org")), esc(it.get("perk")), note,
-                attr(it.get("url")), copy_button(copy_text(it, COPY_VERB_FREEBIE, hint)), delete_button()))
+                attr(it.get("url")), copy_button(copy_text(it, COPY_VERB_FREEBIE, hint)), delete_button(it)))
     return "\n".join(out)
 
 
@@ -528,7 +556,7 @@ def render_list(items, hint: str = COPY_HINT_DEFAULT) -> str:
         out.append(
             '        <li%s><span class="ic">%s</span><div><b>%s</b>%s%s%s %s</div></li>'
             % (hide_attrs("approvals", it), esc(it.get("icon", "")), esc(it.get("title")), owner_badge(it),
-               note, copy_button(copy_text(it, COPY_VERB_DEFAULT, hint)), delete_button()))
+               note, copy_button(copy_text(it, COPY_VERB_DEFAULT, hint)), delete_button(it)))
     return "\n".join(out)
 
 
@@ -704,6 +732,7 @@ __LINKS__
 
 __INSTALL__
 </div>
+<div id="bsToast" class="toast" role="status" aria-live="polite" hidden></div>
 <script>
 /* ⚡ 바로 지시 — 지시문을 클립보드에 담고 1.5초 '✅ 복사됨 · 피클 열기' 로 바꾼 뒤 피클 앱을 연다. */
 (function () {
@@ -761,10 +790,57 @@ __INSTALL__
 })();
 </script>
 <script>
-/* 🗑 삭제 — 오늘 화면에서만 숨긴다(localStorage·날짜별). 날짜가 바뀌면 목록이 새로 시작된다. */
+/* 🚫 제외 — 오늘 화면에서 숨기고(localStorage·날짜별), 동시에 '제외 요청' 문구를 복사해 피클 앱을 연다.
+   날짜가 바뀌면 목록이 새로 시작된다. */
 (function () {
   "use strict";
   var DATE = "__HIDE_DATE__", PREFIX = "bs.secretary.hidden.v1.", KEY = PREFIX + DATE;
+  var TOAST_TEXT = "__EXCLUDE_TOAST__", TOAST_FAIL = "__EXCLUDE_TOAST_FAIL__", TOAST_MS = 3400, OPEN_MS = 120;
+  var toastTimer = 0, hideTimer = 0;
+  function toast(msg) {
+    var box = document.getElementById("bsToast");
+    if (!box) return;
+    box.textContent = msg;
+    box.hidden = false;
+    window.requestAnimationFrame(function () { box.classList.add("show"); });
+    if (toastTimer) window.clearTimeout(toastTimer);
+    if (hideTimer) window.clearTimeout(hideTimer);
+    toastTimer = window.setTimeout(function () {
+      box.classList.remove("show");
+      hideTimer = window.setTimeout(function () { box.hidden = true; }, 220);
+    }, TOAST_MS);
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.setAttribute("aria-hidden", "true");
+    ta.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try { ta.setSelectionRange(0, text.length); } catch (e) {}
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    document.body.removeChild(ta);
+    return ok;
+  }
+  function copyExclude(text) {
+    function done(ok) { toast(ok ? TOAST_TEXT : TOAST_FAIL); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(
+        function () { done(true); },
+        function () { done(legacyCopy(text)); });
+      return;
+    }
+    done(legacyCopy(text));
+  }
+  function openPickle() {
+    /* 앱이 있으면 피클이 열리고, 없으면 브라우저가 아무 일도 하지 않는다 — 페이지는 그대로 남는다. */
+    window.setTimeout(function () {
+      try { window.location.href = "pickle://chat"; } catch (e) {}
+    }, OPEN_MS);
+  }
   function indexOf(list, key) {
     for (var i = 0; i < list.length; i++) { if (list[i] === key) return i; }
     return -1;
@@ -841,6 +917,9 @@ __INSTALL__
       host.classList.add("is-hidden");
       syncRestores();
       syncCounts();
+      /* 화면 숨김과 동시에 제외 요청 문구를 복사하고 피클을 연다 — 붙여넣기 한 번으로 끝난다. */
+      var text = del.getAttribute("data-exclude") || "";
+      if (text) { copyExclude(text); openPickle(); }
       return;
     }
     var rs = el.closest(".restore[data-sec]");
@@ -932,7 +1011,9 @@ __INSTALL__
    .replace("__APPROVALS__", render_list(data.get("approvals"), hint)) \
    .replace("__LINKS__", render_links(data.get("links"))) \
    .replace("__INSTALL__\n", install_block + "\n") \
-   .replace("__HIDE_DATE__", attr(meta.get("date") or ""))
+   .replace("__HIDE_DATE__", attr(meta.get("date") or "")) \
+   .replace("__EXCLUDE_TOAST__", attr(EXCLUDE_TOAST)) \
+   .replace("__EXCLUDE_TOAST_FAIL__", attr(EXCLUDE_TOAST_FAIL))
 
 
 # ─────────────────────────────────────────────────────────── 실행
