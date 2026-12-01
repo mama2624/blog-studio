@@ -23,6 +23,7 @@ import hashlib
 import html
 import json
 import os
+import re
 import subprocess
 import sys
 
@@ -62,6 +63,21 @@ def raw(v) -> str:
     return "" if v is None else str(v)
 
 
+def gen_clock(value: str) -> str:
+    """_meta.generated_at("2026-12-01 22:20 KST") → "22:20". 못 읽으면 빈 문자열."""
+    m = re.search(r"(\d{1,2}):(\d{2})", value or "")
+    return "%02d:%02d" % (int(m.group(1)), int(m.group(2))) if m else ""
+
+
+def hero_top_line(hero: dict, meta: dict) -> str:
+    """방 상단 바 — '지금 몇 시'가 아니라 '언제 만든 자료인지'를 보여 준다(맨 위 실시간 시계와 구분)."""
+    base = (hero.get("top") or "크리 비서실").strip()
+    stamp = gen_clock(meta.get("generated_at"))
+    if not stamp or "방금 갱신" in base:
+        return base
+    return "%s (방금 갱신: %s)" % (base, stamp)
+
+
 # ─────────────────────────────────────────────────────────── CSS
 CSS = """
   :root{
@@ -85,6 +101,10 @@ CSS = """
   /* ── 인사 ── */
   .greet{padding:22px 4px 12px;text-align:center}
   .date{font-size:12.5px;color:var(--dim);letter-spacing:.02em}
+  .date .live{display:inline-block;width:6px;height:6px;border-radius:50%;background:#7EC8A9;
+    margin-right:6px;vertical-align:1px;box-shadow:0 0 0 3px rgba(126,200,169,.22);animation:beat 2.6s ease-in-out infinite}
+  @keyframes beat{0%,100%{opacity:1}50%{opacity:.4}}
+  @media (prefers-reduced-motion:reduce){ .date .live{animation:none} }
   .greet h1{margin:8px 0 6px;font-size:22px;line-height:1.35;letter-spacing:-.03em;font-weight:800}
   .greet h1 em{font-style:normal;background:linear-gradient(transparent 62%, var(--butter) 62%);padding:0 2px}
   .greet p{margin:0;font-size:12.5px;color:var(--dim);line-height:1.5}
@@ -528,6 +548,7 @@ def render(data: dict) -> str:
 
     meta = data.get("_meta") or {}
     title_txt = "비서실 · %s" % (meta.get("date") or "")
+    top_txt = hero_top_line(hero, meta)
     hint = (data.get("copy_hint") or COPY_HINT_DEFAULT).strip() or COPY_HINT_DEFAULT
 
     titles_block = ""
@@ -591,7 +612,7 @@ def render(data: dict) -> str:
 <div class="wrap">
 
   <header class="greet">
-    <div class="date">__DATE_LINE__</div>
+    <div class="date"><i class="live" aria-hidden="true"></i><span id="nowClock" title="지금 시각 · 한국시간 · 1분마다 갱신">__DATE_LINE__</span></div>
     <h1>__TITLE_H1__</h1>
     <p>__SUB__</p>
     <div class="chips">
@@ -837,6 +858,47 @@ __INSTALL__
 })();
 </script>
 <script>
+/* 🕒 맨 위 시각 — 페이지를 열 때·새로고침할 때 브라우저의 '지금 한국시간'으로 다시 그린다(1분마다).
+   방 상단 바의 '방금 갱신: HH:MM' 은 자료를 만든 시각이라 이 시계와 별개다. */
+(function () {
+  "use strict";
+  var WD = ["일", "월", "화", "수", "목", "금", "토"];
+  var EN = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  var el = document.getElementById("nowClock");
+  if (!el) return;
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function kst() {
+    var d = new Date();
+    try {
+      var o = {};
+      new Intl.DateTimeFormat("en-US", {
+        timeZone: "Asia/Seoul", year: "numeric", month: "2-digit", day: "2-digit",
+        hour: "2-digit", minute: "2-digit", hour12: false, weekday: "short"
+      }).formatToParts(d).forEach(function (p) { o[p.type] = p.value; });
+      return { y: +o.year, m: +o.month, d: +o.day, wd: EN.indexOf(o.weekday), h: (+o.hour) % 24, mi: +o.minute };
+    } catch (e) {
+      var t = new Date(d.getTime() + 9 * 3600000); /* UTC+9 고정 */
+      return { y: t.getUTCFullYear(), m: t.getUTCMonth() + 1, d: t.getUTCDate(), wd: t.getUTCDay(),
+               h: t.getUTCHours(), mi: t.getUTCMinutes() };
+    }
+  }
+  function draw() {
+    var p = kst(), h12 = p.h % 12;
+    if (h12 === 0) h12 = 12;
+    el.textContent = p.y + "년 " + p.m + "월 " + p.d + "일 " + (WD[p.wd] || "") + "요일 · " +
+                     (p.h < 12 ? "오전" : "오후") + " " + h12 + ":" + pad(p.mi);
+  }
+  function tick() {
+    draw();
+    var n = new Date();
+    window.setTimeout(tick, 60000 - (n.getSeconds() * 1000 + n.getMilliseconds()) + 50);
+  }
+  tick();
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) draw(); }, false);
+  window.addEventListener("pageshow", draw, false);
+})();
+</script>
+<script>
 (function () {
   if (!("serviceWorker" in navigator)) return;
   window.addEventListener("load", function () {
@@ -854,7 +916,7 @@ __INSTALL__
    .replace("__CHIPS__", render_chips(g.get("chips"))) \
    .replace("__TEAM__", render_team(data)) \
    .replace("__ROOM__", ROOM_SVG) \
-   .replace("__HERO_TOP__", esc(hero.get("top"))) \
+   .replace("__HERO_TOP__", esc(top_txt)) \
    .replace("__HERO_WHO__", esc(hero.get("who"))) \
    .replace("__HERO_BUBBLE__", raw(hero.get("bubble"))) \
    .replace("__URGENT__", render_urgent(data.get("urgent"), hint)) \

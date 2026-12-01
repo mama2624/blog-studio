@@ -7,7 +7,7 @@
 · 원본 HTML 전문을 암호화해 base64 로만 싣는다 — 평문은 소스에 남지 않는다.
 · 비밀번호 → PBKDF2-SHA256 600,000회 → AES-256-GCM → 복호화되면 document.write 로 그린다.
 · 같은 탭에서 새로고침하면 sessionStorage 의 열쇠로 다시 묻지 않는다(탭을 닫으면 사라진다).
-· 잠근 뒤 화면 오른쪽 아래 '🔒 잠그기' 로 바로 다시 잠글 수 있다.
+· 잠근 뒤 화면 오른쪽 아래 '🔄 새로고침'(캐시 우회) · '🔒 잠그기' 버튼을 함께 붙인다.
 """
 import os
 import sys
@@ -106,17 +106,50 @@ TEMPLATE = """<!doctype html>
     if (document.readyState === "complete") { go(); return; }
     window.addEventListener("load", go, { once: true });
   }
+  function reloadFresh(btn) {
+    /* 캐시에 남은 옛 화면을 피하려고 ?t=시각 을 붙여 새 주소로 연다(서버는 쿼리를 무시한다). */
+    var label = btn ? btn.textContent : "";
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ 여는 중"; }
+    function back() { if (btn) { btn.disabled = false; btn.textContent = label; } }
+    window.setTimeout(function () {
+      try {
+        var u = new URL(window.location.href);
+        u.searchParams.set("t", String(Date.now()));
+        window.location.replace(u.toString());
+      } catch (e) {
+        try { window.location.reload(); } catch (e2) {}
+      }
+      window.setTimeout(back, 3000); /* 주소 이동이 막힌 브라우저에서도 버튼이 잠긴 채 남지 않게 */
+    }, 120);
+  }
   function lockButton() {
     try {
+      var base = "border-radius:999px;font-size:12.5px;font-weight:700;font-family:inherit;cursor:pointer;" +
+        "opacity:.92;box-shadow:0 6px 18px rgba(0,0,0,.28)";
+      var bar = document.createElement("div");
+      bar.setAttribute("data-bs-floatbar", "1");
+      bar.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:2147483647;display:flex;" +
+        "align-items:center;gap:8px";
+
+      var rb = document.createElement("button");
+      rb.type = "button";
+      rb.textContent = "🔄 새로고침";
+      rb.title = "캐시를 건너뛰고 최신 화면으로 다시 엽니다";
+      rb.style.cssText = base + "padding:9px 12px;font-size:12px;" +
+        "border:1px solid rgba(0,0,0,.18);background:#FFFDF8;color:#4A3F35";
+      rb.onclick = function () { reloadFresh(rb); };
+
       var b = document.createElement("button");
       b.type = "button";
       b.textContent = "🔒 잠그기";
       b.title = "잠그고 비밀번호를 다시 묻습니다";
-      b.style.cssText = "position:fixed;right:14px;bottom:14px;z-index:2147483647;padding:10px 14px;" +
-        "border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#22201d;color:#fff;font-size:12.5px;" +
-        "font-weight:700;font-family:inherit;cursor:pointer;opacity:.9;box-shadow:0 6px 18px rgba(0,0,0,.28)";
+      b.style.cssText = base + "padding:10px 14px;" +
+        "border:1px solid rgba(0,0,0,.18);background:#22201d;color:#fff";
       b.onclick = function () { try { sessionStorage.removeItem(K); } catch (e) {} location.reload(); };
-      document.body.appendChild(b);
+
+      bar.appendChild(rb);
+      bar.appendChild(b);
+      document.body.appendChild(bar);
     } catch (e) {}
   }
   function saved() { try { return sessionStorage.getItem(K) || ""; } catch (e) { return ""; } }
