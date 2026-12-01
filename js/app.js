@@ -7860,10 +7860,11 @@
 
   /* ---------------- 화면 전환 ---------------- */
   function hotSwitchView(view, opts) {
-    var v = view === "hot" ? "hot" : (view === "finish" ? "finish" : "write");
+    var v = view === "hot" ? "hot" : (view === "finish" ? "finish" : (view === "hs" ? "hs" : "write"));
     HOT.view = v;
     show($("#studioLayout"), v === "write");
     show($("#hotView"), v === "hot");
+    show($("#hsView"), v === "hs");
     show($("#finishView"), v === "finish");
     $$("#viewTabs .view-tab").forEach(function (b) {
       var on = b.getAttribute("data-view") === v;
@@ -7881,6 +7882,11 @@
       if (!HOT.loaded && !HOT.loading) hotLoad(false);
       else hotRender();
     }
+    /* 📺 v2.6.1 — 홈쇼핑 탭에 처음 들어올 때 자료를 읽고 그린다 */
+    if (v === "hs") {
+      if (!HS.loaded && !HS.loading) hsLoad(false);
+      else { hsPaintHead(); hsPaintOnAir(); hsPaintSchedule(); hsPaintProducts(); }
+    }
     /* 📎 v2.3.0 — 내 글 탭에 처음 들어올 때 그리고, 기존 글 목록이 늦게 도착했으면 다시 그린다 */
     if (v === "finish") {
       if (!FIN.booted) initFinish();
@@ -7896,7 +7902,7 @@
     }
     try {
       if (window.history && window.history.replaceState) {
-        window.history.replaceState(null, "", v === "hot" ? "#hot" : (v === "finish" ? "#finish" : (window.location.pathname + window.location.search)));
+        window.history.replaceState(null, "", v === "hot" ? "#hot" : (v === "finish" ? "#finish" : (v === "hs" ? "#hs" : (window.location.pathname + window.location.search))));
       }
     } catch (e) { /* file:// 등에서는 주소를 못 바꾼다 — 화면은 그대로 */ }
     if (!opts || !opts.silent) { try { window.scrollTo(0, 0); } catch (e2) {} }
@@ -9834,6 +9840,675 @@
     tasks: finCheckedTasks
   };
 
+  /* ======================================================================
+     📺 홈쇼핑 채널 & 편성표 (v2.6.1 · 2026-12-01)
+     - data/homeshopping.json 한 장으로 채널 카드 · 오늘 편성표 · 통합 판매상품 취합표를 그린다.
+     - 지금 방송 중(ON AIR)은 한국 시각과 편성표 시간을 클라이언트에서 비교해 1분마다 다시 계산한다.
+     - 수집이 막힌 채널은 공식 라이브/편성표 링크만 안내한다(가짜 데이터 없음).
+     ====================================================================== */
+  var HS = {
+    data: null,
+    loaded: false,
+    loading: false,
+    failed: "",
+    view: "",          // 편성표에서 보고 있는 채널 ("" = 전체)
+    kind: "all",       // TV홈쇼핑 / T커머스
+    cat: "all",        // 카테고리
+    q: "",             // 검색어
+    chan: "all",       // 취합표 채널 필터
+    price: "all",
+    sort: "time",
+    tick: 0,           // 1분 타이머 카운터 (ON AIR 갱신용)
+    timer: null,
+    rows: []           // 지금 걸러진 상품 줄 (복사·CSV용)
+  };
+
+  var HS_DATA_URL = "data/homeshopping.json";
+  var HS_MARKETS = [
+    { id: "coupang", name: "쿠팡", icon: "🛒", url: function (k) { return "https://www.coupang.com/np/search?q=" + encodeURIComponent(k); } },
+    { id: "naver", name: "네이버", icon: "🟢", url: function (k) { return "https://search.shopping.naver.com/search/all?query=" + encodeURIComponent(k); } },
+    { id: "gmarket", name: "G마켓", icon: "🔴", url: function (k) { return "https://browse.gmarket.co.kr/search?keyword=" + encodeURIComponent(k); } },
+    { id: "danawa", name: "다나와", icon: "🔵", url: function (k) { return "https://search.danawa.com/dsearch.php?query=" + encodeURIComponent(k); } }
+  ];
+
+  /* ---------- 시간 계산 (브라우저 시간대와 무관하게 KST 기준) ---------- */
+  function hsKst() {
+    var now = new Date();
+    var utc = now.getTime() + now.getTimezoneOffset() * 60000;
+    var k = new Date(utc + 9 * 3600000);
+    return { h: k.getHours(), m: k.getMinutes(), s: k.getSeconds(), date: k.getDate() };
+  }
+  function hsKstMinutes() {
+    var k = hsKst();
+    return k.h * 60 + k.m;
+  }
+  function hsKstLabel() {
+    var k = hsKst();
+    return ("0" + k.h).slice(-2) + ":" + ("0" + k.m).slice(-2) + ":" + ("0" + k.s).slice(-2) + " KST";
+  }
+  function hsMin(t) {
+    var m = /^(\d{1,2}):(\d{2})$/.exec(String(t || ""));
+    return m ? (parseInt(m[1], 10) * 60 + parseInt(m[2], 10)) : -1;
+  }
+  /* 자정을 넘는 방송(23:55~01:00)은 끝 시간에 24시간을 더한다 */
+  function hsSpan(prog) {
+    var s = hsMin(prog.s), e = hsMin(prog.e);
+    if (s < 0) return null;
+    if (e < 0) e = s + 60;
+    if (e <= s) e += 1440;
+    return { s: s, e: e };
+  }
+  function hsIsNow(prog, nowMin) {
+    var sp = hsSpan(prog);
+    if (!sp) return false;
+    var cur = nowMin, s = sp.s, e = sp.e;
+    if (cur < s) cur += 1440;      // 새벽 0~1시에 어제 23:55 방송을 보는 경우
+    return cur >= s && cur < e;
+  }
+  function hsRemain(prog, nowMin) {
+    var sp = hsSpan(prog);
+    if (!sp) return "";
+    var cur = nowMin;
+    if (cur < sp.s) cur += 1440;
+    var left = sp.e - cur;
+    if (left < 0) return "";
+    var h = Math.floor(left / 60), m = left % 60;
+    return (h > 0 ? h + "시간 " : "") + m + "분";
+  }
+  function hsAgo(prog, nowMin) {
+    var sp = hsSpan(prog);
+    if (!sp) return 99;
+    var cur = nowMin;
+    if (cur < sp.s) cur += 1440;
+    return cur - sp.s;             // 시작한 지 몇 분 지났나
+  }
+
+  /* ---------- 채널 정보 ---------- */
+  function hsChannels() { return (HS.data && HS.data.channels) || []; }
+  function hsCh(id) {
+    var list = hsChannels();
+    for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+    return { id: id, name: id, kind: "TV홈쇼핑", short: id, liveUrl: "", scheduleUrl: "", collect: false, verified: true };
+  }
+  function hsPrograms() { return (HS.data && HS.data.programs) || []; }
+  function hsProducts() {
+    var out = [], progs = hsPrograms();
+    for (var i = 0; i < progs.length; i++) {
+      var p = progs[i], list = p.p || [];
+      for (var j = 0; j < list.length; j++) {
+        out.push({ prog: p, prod: list[j], ch: hsCh(p.c) });
+      }
+    }
+    return out;
+  }
+  /* 지금 방송 중인 편성 (채널마다 1건) */
+  function hsLiveNow() {
+    var nowMin = hsKstMinutes(), progs = hsPrograms(), best = {};
+    for (var i = 0; i < progs.length; i++) {
+      var p = progs[i];
+      if (!hsIsNow(p, nowMin)) continue;
+      var pa = best[p.c];
+      if (!pa || hsAgo(p, nowMin) < hsAgo(pa, nowMin)) best[p.c] = p;
+    }
+    return best;
+  }
+  /* 같은 채널의 다음 방송 */
+  function hsNext(cid, nowMin) {
+    var progs = hsPrograms(), best = null, bestGap = 1e9;
+    for (var i = 0; i < progs.length; i++) {
+      var p = progs[i];
+      if (p.c !== cid) continue;
+      var sp = hsSpan(p);
+      if (!sp) continue;
+      var gap = sp.s - nowMin;
+      if (gap < 0) gap += 1440;
+      if (gap === 0) gap = 1440;
+      if (gap < bestGap && gap > 1) { bestGap = gap; best = p; }
+    }
+    return best;
+  }
+
+  /* ---------- 불러오기 ---------- */
+  function hsFetch(url) {
+    return fetch(url + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
+  function hsLoad(manual) {
+    if (HS.loading) return Promise.resolve(false);
+    HS.loading = true;
+    HS.failed = "";
+    hsPaintHead();
+    return hsFetch(HS_DATA_URL).then(function (d) {
+      HS.data = d || null;
+      HS.loaded = true;
+      HS.loading = false;
+      hsRenderAll();
+      if (manual) {
+        var st = (d && d.stats) || {};
+        toast("편성표를 다시 읽었습니다 — 채널 " + (st.collected || 0) + "/" + (st.channels || 0) +
+          " · 편성 " + (st.programs || 0) + "건 · 상품 " + (st.products || 0) + "개", 3200);
+      }
+      return true;
+    }).catch(function (e) {
+      HS.loaded = true;
+      HS.loading = false;
+      HS.failed = String((e && e.message) || e);
+      hsRenderAll();
+      if (manual) toast("편성표를 불러오지 못했습니다 — " + HS.failed, 3600);
+      return false;
+    });
+  }
+
+  /* ---------- 머리말·상태 ---------- */
+  function hsPaintHead() {
+    var clock = $("#hsClock");
+    if (clock) clock.textContent = hsKstLabel();
+    var meta = $("#hsMeta");
+    if (meta) {
+      if (HS.loading) meta.textContent = "불러오는 중…";
+      else if (HS.failed) meta.textContent = "자료 없음";
+      else if (HS.data) {
+        var d = HS.data, st = d.stats || {};
+        meta.textContent = (d.date || "") + " · 수집 " + (st.collected || 0) + "/" + (st.channels || 0) +
+          "채널 · 상품 " + (st.products || 0) + "개" + (d.generatedAt ? " · " + String(d.generatedAt).slice(11, 16) : "");
+      }
+    }
+    var st2 = $("#hsStatus");
+    if (st2) {
+      var bad = ((HS.data && HS.data.sources) || []).filter(function (s) { return !s.ok; });
+      if (HS.failed) {
+        st2.textContent = "편성 데이터를 불러오지 못했습니다(" + HS.failed + "). 채널 카드의 공식 링크는 그대로 쓸 수 있습니다.";
+        show(st2, true);
+      } else if (bad.length) {
+        st2.textContent = "⚠ 자동 수집 실패: " + bad.map(function (s) { return hsCh(s.c).name; }).join(" · ") +
+          " — 해당 채널은 공식 편성표 버튼으로 열어 주세요.";
+        show(st2, true);
+      } else {
+        show(st2, false);
+      }
+    }
+    var note = $("#hsNote");
+    if (note) {
+      note.innerHTML = "🔴 표시는 <b>지금 방송 중</b>, 남은 시간은 한국 시각 기준으로 1분마다 다시 계산합니다. " +
+        "편성·가격은 방송 직전에 바뀔 수 있으니 결제 전 공식 화면을 한 번 더 확인하세요.";
+    }
+    var n = $("#vtHsCount");
+    if (n) {
+      var cnt = 0;
+      try { cnt = Object.keys(hsLiveNow()).length; } catch (e) { cnt = 0; }
+      n.textContent = cnt ? String(cnt) : "";
+      n.hidden = !cnt;
+    }
+  }
+
+  /* ---------- 필터 칩 ---------- */
+  function hsPaintChips() {
+    var kinds = ["all", "TV홈쇼핑", "T커머스"];
+    var kindLabels = { all: "전체", "TV홈쇼핑": "TV홈쇼핑", "T커머스": "T커머스" };
+    var box = $("#hsKindChips");
+    if (box) {
+      box.innerHTML = kinds.map(function (k) {
+        return '<button type="button" class="chip' + (HS.kind === k ? " on" : "") + '" data-kind="' + esc(k) + '">' + esc(kindLabels[k]) + "</button>";
+      }).join("");
+    }
+    var cats = ["all"].concat((HS.data && HS.data.stats && HS.data.stats.categories) || []);
+    var cbox = $("#hsCatChips");
+    if (cbox) {
+      cbox.innerHTML = cats.map(function (c) {
+        return '<button type="button" class="chip' + (HS.cat === c ? " on" : "") + '" data-cat="' + esc(c) + '">' + (c === "all" ? "전체" : esc(c)) + "</button>";
+      }).join("");
+    }
+    /* 편성표 채널 칩 */
+    var chbox = $("#hsChanChips");
+    if (chbox) {
+      var list = hsChannels().filter(function (c) { return c.collect; });
+      var html = '<button type="button" class="chip' + (HS.view === "" ? " on" : "") + '" data-vch="">전체 채널</button>';
+      html += list.map(function (c) {
+        return '<button type="button" class="chip' + (HS.view === c.id ? " on" : "") + '" data-vch="' + esc(c.id) + '">' + esc(c.name) + "</button>";
+      }).join("");
+      chbox.innerHTML = html;
+    }
+    /* 취합표 채널 셀렉트 */
+    var sel = $("#hsSelChannel");
+    if (sel) {
+      var cur = HS.chan;
+      var opts = ['<option value="all">전체 채널</option>'];
+      hsChannels().forEach(function (c) {
+        if (!c.collect) return;
+        opts.push('<option value="' + esc(c.id) + '">' + esc(c.name) + "</option>");
+      });
+      sel.innerHTML = opts.join("");
+      sel.value = cur;
+    }
+  }
+
+  /* ---------- ON AIR 띠 ---------- */
+  function hsPaintOnAir() {
+    var box = $("#hsOnAirGrid");
+    var strip = $("#hsOnAir");
+    var nowMin = hsKstMinutes();
+    var live = hsLiveNow();
+    var collect = hsChannels().filter(function (c) { return c.collect; });
+    var html = "";
+    var cnt = 0;
+    collect.forEach(function (c) {
+      var p = live[c.id];
+      var next = hsNext(c.id, nowMin);
+      var row = '<div class="hs-live-card' + (p ? " on" : " off") + '">' +
+        '<div class="hs-live-top"><span class="hs-live-ch">' + esc(c.name) + "</span>" +
+        (p ? '<span class="hs-live-badge"><span class="hs-dot"></span>ON AIR</span>' : '<span class="hs-live-badge off">방송 없음</span>') +
+        "</div>";
+      if (p) {
+        cnt++;
+        var first = (p.p && p.p[0]) || {};
+        row += '<p class="hs-live-time">' + esc(p.s) + " ~ " + esc(p.e) + " · 남은 " + esc(hsRemain(p, nowMin)) + "</p>" +
+          '<p class="hs-live-name">' + esc(first.n || p.t || "상품 정보 없음") + "</p>" +
+          '<p class="hs-live-price">' + (first.pr ? hsWon(first.pr) : "가격 미표시") + "</p>" +
+          '<div class="hs-live-acts">' +
+          (first.n ? '<button type="button" class="btn ghost small" data-hs-write="' + esc(first.n) + '">✍️ 글감</button>' : "") +
+          (c.embed ? '<button type="button" class="btn ghost small" data-hs-play="' + esc(c.id) + '">▶ 라이브 보기</button>' : "") +
+          '<a class="btn ghost small" href="' + esc(c.liveUrl) + '" target="_blank" rel="noopener">↗ 공식 라이브</a>' +
+          "</div>";
+      } else {
+        row += '<p class="hs-live-time">다음 방송' + (next ? " " + esc(next.s) + " " + esc((next.p && next.p[0] && next.p[0].n) || next.t || "") : " 정보 없음") + "</p>" +
+          '<div class="hs-live-acts">' +
+          '<a class="btn ghost small" href="' + esc(c.scheduleUrl) + '" target="_blank" rel="noopener">🗓 편성표</a>' +
+          "</div>";
+      }
+      row += "</div>";
+      html += row;
+    });
+    /* 수집이 안 되는 채널은 띠 아래에 '공식 라이브 바로가기'로만 */
+    var linked = hsChannels().filter(function (c) { return !c.collect; });
+    var linkedHtml = linked.map(function (c) {
+      return '<a class="hs-live-chip" href="' + esc(c.liveUrl) + '" target="_blank" rel="noopener">' +
+        esc(c.name) + (c.verified ? "" : " ⚠") + "</a>";
+    }).join("");
+
+    if (box) box.innerHTML = html || '<p class="hot-empty">아직 편성 데이터가 없습니다 — 🔄 새로고침을 눌러 주세요.</p>';
+    if (strip) {
+      strip.innerHTML = (cnt ? '<span class="hs-onair-sum"><span class="hs-dot"></span><b>' + cnt + "개 채널 방송 중</b></span>" : '<span class="hs-onair-sum">지금은 수집된 채널 중 방송 중인 곳이 없습니다</span>') +
+        (linkedHtml ? '<span class="hs-onair-links">공식 라이브 · ' + linkedHtml + "</span>" : "");
+    }
+    var c1 = $("#hsOnAirCount");
+    if (c1) c1.textContent = collect.length ? "수집 " + collect.length + "채널 · 방송 중 " + cnt : "";
+  }
+
+  /* ---------- 채널 카드 ---------- */
+  function hsPaintChannels() {
+    var grid = $("#hsChannelGrid");
+    if (!grid) return;
+    var chans = hsChannels();
+    var html = chans.filter(function (c) { return HS.kind === "all" || c.kind === HS.kind; }).map(function (c) {
+      var live = hsLiveNow()[c.id];
+      var src = ((HS.data && HS.data.sources) || []).filter(function (s) { return s.c === c.id; })[0];
+      var badge = !c.verified
+        ? '<span class="hs-badge warn">확인 필요</span>'
+        : (c.collect ? '<span class="hs-badge ok">자동 수집</span>' : '<span class="hs-badge">링크 연동</span>');
+      return '<article class="hs-ch-card">' +
+        '<div class="hs-ch-top"><h4>' + esc(c.name) + "</h4>" + badge + "</div>" +
+        '<p class="hs-ch-kind">' + esc(c.kind) + (src && src.ok ? " · 편성 " + src.programs + "건 · 상품 " + src.products + "개" : "") + "</p>" +
+        (live ? '<p class="hs-ch-live"><span class="hs-dot"></span>지금 ' + esc(((live.p && live.p[0] && live.p[0].n) || live.t || "")) + "</p>" : "") +
+        '<p class="hs-ch-note">' + esc(c.note || "") + "</p>" +
+        '<div class="hs-ch-acts">' +
+        '<a class="btn ghost small" href="' + esc(c.liveUrl) + '" target="_blank" rel="noopener">🔴 라이브</a>' +
+        '<a class="btn ghost small" href="' + esc(c.scheduleUrl) + '" target="_blank" rel="noopener">🗓 편성표</a>' +
+        (c.embed ? '<button type="button" class="btn ghost small" data-hs-play="' + esc(c.id) + '">▶ 작업실에서 보기</button>' : "") +
+        (c.collect ? '<button type="button" class="btn ghost small" data-hs-only="' + esc(c.id) + '">📋 이 채널 상품만</button>' : "") +
+        "</div></article>";
+    }).join("");
+    grid.innerHTML = html;
+    var cnt = $("#hsChannelCount");
+    if (cnt) cnt.textContent = chans.length + "개 채널";
+  }
+
+  /* ---------- 편성표 ---------- */
+  function hsMatch(prog) {
+    if (HS.cat !== "all" && prog.cat !== HS.cat) return false;
+    var ch = hsCh(prog.c);
+    if (HS.kind !== "all" && ch.kind !== HS.kind) return false;
+    if (!HS.q) return true;
+    var q = HS.q.toLowerCase();
+    if ((prog.t || "").toLowerCase().indexOf(q) >= 0) return true;
+    for (var i = 0; i < (prog.p || []).length; i++) {
+      var p = prog.p[i];
+      if ((p.n || "").toLowerCase().indexOf(q) >= 0) return true;
+      if ((p.b || "").toLowerCase().indexOf(q) >= 0) return true;
+      if ((p.k || "").toLowerCase().indexOf(q) >= 0) return true;
+    }
+    return false;
+  }
+  function hsPaintSchedule() {
+    var box = $("#hsSchedule");
+    if (!box) return;
+    var nowMin = hsKstMinutes();
+    var progs = hsPrograms().filter(hsMatch).filter(function (p) {
+      return !HS.view || p.c === HS.view;
+    });
+    progs.sort(function (a, b) { return hsMin(a.s) - hsMin(b.s); });
+    var byCh = {};
+    progs.forEach(function (p) { (byCh[p.c] = byCh[p.c] || []).push(p); });
+    var html = "";
+    var order = hsChannels().filter(function (c) { return byCh[c.id]; }).map(function (c) { return c.id; });
+    order.forEach(function (cid) {
+      var c = hsCh(cid);
+      html += '<div class="hs-sched-ch"><div class="hs-sched-head">' +
+        '<strong>' + esc(c.name) + "</strong><span>" + esc(c.kind) + " · " + byCh[cid].length + "건</span>" +
+        '<a class="hs-mini" href="' + esc(c.scheduleUrl) + '" target="_blank" rel="noopener">공식 편성표 ↗</a></div>';
+      byCh[cid].forEach(function (p) {
+        var on = hsIsNow(p, nowMin);
+        var first = (p.p && p.p[0]) || {};
+        html += '<div class="hs-sched-row' + (on ? " on" : "") + '">' +
+          '<span class="hs-sched-time">' + esc(p.s) + "<br><i>" + esc(p.e) + "</i></span>" +
+          '<span class="hs-sched-cat cat-' + esc(p.cat) + '">' + esc(p.cat) + "</span>" +
+          '<span class="hs-sched-body"><b>' + esc(first.n || p.t || "") + "</b>" +
+          (on ? '<span class="hs-sched-on"> · 지금 방송 · 남은 ' + esc(hsRemain(p, nowMin)) + "</span>" : "") +
+          (first.u ? ' <a class="hs-mini" href="' + esc(first.u) + '" target="_blank" rel="noopener">상품 ↗</a>' : "") +
+          (first.n ? ' <button type="button" class="hs-mini hs-mini-btn" data-hs-write="' + esc(first.n) + '">✍️ 글감</button>' : "") +
+          "</span>" +
+          '<span class="hs-sched-price">' + (first.pr ? hsWon(first.pr) : "—") + "</span>" +
+          "</div>";
+      });
+      html += "</div>";
+    });
+    box.innerHTML = html || '<p class="hot-empty">조건에 맞는 편성이 없습니다 — 검색어를 지우거나 채널을 바꿔 보세요.</p>';
+    var cnt = $("#hsScheduleCount");
+    if (cnt) cnt.textContent = progs.length + "건";
+  }
+
+  /* ---------- 통합 판매상품 취합표 ---------- */
+  function hsPriceOk(pr) {
+    if (HS.price === "all") return true;
+    if (HS.price === "unknown") return !pr;
+    if (!pr) return false;
+    if (HS.price === "u3") return pr < 30000;
+    if (HS.price === "3to10") return pr >= 30000 && pr < 100000;
+    if (HS.price === "o10") return pr >= 100000;
+    return true;
+  }
+  function hsRows() {
+    var all = hsProducts();
+    var out = all.filter(function (r) {
+      var p = r.prog, pr = r.prod;
+      if (HS.chan !== "all" && p.c !== HS.chan) return false;
+      if (HS.kind !== "all" && r.ch.kind !== HS.kind) return false;
+      if (HS.cat !== "all" && (pr.cat || p.cat) !== HS.cat) return false;
+      if (!hsPriceOk(pr.pr)) return false;
+      if (!HS.q) return true;
+      var q = HS.q.toLowerCase();
+      return ((pr.n || "") + " " + (pr.b || "") + " " + (pr.k || "") + " " + (p.t || "") + " " + r.ch.name).toLowerCase().indexOf(q) >= 0;
+    });
+    var sort = HS.sort;
+    out.sort(function (a, b) {
+      if (sort === "priceDesc") return (b.prod.pr || 0) - (a.prod.pr || 0);
+      if (sort === "priceAsc") return (a.prod.pr || 0) - (b.prod.pr || 0);
+      if (sort === "channel") return (a.ch.name || "").localeCompare(b.ch.name || "") ||
+        (hsMin(a.prog.s) - hsMin(b.prog.s));
+      return (hsMin(a.prog.s) - hsMin(b.prog.s)) || (a.ch.name || "").localeCompare(b.ch.name || "");
+    });
+    return out;
+  }
+  function hsMarketHtml(prod) {
+    var k = prod.k || prod.n || "";
+    if (!k) return "";
+    return HS_MARKETS.map(function (m) {
+      return '<a class="hs-mk hs-mk-' + m.id + '" href="' + m.url(k) + '" target="_blank" rel="noopener" title="' +
+        esc(k) + ' 검색">' + m.icon + " " + m.name + "</a>";
+    }).join("");
+  }
+  function hsPaintProducts() {
+    var body = $("#hsProductBody");
+    if (!body) return;
+    var rows = hsRows();
+    HS.rows = rows;
+    var nowMin = hsKstMinutes();
+    body.innerHTML = rows.map(function (r) {
+      var p = r.prog, pr = r.prod, on = hsIsNow(p, nowMin);
+      var cat = pr.cat || p.cat;
+      return "<tr" + (on ? ' class="on"' : "") + ">" +
+        '<td class="hs-td-time">' + esc(p.s) + "<br><i>" + esc(p.e) + "</i>" + (on ? '<span class="hs-td-live">방송중</span>' : "") + "</td>" +
+        "<td>" + esc(r.ch.name) + "</td>" +
+        '<td><span class="hs-td-name">' + esc(pr.n) + "</span>" +
+        (pr.b ? ' <span class="hs-td-brand">' + esc(pr.b) + "</span>" : "") +
+        (pr.k ? '<span class="hs-td-kw">🔎 ' + esc(pr.k) + "</span>" : "") + "</td>" +
+        '<td><span class="hs-sched-cat cat-' + esc(cat) + '">' + esc(cat || "기타") + "</span></td>" +
+        '<td class="hs-num">' + (pr.pr ? hsWon(pr.pr) : "—") +
+        (pr.o && pr.o > pr.pr ? '<span class="hs-td-orig">' + hsWon(pr.o) + "</span>" : "") + "</td>" +
+        '<td class="hs-td-acts">' +
+        (pr.u ? '<a class="hs-mk hs-mk-store" href="' + esc(pr.u) + '" target="_blank" rel="noopener">상품 ↗</a>' : "") +
+        hsMarketHtml(pr) +
+        '<button type="button" class="hs-mk hs-mk-write" data-hs-write="' + esc(pr.n) + '">✍️ 글감</button>' +
+        "</td></tr>";
+    }).join("");
+    var empty = $("#hsProductEmpty");
+    if (empty) {
+      empty.textContent = HS.failed
+        ? "편성 데이터를 불러오지 못했습니다 — 채널 카드의 공식 편성표 버튼을 써 주세요."
+        : "조건에 맞는 상품이 없습니다. 채널·카테고리·가격대를 넓히거나 검색어를 지워 보세요.";
+      show(empty, rows.length === 0);
+    }
+    var cnt = $("#hsProductCount");
+    if (cnt) {
+      var total = hsProducts().length;
+      cnt.textContent = rows.length === total ? (total + "개 상품") : (rows.length + " / " + total + "개 상품");
+    }
+  }
+
+  /* ---------- 내보내기 ---------- */
+  function hsExportRows() {
+    return HS.rows.map(function (r) {
+      var p = r.prog, pr = r.prod, k = pr.k || pr.n || "";
+      var rec = {
+        ch: r.ch.name,
+        kind: r.ch.kind,
+        s: p.s,
+        e: p.e,
+        pgm: p.t || "",
+        cat: pr.cat || p.cat || "",
+        name: pr.n || "",
+        kw: k,
+        price: pr.pr || 0,
+        orig: pr.o || 0,
+        store: pr.u || ""
+      };
+      HS_MARKETS.forEach(function (m) { rec[m.id] = k ? m.url(k) : ""; });
+      return rec;
+    });
+  }
+  function hsCopyTable() {
+    var rows = hsExportRows();
+    if (!rows.length) { toast("복사할 상품이 없습니다 — 필터를 넓혀 보세요"); return; }
+    var L = [];
+    L.push("| 방송시간 | 채널 | 상품 | 카테고리 | 판매가 | 정제 키워드 | 비교 검색 |");
+    L.push("|---|---|---|---|---|---|---|");
+    rows.forEach(function (r) {
+      L.push("| " + r.s + "~" + r.e + " | " + r.ch + " | " + mdCell(r.name) + " | " + r.cat + " | " +
+        (r.price ? hsWon(r.price) : "-") + " | " + mdCell(r.kw) + " | " +
+        "[쿠팡](" + r.coupang + ") [네이버](" + r.naver + ") [G마켓](" + r.gmarket + ") [다나와](" + r.danawa + ") |");
+    });
+    L.push("");
+    L.push("_출처: 홈쇼핑사 공식 편성표 · " + ((HS.data && HS.data.date) || "") + " " + ((HS.data && HS.data.generatedAt) || "").slice(11, 16) + " 수집_");
+    copyPlain(L.join("\n")).then(function (ok) {
+      toast(ok ? "취합표 " + rows.length + "줄을 마크다운 표로 복사했습니다" : "복사 실패 — CSV 저장을 써 주세요", 3200);
+    });
+  }
+  function mdCell(s) { return String(s || "").replace(/\|/g, "/").replace(/\n/g, " "); }
+
+  function hsCopyText() {
+    var rows = hsExportRows();
+    if (!rows.length) { toast("복사할 상품이 없습니다 — 필터를 넓혀 보세요"); return; }
+    var L = rows.map(function (r) {
+      return r.s + "~" + r.e + " · " + r.ch + " · " + r.name + " · " + (r.price ? hsWon(r.price) : "가격 미표시") +
+        " · " + r.cat + (r.kw ? " · 검색: " + r.kw : "");
+    });
+    copyPlain(L.join("\n")).then(function (ok) {
+      toast(ok ? "상품 " + rows.length + "줄을 텍스트로 복사했습니다" : "복사 실패", 3000);
+    });
+  }
+  function hsCsv() {
+    var rows = hsExportRows();
+    if (!rows.length) { toast("저장할 상품이 없습니다 — 필터를 넓혀 보세요"); return; }
+    var head = ["방송시작", "방송종료", "채널", "구분", "프로그램", "카테고리", "상품명", "정제키워드", "판매가", "정가", "상품링크", "쿠팡검색", "네이버검색", "G마켓검색", "다나와검색"];
+    var lines = [head.join(",")];
+    rows.forEach(function (r) {
+      lines.push([r.s, r.e, r.ch, r.kind, r.pgm, r.cat, r.name, r.kw, r.price, r.orig, r.store,
+        r.coupang, r.naver, r.gmarket, r.danawa].map(csvCell).join(","));
+    });
+    var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8;" });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = "홈쇼핑_판매상품_" + ((HS.data && HS.data.date) || "").replace(/-/g, "") + ".csv";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { URL.revokeObjectURL(url); a.remove(); }, 1200);
+    toast("CSV로 저장했습니다 — 상품 " + rows.length + "개", 3000);
+  }
+  function csvCell(v) {
+    var s = String(v == null ? "" : v);
+    if (/[",\n]/.test(s)) s = '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  /* ---------- 라이브 플레이어 ---------- */
+  function hsPlay(cid) {
+    var c = hsCh(cid);
+    if (!c || !c.liveUrl) return;
+    var box = $("#hsPlayer");
+    var frame = $("#hsPlayerFrame");
+    var title = $("#hsPlayerTitle");
+    var out = $("#hsPlayerOpen");
+    if (!box) { window.open(c.liveUrl, "_blank", "noopener"); return; }
+    if (title) title.textContent = c.name + " 공식 라이브";
+    if (out) out.href = c.liveUrl;
+    if (frame) frame.src = c.liveUrl;
+    box.hidden = false;
+    try { box.scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e) {}
+  }
+  function hsClosePlay() {
+    var box = $("#hsPlayer");
+    var frame = $("#hsPlayerFrame");
+    if (frame) frame.src = "about:blank";
+    if (box) box.hidden = true;
+  }
+
+  /* ---------- 글감으로 넘기기 ---------- */
+  function hsToTopic(name) {
+    var clean = hsCleanKeyword(name) || String(name || "");
+    hotSwitchView("write");
+    var t = $("#topic");
+    if (!t) return;
+    t.value = clean;
+    try {
+      t.dispatchEvent(new Event("input", { bubbles: true }));
+      t.focus();
+      t.scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (e) {}
+    toast("글감으로 넘겼습니다 — 주제칸: " + clean, 3000);
+  }
+  /* 파이썬 수집기의 clean_keyword 와 같은 규칙 (상품명 → 검색 키워드) */
+  function hsCleanKeyword(name) {
+    var s = String(name || "");
+    var noise = [
+      /\[[^\]]{0,40}\]/g, /\([^)]{0,30}\)/g, /★+/g, /♥+/g, /♡+/g, /■+/g, /◆+/g, /●+/g, /▶+/g,
+      /\d{1,2}월\s*\d{1,2}일/g, /\d{2,4}(년|FW|SS|fw|ss)/g, /\d{1,2}차/g, /\d+%+/g,
+      /무료배송|무이자|방송에서만|방송특가|단독|최다구성|완벽더블|론칭|앵콜|역대급|최신상|최신/g,
+      /NEW|New|new|리뉴얼|기획|특가|세일|SALE|즉시할인|카드할인|앱최종|최종혜택가|추가구성|사은품|증정/g
+    ];
+    for (var i = 0; i < noise.length; i++) s = s.replace(noise[i], " ");
+    s = s.replace(/[\[\](){}<>"'`~!@#$%^&*_=+|\\\/;:,\.\?]/g, " ");
+    s = s.replace(/\s+/g, " ").trim();
+    var words = s.split(" ").filter(function (w) { return w.length > 1; });
+    return words.slice(0, 6).join(" ").slice(0, 40);
+  }
+
+  function hsWon(n) {
+    try { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",") + "원"; } catch (e) { return n + "원"; }
+  }
+
+  /* ---------- 전체 그리기 ---------- */
+  function hsRenderAll() {
+    hsPaintHead();
+    hsPaintChips();
+    hsPaintOnAir();
+    hsPaintChannels();
+    hsPaintSchedule();
+    hsPaintProducts();
+  }
+
+  /* ---------- 이벤트 ---------- */
+  function initHs() {
+    var view = $("#hsView");
+    if (!view) return;
+    $("#btnHsRefresh") && $("#btnHsRefresh").addEventListener("click", function () { hsLoad(true); });
+    $("#btnHsWrite") && $("#btnHsWrite").addEventListener("click", function () { hotSwitchView("write"); });
+    $("#btnHsCopy") && $("#btnHsCopy").addEventListener("click", hsCopyTable);
+    $("#btnHsCopyText") && $("#btnHsCopyText").addEventListener("click", hsCopyText);
+    $("#btnHsCsv") && $("#btnHsCsv").addEventListener("click", hsCsv);
+    $("#hsSelChannel") && $("#hsSelChannel").addEventListener("change", function (e) {
+      HS.chan = e.target.value || "all"; hsPaintProducts();
+    });
+    $("#hsSelPrice") && $("#hsSelPrice").addEventListener("change", function (e) {
+      HS.price = e.target.value || "all"; hsPaintProducts();
+    });
+    $("#hsSelSort") && $("#hsSelSort").addEventListener("change", function (e) {
+      HS.sort = e.target.value || "time"; hsPaintProducts();
+    });
+    var search = $("#hsSearch");
+    if (search) {
+      search.addEventListener("input", function (e) {
+        HS.q = (e && e.target ? e.target.value : search.value) || "";
+        show($("#btnHsClear"), !!HS.q);
+        hsPaintSchedule(); hsPaintProducts();
+      });
+    }
+    $("#btnHsClear") && $("#btnHsClear").addEventListener("click", function () {
+      HS.q = ""; if (search) { search.value = ""; try { search.focus(); } catch (e) {} }
+      show($("#btnHsClear"), false);
+      hsPaintSchedule(); hsPaintProducts();
+    });
+
+    view.addEventListener("click", function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var chipK = t.closest("[data-kind]");
+      if (chipK) { HS.kind = chipK.getAttribute("data-kind") || "all"; hsRenderAll(); return; }
+      var chipC = t.closest("[data-cat]");
+      if (chipC) { HS.cat = chipC.getAttribute("data-cat") || "all"; hsRenderAll(); return; }
+      var chipV = t.closest("[data-vch]");
+      if (chipV) { HS.view = chipV.getAttribute("data-vch") || ""; hsPaintChips(); hsPaintSchedule(); return; }
+      var play = t.closest("[data-hs-play]");
+      if (play) { hsPlay(play.getAttribute("data-hs-play")); return; }
+      var only = t.closest("[data-hs-only]");
+      if (only) {
+        HS.chan = only.getAttribute("data-hs-only");
+        var sel = $("#hsSelChannel"); if (sel) sel.value = HS.chan;
+        hsPaintProducts();
+        toast(hsCh(HS.chan).name + " 상품만 보고 있습니다", 2400);
+        try { $("#hsProductCard").scrollIntoView({ behavior: "smooth", block: "start" }); } catch (e2) {}
+        return;
+      }
+      var wr = t.closest("[data-hs-write]");
+      if (wr) { hsToTopic(wr.getAttribute("data-hs-write")); return; }
+    });
+
+    $("#btnHsPlayClose") && $("#btnHsPlayClose").addEventListener("click", hsClosePlay);
+
+    /* 1초 시계 + 1분마다 ON AIR 다시 계산 */
+    if (HS.timer) clearInterval(HS.timer);
+    HS.timer = setInterval(function () {
+      var clock = $("#hsClock");
+      if (clock) clock.textContent = hsKstLabel();
+      var v = view.hidden === false;
+      if (!v) return;
+      HS.tick++;
+      if (HS.tick % 60 === 0) { hsPaintOnAir(); hsPaintSchedule(); hsPaintProducts(); }
+    }, 1000);
+  }
+
+
   /* ---------------- 초기화·이벤트 ---------------- */
   function initHot() {
     var tabs = $("#viewTabs");
@@ -10021,6 +10696,7 @@
     loadToday();   // 오늘자 80선 → 도착하면 1번 키워드를 주제칸에 채운다
     initRealtime();   // 오른쪽 실시간 키워드 롤링 패널 (v1.7.0)
     initHot();        // 🔥 실시간 화제템 집합소 탭 + 지금 새로 수집 (v2.1.0)
+    initHs();         // 📺 홈쇼핑 채널·편성표 탭 (v2.6.1)
     initFinish();     // 📎 내 글 내부링크·후작업 탭 (v2.3.0)
     initHomefeed();   // 네이버 홈판 관찰 한 줄 + 제목 프롬프트 반영 (v1.9.7)
     initInternalLinks();  // 기존 글 자동 내부링크 목록 (v1.9.9)

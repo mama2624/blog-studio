@@ -26,6 +26,50 @@ python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html �
 > ⚠️ 깃 히스토리에는 2026-11-19~12-01 의 옛 평문이 그대로 남아 있습니다(삭제해도 히스토리에서 사라지지 않음). 저장소가 공개라, **이 조치는 "앞으로의 노출"을 막는 것이지 "이미 노출된 것"을 되돌리는 것이 아닙니다.**
 
 
+## 📺 홈쇼핑 채널 & 편성표 — 12채널 공식 라이브 · ON AIR · 판매상품 취합표 (v2.6.1 · 2026-12-01)
+
+작업실에 **📺 홈쇼핑 채널·편성표** 탭을 더했습니다. 국내 TV홈쇼핑·T커머스 **12개 채널**의 공식 라이브·공식 편성표를 한 화면에 모으고, 수집되는 채널은 **오늘 편성표와 판매상품까지** 자동으로 가져옵니다.
+
+### 1) 채널 정본 (2026-12-01 실측 — 실제로 접속해 200 을 확인한 주소)
+
+| # | 채널 | 구분 | 공식 라이브 | 공식 편성표 | 편성 수집 |
+|---|---|---|---|---|---|
+| 1 | CJ온스타일 | TV홈쇼핑 | `display.cjonstyle.com/p/homeTab/main?hmtabMenuId=002409&broadType=live` | 같은 주소(편성표 탭) | ✅ JSON `c/rest/tv/tvSchedule` |
+| 2 | 롯데홈쇼핑 | TV홈쇼핑 | `www.lotteimall.com/main/scheduleLive.lotte` | `www.lotteimall.com/main/tvschedule.lotte` | ✅ JSON `scheduleLive.lotte` |
+| 3 | 홈앤쇼핑 | TV홈쇼핑 | `www.hnsmall.com/display/tvhome` | `www.hnsmall.com/display/tvschedule` | ✅ HTML 조각(`areaCacheView`) |
+| 4 | 공영쇼핑 | TV홈쇼핑 | `www.gongyoungshop.kr/tvshopping/tvShoppingMain.do` | `.../tvshopping/tvSchedule.do` | ✅ POST `selectScheduleSub.do` |
+| 5 | SK스토아 | T커머스 | `www.skstoa.com/tv_shopping` | `www.skstoa.com/tv_schedule` | ✅ HTML(`p-name`/`timebox`) |
+| 6 | W쇼핑 | T커머스 | `www.w-shopping.co.kr/broadcast/onair` | `www.w-shopping.co.kr/broadcast/main` | ✅ HTML(`tv_schedule_list`) |
+| 7 | NS홈쇼핑 | TV홈쇼핑 | `www.nsmall.com` | `m.nsmall.com/store/fixed/schedule` | ✅ JSON `mapi.nsmall.com/.../schedule/tv` |
+| 8 | 현대홈쇼핑 | TV홈쇼핑 | `www.hmall.com/md/dpl/homeOnAir` | `www.hmall.com/md/dpl/brodPordPbdv` | 링크만(데이터 API 미확보) |
+| 9 | 신세계라이브쇼핑 | TV홈쇼핑 | `m.shinsegaetvshopping.com/cp/broadcast/main` | `.../cp/broadcast/tvschedule` | 링크만(데이터 API 미확보) |
+| 10 | GS SHOP | TV홈쇼핑 | `m.gsshop.com/main/tv/tvLiveMain` | `www.gsshop.com/shop/tv/tvScheduleMain.gs` | 링크만(봇 차단 403 — 편성표 200 확인 실패, 카드에 ⚠) |
+| 11 | KT알파 쇼핑 | T커머스 | `www.kshop.co.kr` | 같은 주소 | 링크만(외 IP 403 '차단안내', ⚠) |
+| 12 | 쇼핑엔티 | T커머스 | `www.shoppingntmall.com` | 같은 주소 | 링크만(접속 타임아웃, ⚠) |
+
+- **수집이 막힌 채널에 가짜 편성을 넣지 않습니다.** 카드에는 `자동 수집` / `링크 연동` / `확인 필요` 배지가 붙습니다.
+- 임베드: 12곳 모두 `X-Frame-Options`·`CSP frame-ancestors` 헤더가 없음을 확인했고, 헤드리스 브라우저로 iframe 삽입 실측해 실제 로드되는 채널만 **작업실 안 인라인 플레이어**를 켰습니다(막히면 `새 창으로 크게 보기`).
+
+### 2) 화면 구성
+- **🔴 지금 방송 중(ON AIR)** — 한국 시각과 편성 시간을 클라이언트에서 비교해 **1분마다** 다시 계산합니다. 채널 카드에 `지금 방송 상품 · 남은 시간 · 다음 방송`이 뜨고, 자정을 넘는 방송(23:55~01:00)도 처리합니다. 탭 라벨 배지에 방송 중 채널 수가 표시됩니다.
+- **🗓 오늘의 편성표** — 채널 칩으로 골라 보고, 지금 방송 중인 줄은 강조 + `남은 N분`, 각 줄에서 `상품 ↗`(원본 상품 페이지가 있는 채널) · `✍️ 글감`.
+- **🛍 통합 판매상품 취합표** — 모든 채널의 오늘 방송 상품을 **채널·카테고리·가격대·검색어·정렬**로 거릅니다. 상품명에서 방송 수식어(`[방송특가]`·`★`·`무료배송`·`론칭`·`(최신상)` 등)를 걷어낸 **정제 키워드**를 자동으로 만들고, 그 키워드로 **쿠팡 · 네이버 쇼핑 · G마켓 · 다나와** 검색 링크를 붙입니다(같은 상품이 아니라 '비슷한 상품 검색'입니다).
+- **내보내기** — `📋 표 복사`(마크다운 표, 비교 검색 링크 포함) · `📄 텍스트 복사`(한 줄씩) · `⬇️ CSV 저장`(BOM 포함, 엑셀에서 바로 열림 · 정제 키워드·판매처 링크 열 포함).
+- **✍️ 글감** — 상품명(정제 키워드)을 글쓰기 탭 **주제칸**에 넣고 바로 원고로 이어집니다.
+
+### 3) 수집기
+```bash
+python3 tools/fetch_homeshopping.py            # data/homeshopping.json 갱신
+python3 tools/fetch_homeshopping.py --dry-run  # 저장 없이 채널별 성공/실패 요약
+```
+- 표준 라이브러리만 씁니다(키·계정·유료 API 없음). 채널 하나가 실패해도 나머지는 그대로 저장되고, 실패한 채널은 `sources[].ok=false` 로 남아 화면 위에 ⚠ 안내가 뜹니다.
+- 카테고리(뷰티·패션·식품·건강·생활·가전·여행·보험·기타)는 상품명 키워드 사전으로 매기고, 사전에 없으면 프로그램의 원본 카테고리(공영·SK)를 씁니다.
+
+### 4) 자동 갱신 (⚠ 워크플로 파일은 손으로 한 번 붙여넣어야 합니다)
+Pickle 의 GitHub 연결에는 **`workflows` 권한이 없어** 워크플로 파일을 **신설·수정 모두 push 할 수 없습니다**(2026-12-01 실제 push 로 확인: `refusing to allow a GitHub App to create or update workflow ... without workflows permission`). 그래서:
+1. **정본 템플릿** `tools/homeshopping.workflow.yml` — GitHub → Add file → `.github/workflows/homeshopping.yml` 로 한 번 붙여넣으면 **3시간마다(KST 09:10·12:10·15:10·18:10·21:10·00:10·03:10·06:10)** 자동 갱신.
+2. 그 전까지는 **Pickle 예약 작업**(`homeshopping-schedule`)이 같은 스크립트를 돌려 JSON 을 커밋합니다.
+
 ## ⚖️ 제목 균형 + 본문 깊이 다섯 단 (v2.5.3 · 2026-11-28)
 
 지연님: `"저런게 클릭을 요하는건데 제목도 저거에 균형맞춰서 홈판용 제목으로 만들어 주면 되는데. 내 생각이 맞나?"` · `"그런데 지침에 저게 제대로 들어가 있는거야? 글 작성한거 볼때마다 부족해보여"`
