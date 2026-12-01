@@ -97,8 +97,14 @@ TEMPLATE = """<!doctype html>
   }
   function render(buf) {
     var html = new TextDecoder().decode(new Uint8Array(buf));
-    document.open(); document.write(html); document.close();
-    lockButton();
+    var go = function () {
+      document.open(); document.write(html); document.close();
+      lockButton();
+    };
+    /* 문서가 아직 로딩 중이면 document.write 가 '본문 교체'가 아니라 '현재 위치에 삽입'이 된다.
+       (탭 기억으로 바로 열 때 잠금 카드가 남는 원인) → load 가 끝난 뒤에 교체한다. */
+    if (document.readyState === "complete") { go(); return; }
+    window.addEventListener("load", go, { once: true });
   }
   function lockButton() {
     try {
