@@ -45,12 +45,12 @@ python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html �
 |---|---|
 | `js/prompts.js` | 출력 형식의 본문 소제목 `### 1. …`~`### 5. …`(제품 리뷰 `### 1.`~`### 4.`) · `depthRules()` 한 줄 · `outputRules` 3번 · 제품 출력규칙 3번 |
 | `js/config.js` | `BS.AUDIT_MODE` 규칙 8 · `BS.AUDIT_PASS1` '소제목 번호' 항목 · `BS.AUDIT_PASS2` '목차·소제목 번호 대조' 항목 · `BS.RULESET` 머리 · `BS.VERSION` 2.6.6 |
-| `js/gem_raw.js` | directive **13,821 → 14,419자**(JS 14,425) · knowledge **43,422 → 43,853자**(JS 43,891) — 지침 [본문 깊이] 한 줄·[소제목 번호 — 목차와 1:1] 블록·출력 순서·1차 검수, 지식 머리 이력·제9조 요약·제10조 27번 |
+| `js/gem_raw.js` | directive **13,821 → 14,357자**(JS 14,357) · knowledge **43,422 → 43,853자**(JS 43,891) — 지침 맨 끝 [소제목 번호 — 목차와 1:1] 블록(번호 1:1·`### 1.` 시작·출력 순서·1차 검수), 지식 머리 이력·제9조 요약·제10조 27번 |
 | 화면 | `index.html` 캐시버스터 `sealed.js?v=2.6.6` · 푸터 기록 |
 
 ### 검증
 
-- `BS.VERSION = "2.6.6"` · `python3 work/bs266-test/test_v266.py` — **97 PASS · 0 FAIL**
+- `BS.VERSION = "2.6.6"` · `python3 work/bs266-test/test_v266.py` — **99 PASS · 0 FAIL**
 - 바꾸지 않은 것: 제목 3층 결합 · 1초 훅 · 균형 3기둥 · 제목↔본문 일치 검수 · 대답형 추임새 금지 · 본문 2,500자 상한 · 모바일 가독성 · 검수 2패스 · 이미지 프롬프트 기준선(반타블랙 썸네일 1번·썸네일 2번·본문 한글 라벨·3:1 배너 영문 원문) · 목차 앵커 금지
 - 선행 판본(v2.6.5) 검사 108개는 `work/bs265-test/test_v265.py` 그대로 남아 있습니다(잠금 번들은 v2.6.6으로 갱신 — 기준선 대조용 `work/bs265-test/baseline_sealed.js` 보존).
 
