@@ -675,6 +675,11 @@ def build() -> dict:
     #   이 JSON 안에 hotItems 필드로 실어 보낸다. 작업실은 더 새로운 쪽을 골라 읽는다.
     hot = current_hot_items([k["k"] for k in picked])
 
+    # v2.7.0 (2026-12-05) — 골드퀸(1sub.gold-queen.com) 연예·패션·뷰티 소재도 같이 담는다.
+    #   워크플로 파일을 새로 푸시할 권한(workflows)이 없어서, 이 워크플로가 커밋하는
+    #   이 JSON 안에 celebFashionBeauty 필드로 실어 보낸다(KST 08·12·16·19시 실행 때만 새로 모음).
+    celeb = current_celeb_fashion_beauty()
+
     prev_info = prev_report(prev_at)
     prev_info["count"] = len(prev_ranks)
 
@@ -700,6 +705,7 @@ def build() -> dict:
         "homefeed": homefeed,
         "internalLinks": internal,
         "hotItems": hot,
+        "celebFashionBeauty": celeb,
     }
     return out
 
@@ -807,6 +813,58 @@ def _prev_hot():
         return None
 
 
+CELEB_SLOTS = {8, 12, 16, 19}      # KST — 하루 이 네 시각 실행에서만 새로 모은다
+CELEB_MAX_AGE_HOURS = 2.5          # 이미 2시간 30분 안에 모은 게 있으면 그대로 쓴다
+
+
+def _prev_celeb():
+    """지난 실행이 커밋해 둔 realtime-trends.json 안의 celebFashionBeauty."""
+    try:
+        with open(DEFAULT_OUT, encoding="utf-8") as f:
+            j = json.load(f)
+        got = j.get("celebFashionBeauty")
+        return got if isinstance(got, dict) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def current_celeb_fashion_beauty():
+    """골드퀸(1sub.gold-queen.com) 연예·패션·뷰티 소재 (v2.7.0 · 2026-12-05)
+
+    수집기는 tools/fetch_celeb_fashion_beauty.py 에 있고, 같은 폴더에서 그대로 불러 쓴다.
+    무료 공개 소스(구글뉴스·빙뉴스 검색 + 연예/패션/뷰티 매체 RSS)만 쓰고 유료 API 키는 없다.
+    KST 08·12·16·19시 실행에서만 새로 모으고, 그 밖의 시각에는 지난 수집본을 그대로 돌려준다
+    (매시 실행마다 40여 회를 다시 요청하지 않게). 실패하면 지난 수집본이 남는다.
+    """
+    prev = _prev_celeb()
+    now = datetime.now(KST)
+    if now.hour not in CELEB_SLOTS:
+        return prev
+    if prev and prev.get("generated_at"):
+        try:
+            age = (now - datetime.fromisoformat(prev["generated_at"])).total_seconds() / 3600
+            if age < CELEB_MAX_AGE_HOURS:
+                return prev
+        except Exception:  # noqa: BLE001
+            pass
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "fetch_celeb_fashion_beauty", os.path.join(ROOT, "tools", "fetch_celeb_fashion_beauty.py"))
+        cfb = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cfb)
+        payload = cfb.build(hours=48, per_category=15)
+        payload.pop("items", None)      # categories 안에 이미 다 있다 — 파일 크기 절약
+        for c in payload.get("categories") or []:
+            c["count"] = len(c.get("items") or [])
+        print("  골드퀸 연예·패션·뷰티 수집: %d건 (%s)"
+              % (payload.get("stats", {}).get("total", 0), payload.get("generated_label", "")))
+        return payload
+    except Exception as e:  # noqa: BLE001
+        print("  골드퀸 연예·패션·뷰티 수집 실패: %s" % str(e)[:120])
+        return prev
+
+
 def current_hot_items(keywords=None):
     """🔥 실시간 화제템 집합소 (v2.1.0 · 2026-11-18)
 
@@ -898,6 +956,12 @@ def main() -> int:
         for s in ho.get("sources") or []:
             print("     %-16s %s %3d건 %s" % (s.get("name"), "OK  " if s.get("ok") else "FAIL",
                                             s.get("count", 0), s.get("error") or ""))
+    cb = data.get("celebFashionBeauty") or {}
+    if cb.get("stats"):
+        print("  골드퀸 연예·패션·뷰티: %s · %d건 · %s"
+              % (cb.get("generated_label"), cb["stats"].get("total", 0),
+                 " · ".join("%s %d" % (c.get("name"), c.get("count", 0))
+                            for c in cb.get("categories") or [])))
     for b in data["blogs"]:
         mine = [k["k"] for k in data["keywords"] if b["id"] in k["blogs"]][:5]
         print("   %-8s %s" % (b["name"], ", ".join(mine)))

@@ -1,0 +1,56 @@
+# ⚠ 이 파일은 GitHub 웹 화면에서 손으로 한 번 붙여넣는 사본입니다.
+#   피클(GitHub App)에는 workflows 권한이 없어 .github/workflows/ 로 푸시할 수 없습니다.
+#   설치: GitHub 저장소 → Actions → New workflow → set up a workflow yourself →
+#         파일 이름 celeb-fashion-beauty.yml → 이 내용 전체 붙여넣기 → Commit.
+#   그전까지는 .github/workflows/realtime-trends.yml(매시 10분)이
+#   tools/fetch_realtime_trends.py 안에서 이 수집기를 불러 data/realtime-trends.json 의
+#   celebFashionBeauty 필드로 KST 08·12·16·19시(10분)에 실어 나릅니다.
+
+name: 골드퀸 연예·패션·뷰티 수집
+
+# 1sub.gold-queen.com(골드퀸) 글감용 data/celeb-fashion-beauty.json 을 하루 4번 갱신한다.
+# 무료 공개 소스(구글뉴스·빙뉴스 검색 + 연예/패션/뷰티 매체 RSS)만 쓰고, 유료 API 키는 없다.
+on:
+  schedule:
+    - cron: "30 23 * * *"      # KST 08:30
+    - cron: "0 3 * * *"        # KST 12:00
+    - cron: "0 7 * * *"        # KST 16:00
+    - cron: "30 10 * * *"      # KST 19:30
+  workflow_dispatch:            # 필요할 때 손으로 한 번 돌리기
+
+permissions:
+  contents: write              # 갱신된 JSON 을 저장소에 커밋하기 위해 필요
+
+concurrency:
+  group: celeb-fashion-beauty
+  cancel-in-progress: false
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 저장소 받기
+        uses: actions/checkout@v4
+
+      - name: 파이썬 준비
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 연예·패션·뷰티 소재 수집
+        run: python3 tools/fetch_celeb_fashion_beauty.py
+
+      - name: 바뀐 게 있을 때만 커밋
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/celeb-fashion-beauty.json
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋하지 않습니다."
+            exit 0
+          fi
+          STAMP=$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')
+          COUNT=$(python3 -c "import json;print(json.load(open('data/celeb-fashion-beauty.json',encoding='utf-8'))['stats']['total'])")
+          git commit -m "chore: 골드퀸 연예·패션·뷰티 소재 갱신 ${STAMP} KST (${COUNT}건)"
+          git push
