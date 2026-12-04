@@ -636,10 +636,16 @@ def build(hours: int = 48, per_category: int = 15, verbose: bool = False) -> dic
         if r.get("summary") or not summarized:
             continue
         ka = norm_key(r["title"])
+        person = ka[:3]
         for other in summarized:
             kb = norm_key(other["title"])
-            if ka == kb or (len(ka) >= 10 and len(kb) >= 10 and
-                            difflib.SequenceMatcher(None, ka, kb).ratio() >= 0.85):
+            exact = ka == kb or (len(ka) >= 10 and len(kb) >= 10 and
+                                 difflib.SequenceMatcher(None, ka, kb).ratio() >= 0.85)
+            # 같은 사건이면서, 그 사람 이름이 상대 기사(제목·요약)에 실제로 나올 때만 가져온다
+            if not exact and not (person and len(person) >= 2 and person in kb + norm_key(other["summary"])):
+                continue
+            if exact or same_story(story_key(r["title"]), r["title"],
+                                   story_key(other["title"]), other["title"]):
                 r["summary"] = other["summary"]
                 break
 
