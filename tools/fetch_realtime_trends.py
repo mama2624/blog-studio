@@ -813,7 +813,7 @@ def _prev_hot():
         return None
 
 
-CELEB_SLOTS = {5, 8, 12, 16, 19}   # (테스트 중 — 곧 되돌림)      # KST — 하루 이 네 시각 실행에서만 새로 모은다
+CELEB_SLOTS = {8, 12, 16, 19}      # KST — 하루 이 네 시각 실행에서만 새로 모은다
 CELEB_MAX_AGE_HOURS = 2.5          # 이미 2시간 30분 안에 모은 게 있으면 그대로 쓴다
 
 
