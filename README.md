@@ -42,21 +42,30 @@ python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html �
 > ⚠️ 깃 히스토리에는 2026-11-19~12-01 의 옛 평문이 그대로 남아 있습니다(삭제해도 히스토리에서 사라지지 않음). 저장소가 공개라, **이 조치는 "앞으로의 노출"을 막는 것이지 "이미 노출된 것"을 되돌리는 것이 아닙니다.**
 
 
-## 🖼️ 영문 구글블로그 본문 이미지 — 3~4장 이상 + 이미지 안 영문 라벨 (v2.6.11 · 2026-12-06)
+## 🖼️ 구글블로그 이미지 6장 + 📑 목차 불릿 겹침 방지 (v2.6.12 · 2026-12-06)
 
-지연님 지시로 **외국어 구글 블로그 두 곳**(`www.gold-queen.com` Daily Health & Pain Guide · `glow.gold-queen.com` K-Glow & Wellness)의 본문 이미지 기준을 바꿨습니다. **한국어 카드·네이버 원고와 영문 카드의 본문 변환 규칙(transform·banned·audit)은 그대로**입니다.
+지연님 지시 — *"앞으로 구글블로그 이미지는 지금 작성해서 올린 기준으로 해줘. 단 본문 이미지 1장더 추가 해 주고"*. 2026-12-06 `1sub` 18시 글(`leather-jacket-natural-vs-faux-2026`)과 기존 14편 보강에서 실제로 쓴 구성을 규격으로 옮기고, 본문 이미지를 1장 더해 **글마다 총 6장(썸네일 1 + 본문 5장 이상)** 으로 올렸습니다. **구글블로그 4곳 공통**(`www`·`sub`·`1sub`·`glow`)이며, 네이버 원고의 이미지 기준(`BS.IMAGE_BASELINE`)과 영문 카드의 본문 변환 규칙(`transform`·`banned`)은 그대로입니다.
 
 | 기준 | 내용 | 코드 |
 |---|---|---|
-| 🖼️ **이미지 수량** | 본문 이미지를 **장면이 다른 컷으로 3~4장 이상** 배치한다. 대표 이미지 1장으로 끝내지 않고, 같은 장면의 변형으로 장수를 채우지 않는다. 소제목 흐름(무엇인지 → 어떻게 쓰는지 → 비용·일정 → 주의점)마다 다른 장면을 고른다 | `BS.EN_IMAGE` · `enImageBlock()` |
-| 📷 **표현 기법** | 주제에 맞으면 **실사 사진을 자유롭게** 쓴다(실제 장소·물건·생활 장면·제품 클로즈업). 숫자·단계·비교는 도표·3D 단면·투시도·비교표 일러스트로. 한 글 안에서 실사와 도해를 섞어도 된다 | `BS.EN_IMAGE.rules` |
-| 🔤 **이미지 안 영문 텍스트 필수** | 본문 이미지마다 그 컷이 무엇을 표현·설명하는지 **짧고 분명한 영문 라벨을 이미지 안에 표기** — 핵심 명사구 2~5단어 + 필요하면 숫자·단위 1개(`OTC vs Prescription`·`Cost: $12–18`·`Step 2 · Rinse`). 캡션을 읽지 않아도 그림만으로 뜻이 통해야 한다. **한글 라벨 금지**, 구버전 `text-free`·`no words`·`텍스트 없는 이미지` **폐기**, 긴 문장·워터마크·로고 금지 | `BS.EN_IMAGE.rules` · `BS.BLOGGER.en.output`·`BS.BLOGGER.glow.output` PART 1 |
-| 🅰️ **파일·해상도·alt** | 이미지마다 겹치지 않는 영문 파일명(하이픈 3~6단어)과 그 컷이 보여 주는 것·라벨 내용을 설명하는 영문 `alt`. 업로드는 **`/s800/` 이상**(긴 변 800px 미만 금지) | `BS.EN_IMAGE.rules` |
-| 🏷️ **AI 컷·기존 글** | 실사형 AI 이미지는 **AI 생성 콘텐츠 라벨 필수**(`BS.AI_LABEL`), 라벨을 켤 수 없는 곳이면 그 컷을 넣지 않는다. **이미 발행한 영문 글도 순차 수정** — 모자란 3·4번째 이미지를 장면이 다르게 더하고 라벨·alt를 바로잡되 본문 문장·수치·소제목은 다시 쓰지 않는다(`BS.REVISE_POST`) | `BS.EN_IMAGE.audit` · `bloggerReviewPrompt` |
+| 🖼️ **이미지 총 6장** | 글마다 **썸네일(대표) 1장 + 본문 5장 이상 = 총 6장 이상**. 대표 1장으로 끝내지 않고 이전 기준(3~4장)에서 멈추지 않는다. 소제목 흐름(무엇인지 → 어떻게 고르는지 → 비용·일정 → 주의점 → 직접 확인)마다 다른 컷 | `BS.GOOGLE_IMAGE` · `googleImageBlock()` |
+| ⬛ **반타블랙 바탕** | 본문 이미지는 **반타블랙(`#000100`)** 바탕 + 골드·화이트 포인트. 표·비교·타임라인·체크리스트·수치·절차는 정보 카드로 직접 만들고, 실제 장면이 필요한 컷(제품 클로즈업·착장·여행지)은 사진을 쓰되 가장자리에 반타블랙 띠로 라벨 자리를 만든다 | `BS.GOOGLE_IMAGE.rules` |
+| 🔤 **고대비 라벨 — 언어 구분** | 이미지마다 그 컷이 무엇을 보여 주는지 짧은 라벨을 이미지 안에 — **한국어 카드(`sub`·`1sub`)는 한글 라벨**, **영문 카드(`www`·`glow`)는 영문 라벨**. 한 글 안에서 언어를 섞지 않고, `text-free`·`no words` 지시는 폐기 | `BS.GOOGLE_IMAGE.rules` · `BS.BLOGGER.en.output`·`BS.BLOGGER.glow.output` PART 1 · `bloggerOutputKo`·`bloggerOutputCeleb` '## 이미지 6장' |
+| 🔍 **해상도 `1000~1200px`** | 업로드는 **`/s1000/`~`/s1200/`**(긴 변 1000~1200px). `/s800/` 이하로 내보내지 않는다. 파일명은 겹치지 않게(영문 하이픈 3~6단어) | `BS.GOOGLE_IMAGE.rules`·`audit` |
+| 🅰️ **상세 `alt`** | alt는 '사진'이 아니라 설명 — 그 이미지가 보여 주는 것 + 라벨에 적힌 내용 + 담긴 수치를 **1~2문장**으로. `이미지`·`사진`만 쓰는 alt 금지 | `BS.GOOGLE_IMAGE.rules` |
+| 🏷️ **AI 안내 문구** | AI 컷은 **AI 생성 콘텐츠 라벨 필수**(`BS.AI_LABEL`) + 글 끝(면책·해시태그 앞)에 안내 1줄 — `※ 본문 이미지 일부는 AI로 생성한 이미지이고, 비교·수치 카드는 직접 만들었어요.` / 영문 `※ Some images in this post are AI-generated; …`. AI 컷이 없으면 `※ 본문 정보 카드는 공개 자료를 바탕으로 직접 제작했어요.` | `BS.GOOGLE_IMAGE.rules`·`audit` |
+| 📑 **목차 불릿 겹침 방지** | 목차 `<ul>`에 `class="gq-toc-list"` + `list-style:none; padding-left:0;` + `<style>` 불릿 제거 + 각 `<li>` 인라인까지 **세 겹**으로 잠가 테마 기본 불릿(`•`)이 숫자(`1.`)와 겹치지 않게 한다. `<ol>` 금지, 목차 번호는 본문 H2와 1:1 | `BS.BLOGGER.toc` · `tocBlock()` |
 
-- 구버전 문구 제거: `BS.BLOGGER.en.output`의 `텍스트 없는 Text-free 이미지`·`Image 2 (선택 보조 이미지 1장, 16:9)`, `BS.BLOGGER.glow.output`의 `image-generation prompt (text-free, real-looking, no logos)`·`Image 2 (optional, 16:9)`를 걷어내고 3~4장·이미지 안 영문 라벨 줄로 교체했습니다.
-- **검증**: `BS_LOCK_PASSWORD=062624 python3 work/bs268-verify/verify_prompts.py` — 영문 두 카드 1·2단계 system 에 이미지 기준이 실리고(한국어 카드에는 안 실림), `output` PART 1 이미지 안내 2줄 외에는 글자 하나도 안 바뀌는지 확인. `test_v270.py`·`test_v268.py`·`test_v269.py`·`test_v267.py` 회귀도 PASS.
-- **`BS.VERSION`은 2.6.7 그대로**(v2.6.7 회귀 계약) — 새 규칙은 `BS.RULESET`과 `BS.EN_IMAGE.version: "v2.6.11"`로 표기합니다.
+```html
+<style>.gq-toc-list,.gq-toc-list li{list-style:none!important;padding-left:0!important;margin-left:0!important}.gq-toc-list li::marker{content:none!important;display:none!important}.gq-toc-list li::before{content:none!important;display:none!important}</style>
+<ul class="gq-toc-list" style="list-style:none;padding-left:0;margin:0 0 1em;">
+<li style="list-style:none;padding-left:0;">1. 본문 소제목과 글자까지 같은 제목</li>
+</ul>
+```
+
+- **반영 위치**: `BS.GOOGLE_IMAGE`(config · v2.6.11 영문 전용 `BS.EN_IMAGE`를 대체) · `BS.BLOGGER.toc` · `BS.BLOGGER.en.output`·`BS.BLOGGER.glow.output` PART 1 · `bloggerOutputKo`·`bloggerOutputCeleb` '## 이미지 6장' · `googleImageBlock()`·`tocBlock()`(prompts) → 네 카드 1단계 system·2단계 system.
+- **검증**: `python3 work/bs272-test/test_v272.py`(이번 판) + `test_v271.py`·`test_v270.py`·`test_v268.py`·`test_v269.py`·`test_v267.py` 회귀 + `BS_LOCK_PASSWORD=062624 python3 work/bs268-verify/verify_prompts.py`.
+- **`BS.VERSION`은 2.6.7 그대로**(v2.6.7 회귀 계약) — 새 규칙은 `BS.RULESET`과 `BS.GOOGLE_IMAGE.version: "v2.6.12"`로 표기합니다.
 
 ## 🎆 연말 새해 선점 · 🏠 홈판 글 사진 5~7장 · ♻️ 이미 뜬 글 수정 · 🔗 한국어 구글블로그 4대 블로그 내부링크 (v2.6.9 · 2026-12-05)
 
