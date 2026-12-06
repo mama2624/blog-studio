@@ -1623,7 +1623,7 @@
       else if ((m = /^(?:Search\s*Description|메타\s*디스크립션)\s*(?:\([^)]*\))?\s*[:：]\s*(.+)$/i.exec(l))) out.desc = m[1].trim();
       else if ((m = /^(?:Labels|라벨|태그)\s*(?:\([^)]*\))?\s*[:：]\s*(.+)$/i.exec(l))) out.labels = m[1].trim();
       else if ((m = /^Image\s*1\b.*?[:：]\s*(.*)$/i.exec(l))) out.image1 = m[1].trim();
-      else if ((m = /^Image\s*2\b.*?[:：]\s*(.*)$/i.exec(l))) out.image2 = m[1].trim();
+      else if ((m = /^Image\s*2(?:\s*\([^)]*\))?\s*[:：]\s*(.*)$/i.exec(l))) out.image2 = m[1].trim();   // v2.6.12 — 'Image 2–6+ (본문 5장 이상)' 같은 구획 머리줄은 값이 아니므로 건너뛴다
     });
     return out;
   }

@@ -63,8 +63,8 @@ git add -A && git commit && git push
 |---|---|
 | 저장소 | `@mama2624/blog-studio` (공개 · `.nojekyll` · `noindex,nofollow`) |
 | 배포 주소 | https://mama2624.github.io/blog-studio/ |
-| 현재 판본 | **규칙 `v2.6.12` · 잠금 `v2.6.0` · 화면 표기 `v2.6.7`** (규칙 판본은 v2.6.12, `BS.VERSION`은 회귀 테스트 계약으로 2.6.7 그대로 · 잠금 번들 `js/sealed.js` · 캐시 버스터 `sealed.js?v=2.6.12`·`style.css?v=2.6.2`·`vault.js?v=2.6.2` → `app.js?v=2.6.2` · 푸터 "최신 v2.6.12") |
-| 최신 커밋(이 문서 작성 시점) | `v2.6.12` 커밋 (2026-12-06) |
+| 현재 판본 | **규칙 `v2.6.12` · 잠금 `v2.6.0` · 화면 표기 `v2.6.7`** (규칙 판본은 v2.6.12, `BS.VERSION`은 회귀 테스트 계약으로 2.6.7 그대로 · 잠금 번들 `js/sealed.js` · 캐시 버스터 `sealed.js?v=2.6.12`·`style.css?v=2.6.2`·`vault.js?v=2.6.3` → `app.js?v=2.6.3` · 푸터 "최신 v2.6.12") |
+| 최신 커밋(이 문서 작성 시점) | `92d1a40` feat(v2.6.12) — 2026-12-06 |
 | 회귀 테스트 | `python3 work/bs272-test/test_v272.py`(v2.6.12 신규: 구글블로그 4곳 이미지 총 6장·반타블랙 `#000100`·한글/영문 라벨·`/s1000/`~`/s1200/`·상세 alt·AI 안내 + 목차 `gq-toc-list` + 기준선 불변 + 잠금 번들 일치) + `python3 work/bs271-test/test_v271.py`(v2.6.11 회귀: 영문 이미지 기준선이 v2.6.12로 올라간 지점만 갱신) + `python3 work/bs270-test/test_v270.py`(v2.6.10 신규: 차별화 3원칙·티스토리 중단·AI 라벨·교차 검증 2회 이상) + `python3 work/bs267-test/test_v267.py` → v2.6.4~v2.6.6(제목 3층·추임새·2,500자·모바일·검수 2패스·제목↔본문 일치·소제목 번호) 회귀 + v2.6.7 신규 검사(FAQ Q/A 줄바꿈·문항 사이 빈 줄·답변 첫머리 추임새 금지 · 출력 형식·출력규칙·AUDIT_MODE·PASS1·PASS2·AUDIT_PRODUCT · 검수 프롬프트 1-6 · 젬 지침·지식 · 이미지 기준선 불변) + `BS_LOCK_PASSWORD=062624 python3 work/bs268-verify/verify_prompts.py` |
 
 | 파일 | 무엇이 정본인가 |
