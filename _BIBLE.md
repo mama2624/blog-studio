@@ -65,7 +65,7 @@ git add -A && git commit && git push
 | 배포 주소 | https://mama2624.github.io/blog-studio/ |
 | 현재 판본 | **규칙 `v2.6.11` · 잠금 `v2.6.0` · 화면 표기 `v2.6.7`** (규칙 판본은 v2.6.11, `BS.VERSION`은 회귀 테스트 계약으로 2.6.7 그대로 · 잠금 번들 `js/sealed.js` · 캐시 버스터 `sealed.js?v=2.6.11`·`style.css?v=2.6.2`·`vault.js?v=2.6.2` → `app.js?v=2.6.2` · 푸터 "최신 v2.6.11") |
 | 최신 커밋(이 문서 작성 시점) | `v2.6.11` 커밋 (2026-12-06) |
-| 회귀 테스트 | `python3 work/bs270-test/test_v270.py`(v2.6.10 신규: 차별화 3원칙·티스토리 중단·AI 라벨·교차 검증 2회 이상 + 기준선 불변 + 잠금 번들 일치) + `python3 work/bs267-test/test_v267.py` → v2.6.4~v2.6.6(제목 3층·추임새·2,500자·모바일·검수 2패스·제목↔본문 일치·소제목 번호) 회귀 + v2.6.7 신규 검사(FAQ Q/A 줄바꿈·문항 사이 빈 줄·답변 첫머리 추임새 금지 · 출력 형식·출력규칙·AUDIT_MODE·PASS1·PASS2·AUDIT_PRODUCT · 검수 프롬프트 1-6 · 젬 지침·지식 · 이미지 기준선 불변) |
+| 회귀 테스트 | `python3 work/bs271-test/test_v271.py`(v2.6.11 신규: 영문 본문 이미지 3~4장·이미지 안 영문 라벨·Text-free 폐기 + 기준선 불변 + 잠금 번들 일치) + `python3 work/bs270-test/test_v270.py`(v2.6.10 신규: 차별화 3원칙·티스토리 중단·AI 라벨·교차 검증 2회 이상) + `python3 work/bs267-test/test_v267.py` → v2.6.4~v2.6.6(제목 3층·추임새·2,500자·모바일·검수 2패스·제목↔본문 일치·소제목 번호) 회귀 + v2.6.7 신규 검사(FAQ Q/A 줄바꿈·문항 사이 빈 줄·답변 첫머리 추임새 금지 · 출력 형식·출력규칙·AUDIT_MODE·PASS1·PASS2·AUDIT_PRODUCT · 검수 프롬프트 1-6 · 젬 지침·지식 · 이미지 기준선 불변) + `BS_LOCK_PASSWORD=062624 python3 work/bs268-verify/verify_prompts.py` |
 
 | 파일 | 무엇이 정본인가 |
 |---|---|
