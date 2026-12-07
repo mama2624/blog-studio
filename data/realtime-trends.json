@@ -2,12 +2,12 @@
  "version": "1.3",
  "studio": "2.3.9",
  "prev": {
-  "generated_at": "2026-12-07T17:49:58+09:00",
-  "age_minutes": 94,
+  "generated_at": "2026-12-07T19:23:35+09:00",
+  "age_minutes": 100,
   "count": 42
  },
- "generated_at": "2026-12-07T19:23:35+09:00",
- "generated_label": "12월 7일 19:23 기준",
+ "generated_at": "2026-12-07T21:03:48+09:00",
+ "generated_label": "12월 7일 21:03 기준",
  "auto_note": "매시 10분 GitHub Actions 자동 갱신",
  "sources": [
   {
@@ -30,7 +30,7 @@
    "id": "naver",
    "name": "네이버 많이 본 뉴스",
    "ok": true,
-   "count": 538,
+   "count": 540,
    "error": "",
    "detail": "경제 46 · 생활·문화 43 · IT·과학 44",
    "url": "https://news.naver.com/main/ranking/popularDay.naver"
@@ -85,13 +85,13 @@
    "id": "mama2624",
    "name": "생활픽스",
    "emoji": "🏠",
-   "count": 9
+   "count": 11
   },
   {
    "id": "jiyn74",
    "name": "행복한긍정씨",
    "emoji": "💰",
-   "count": 14
+   "count": 11
   },
   {
    "id": "2sunshines",
@@ -103,7 +103,7 @@
    "id": "jinjin2624",
    "name": "긍정사랑",
    "emoji": "🩺",
-   "count": 6
+   "count": 7
   }
  ],
  "keywords": [
@@ -121,6 +121,35 @@
    "state": "",
    "rank": 1,
    "news": [],
+   "prev": 1,
+   "delta": 0,
+   "new": false
+  },
+  {
+   "k": "달러",
+   "blogs": [
+    "jiyn74"
+   ],
+   "src": [
+    "구글 트렌드",
+    "시그널"
+   ],
+   "score": 104.0,
+   "traffic": "200+",
+   "state": "NEW",
+   "rank": 2,
+   "news": [
+    {
+     "t": "원/달러 환율 1,314.4원‥장중 2년 2개월 만에 최저",
+     "u": "https://imnews.imbc.com/news/2026/econo/article/6871559_36932.html",
+     "s": "MBC 뉴스"
+    },
+    {
+     "t": "바클레이즈 \"기업 달러 매도에 원화 강세 지속 내년말 1,230원\"",
+     "u": "https://www.yna.co.kr/view/AKR20261207114100008",
+     "s": "연합뉴스"
+    }
+   ],
    "prev": 0,
    "delta": 0,
    "new": true
@@ -138,29 +167,10 @@
    "score": 100.0,
    "traffic": "",
    "state": "",
-   "rank": 2,
-   "news": [],
-   "prev": 1,
-   "delta": -1,
-   "new": false
-  },
-  {
-   "k": "제철 음식",
-   "blogs": [
-    "2sunshines"
-   ],
-   "src": [
-    "네이버",
-    "연예·생활",
-    "건강"
-   ],
-   "score": 100.0,
-   "traffic": "",
-   "state": "",
    "rank": 3,
    "news": [],
-   "prev": 9,
-   "delta": 6,
+   "prev": 2,
+   "delta": -1,
    "new": false
   },
   {
@@ -177,8 +187,44 @@
    "state": "",
    "rank": 4,
    "news": [],
-   "prev": 3,
-   "delta": -1,
+   "prev": 4,
+   "delta": 0,
+   "new": false
+  },
+  {
+   "k": "아파트 값",
+   "blogs": [
+    "jiyn74"
+   ],
+   "src": [
+    "네이버",
+    "연예·생활"
+   ],
+   "score": 96.0,
+   "traffic": "",
+   "state": "",
+   "rank": 5,
+   "news": [],
+   "prev": 8,
+   "delta": 3,
+   "new": false
+  },
+  {
+   "k": "환율 전망",
+   "blogs": [
+    "jiyn74"
+   ],
+   "src": [
+    "네이버",
+    "건강"
+   ],
+   "score": 96.0,
+   "traffic": "",
+   "state": "",
+   "rank": 6,
+   "news": [],
+   "prev": 9,
+   "delta": 3,
    "new": false
   },
   {
@@ -192,10 +238,10 @@
    "score": 92.0,
    "traffic": "",
    "state": "",
-   "rank": 5,
+   "rank": 7,
    "news": [],
-   "prev": 7,
-   "delta": 2,
+   "prev": 5,
+   "delta": -2,
    "new": false
   },
   {
@@ -209,9 +255,9 @@
    "score": 92.0,
    "traffic": "",
    "state": "",
-   "rank": 6,
+   "rank": 8,
    "news": [],
-   "prev": 4,
+   "prev": 6,
    "delta": -2,
    "new": false
   },
@@ -226,63 +272,10 @@
    "score": 92.0,
    "traffic": "",
    "state": "",
-   "rank": 7,
-   "news": [],
-   "prev": 2,
-   "delta": -5,
-   "new": false
-  },
-  {
-   "k": "아파트 값",
-   "blogs": [
-    "jiyn74"
-   ],
-   "src": [
-    "네이버",
-    "연예·생활"
-   ],
-   "score": 91.0,
-   "traffic": "",
-   "state": "",
-   "rank": 8,
-   "news": [],
-   "prev": 5,
-   "delta": -3,
-   "new": false
-  },
-  {
-   "k": "환율 전망",
-   "blogs": [
-    "jiyn74"
-   ],
-   "src": [
-    "네이버",
-    "건강"
-   ],
-   "score": 91.0,
-   "traffic": "",
-   "state": "",
    "rank": 9,
    "news": [],
-   "prev": 6,
-   "delta": -3,
-   "new": false
-  },
-  {
-   "k": "연금 수령액",
-   "blogs": [
-    "jiyn74"
-   ],
-   "src": [
-    "네이버"
-   ],
-   "score": 82.0,
-   "traffic": "",
-   "state": "",
-   "rank": 10,
-   "news": [],
-   "prev": 14,
-   "delta": 4,
+   "prev": 7,
+   "delta": -2,
    "new": false
   },
   {
@@ -294,31 +287,84 @@
     "네이버",
     "연예·생활"
    ],
-   "score": 81.0,
+   "score": 91.0,
    "traffic": "",
    "state": "",
-   "rank": 11,
+   "rank": 10,
    "news": [],
-   "prev": 15,
-   "delta": 4,
+   "prev": 11,
+   "delta": 1,
    "new": false
   },
   {
-   "k": "신세계면세점 공정위 조사",
+   "k": "이스라엘 아이젠코트 연정 시한",
    "blogs": [
-    "jiyn74"
+    "mama2624"
    ],
    "src": [
     "시그널"
    ],
-   "score": 78.0,
+   "score": 87.0,
    "traffic": "",
    "state": "▲",
-   "rank": 12,
+   "rank": 11,
    "news": [],
    "prev": 0,
    "delta": 0,
    "new": true
+  },
+  {
+   "k": "제철 음식",
+   "blogs": [
+    "2sunshines"
+   ],
+   "src": [
+    "네이버",
+    "연예·생활",
+    "건강"
+   ],
+   "score": 80.0,
+   "traffic": "",
+   "state": "",
+   "rank": 12,
+   "news": [],
+   "prev": 3,
+   "delta": -9,
+   "new": false
+  },
+  {
+   "k": "연금 수령액",
+   "blogs": [
+    "jiyn74"
+   ],
+   "src": [
+    "네이버"
+   ],
+   "score": 77.0,
+   "traffic": "",
+   "state": "",
+   "rank": 13,
+   "news": [],
+   "prev": 10,
+   "delta": -3,
+   "new": false
+  },
+  {
+   "k": "혈당 낮추는 식단",
+   "blogs": [
+    "2sunshines"
+   ],
+   "src": [
+    "네이버"
+   ],
+   "score": 77.0,
+   "traffic": "",
+   "state": "",
+   "rank": 14,
+   "news": [],
+   "prev": 15,
+   "delta": 1,
+   "new": false
   },
   {
    "k": "크리스마스 트리",
@@ -333,10 +379,27 @@
    "score": 75.0,
    "traffic": "",
    "state": "",
-   "rank": 13,
+   "rank": 15,
    "news": [],
-   "prev": 12,
-   "delta": -1,
+   "prev": 13,
+   "delta": -2,
+   "new": false
+  },
+  {
+   "k": "청년 지원금",
+   "blogs": [
+    "jiyn74"
+   ],
+   "src": [
+    "네이버"
+   ],
+   "score": 67.0,
+   "traffic": "",
+   "state": "",
+   "rank": 16,
+   "news": [],
+   "prev": 25,
+   "delta": 9,
    "new": false
   },
   {
@@ -347,49 +410,14 @@
    "src": [
     "네이버"
    ],
-   "score": 72.0,
-   "traffic": "",
-   "state": "",
-   "rank": 14,
-   "news": [],
-   "prev": 0,
-   "delta": 0,
-   "new": true
-  },
-  {
-   "k": "혈당 낮추는 식단",
-   "blogs": [
-    "2sunshines"
-   ],
-   "src": [
-    "네이버"
-   ],
    "score": 67.0,
    "traffic": "",
    "state": "",
-   "rank": 15,
+   "rank": 17,
    "news": [],
-   "prev": 16,
-   "delta": 1,
+   "prev": 14,
+   "delta": -3,
    "new": false
-  },
-  {
-   "k": "콘서트 예매",
-   "blogs": [
-    "mama2624"
-   ],
-   "src": [
-    "네이버",
-    "네이트"
-   ],
-   "score": 66.0,
-   "traffic": "",
-   "state": "",
-   "rank": 16,
-   "news": [],
-   "prev": 0,
-   "delta": 0,
-   "new": true
   },
   {
    "k": "실손보험 갱신",
@@ -403,10 +431,10 @@
    "score": 65.0,
    "traffic": "",
    "state": "",
-   "rank": 17,
+   "rank": 18,
    "news": [],
    "prev": 17,
-   "delta": 0,
+   "delta": -1,
    "new": false
   },
   {
@@ -421,82 +449,14 @@
    "score": 65.0,
    "traffic": "",
    "state": "",
-   "rank": 18,
-   "news": [],
-   "prev": 19,
-   "delta": 1,
-   "new": false
-  },
-  {
-   "k": "관절·디스크",
-   "blogs": [
-    "jinjin2624"
-   ],
-   "src": [
-    "네이버"
-   ],
-   "score": 62.0,
-   "traffic": "",
-   "state": "",
    "rank": 19,
    "news": [],
-   "prev": 20,
-   "delta": 1,
+   "prev": 18,
+   "delta": -1,
    "new": false
   },
   {
-   "k": "김장 배추 보관",
-   "blogs": [
-    "2sunshines"
-   ],
-   "src": [
-    "네이버"
-   ],
-   "score": 62.0,
-   "traffic": "",
-   "state": "",
-   "rank": 20,
-   "news": [],
-   "prev": 21,
-   "delta": 1,
-   "new": false
-  },
-  {
-   "k": "부동산 세금",
-   "blogs": [
-    "jiyn74"
-   ],
-   "src": [
-    "네이버"
-   ],
-   "score": 62.0,
-   "traffic": "",
-   "state": "",
-   "rank": 21,
-   "news": [],
-   "prev": 28,
-   "delta": 7,
-   "new": false
-  },
-  {
-   "k": "연말정산 환급",
-   "blogs": [
-    "jiyn74"
-   ],
-   "src": [
-    "네이버"
-   ],
-   "score": 62.0,
-   "traffic": "",
-   "state": "",
-   "rank": 22,
-   "news": [],
-   "prev": 0,
-   "delta": 0,
-   "new": true
-  },
-  {
-   "k": "영화 추천",
+   "k": "겨울 패딩",
    "blogs": [
     "mama2624"
    ],
@@ -506,11 +466,28 @@
    "score": 62.0,
    "traffic": "",
    "state": "",
-   "rank": 23,
+   "rank": 20,
    "news": [],
    "prev": 0,
    "delta": 0,
    "new": true
+  },
+  {
+   "k": "심근경색 전조증상",
+   "blogs": [
+    "jinjin2624"
+   ],
+   "src": [
+    "네이버"
+   ],
+   "score": 62.0,
+   "traffic": "",
+   "state": "",
+   "rank": 21,
+   "news": [],
+   "prev": 29,
+   "delta": 8,
+   "new": false
   },
   {
    "k": "정부 지원금",
@@ -523,16 +500,16 @@
    "score": 62.0,
    "traffic": "",
    "state": "",
-   "rank": 24,
+   "rank": 22,
    "news": [],
-   "prev": 30,
-   "delta": 6,
+   "prev": 24,
+   "delta": 2,
    "new": false
   },
   {
-   "k": "청년 지원금",
+   "k": "콘서트 예매",
    "blogs": [
-    "jiyn74"
+    "mama2624"
    ],
    "src": [
     "네이버"
@@ -540,10 +517,10 @@
    "score": 62.0,
    "traffic": "",
    "state": "",
-   "rank": 25,
+   "rank": 23,
    "news": [],
-   "prev": 11,
-   "delta": -14,
+   "prev": 16,
+   "delta": -7,
    "new": false
   },
   {
@@ -557,48 +534,14 @@
    "score": 61.0,
    "traffic": "",
    "state": "",
-   "rank": 26,
-   "news": [],
-   "prev": 25,
-   "delta": -1,
-   "new": false
-  },
-  {
-   "k": "겨울 스킨케어",
-   "blogs": [
-    "mama2624"
-   ],
-   "src": [
-    "네이버"
-   ],
-   "score": 61.0,
-   "traffic": "",
-   "state": "",
-   "rank": 27,
+   "rank": 24,
    "news": [],
    "prev": 26,
-   "delta": -1,
+   "delta": 2,
    "new": false
   },
   {
-   "k": "기준금리 전망",
-   "blogs": [
-    "jiyn74"
-   ],
-   "src": [
-    "네이버"
-   ],
-   "score": 61.0,
-   "traffic": "",
-   "state": "",
-   "rank": 28,
-   "news": [],
-   "prev": 27,
-   "delta": -1,
-   "new": false
-  },
-  {
-   "k": "심근경색 전조증상",
+   "k": "고혈압 관리",
    "blogs": [
     "jinjin2624"
    ],
@@ -608,11 +551,45 @@
    "score": 61.0,
    "traffic": "",
    "state": "",
-   "rank": 29,
+   "rank": 25,
    "news": [],
    "prev": 0,
    "delta": 0,
    "new": true
+  },
+  {
+   "k": "관절·디스크",
+   "blogs": [
+    "jinjin2624"
+   ],
+   "src": [
+    "네이버"
+   ],
+   "score": 61.0,
+   "traffic": "",
+   "state": "",
+   "rank": 26,
+   "news": [],
+   "prev": 19,
+   "delta": -7,
+   "new": false
+  },
+  {
+   "k": "김장 배추 보관",
+   "blogs": [
+    "2sunshines"
+   ],
+   "src": [
+    "네이버"
+   ],
+   "score": 61.0,
+   "traffic": "",
+   "state": "",
+   "rank": 27,
+   "news": [],
+   "prev": 20,
+   "delta": -7,
+   "new": false
   },
   {
    "k": "연예인 결혼",
@@ -625,10 +602,27 @@
    "score": 61.0,
    "traffic": "",
    "state": "",
-   "rank": 30,
+   "rank": 28,
    "news": [],
-   "prev": 18,
-   "delta": -12,
+   "prev": 30,
+   "delta": 2,
+   "new": false
+  },
+  {
+   "k": "영화 추천",
+   "blogs": [
+    "mama2624"
+   ],
+   "src": [
+    "네이버"
+   ],
+   "score": 61.0,
+   "traffic": "",
+   "state": "",
+   "rank": 29,
+   "news": [],
+   "prev": 23,
+   "delta": -6,
    "new": false
   },
   {
@@ -642,10 +636,10 @@
    "score": 61.0,
    "traffic": "",
    "state": "",
-   "rank": 31,
+   "rank": 30,
    "news": [],
-   "prev": 23,
-   "delta": -8,
+   "prev": 31,
+   "delta": 1,
    "new": false
   },
   {
@@ -659,11 +653,11 @@
    "score": 61.0,
    "traffic": "",
    "state": "",
-   "rank": 32,
+   "rank": 31,
    "news": [],
-   "prev": 0,
-   "delta": 0,
-   "new": true
+   "prev": 32,
+   "delta": 1,
+   "new": false
   },
   {
    "k": "이불 빨래",
@@ -676,11 +670,28 @@
    "score": 61.0,
    "traffic": "",
    "state": "",
+   "rank": 32,
+   "news": [],
+   "prev": 33,
+   "delta": 1,
+   "new": false
+  },
+  {
+   "k": "이사 비용",
+   "blogs": [
+    "mama2624"
+   ],
+   "src": [
+    "네이버"
+   ],
+   "score": 61.0,
+   "traffic": "",
+   "state": "",
    "rank": 33,
    "news": [],
-   "prev": 24,
-   "delta": -9,
-   "new": false
+   "prev": 0,
+   "delta": 0,
+   "new": true
   },
   {
    "k": "장염 증상",
@@ -695,30 +706,30 @@
    "state": "",
    "rank": 34,
    "news": [],
-   "prev": 29,
-   "delta": -5,
+   "prev": 34,
+   "delta": 0,
    "new": false
   },
   {
-   "k": "유조선",
+   "k": "장인화",
    "blogs": [],
    "src": [
     "구글 트렌드"
    ],
    "score": 104.0,
-   "traffic": "100+",
+   "traffic": "200+",
    "state": "NEW",
    "rank": 35,
    "news": [
     {
-     "t": "美중부사령부 \"오만만서 '이란 봉쇄 위반' 유조선 1척 무력화\"",
-     "u": "https://www.yna.co.kr/view/AKR20261207003800071",
-     "s": "연합뉴스"
+     "t": "실적 반등·사업재편 가속 장인화 포스코 회장 연임 주목",
+     "u": "https://www.fnnews.com/news/202612071826305141",
+     "s": "파이낸셜뉴스"
     },
     {
-     "t": "미군, 오만만서 대이란 해상봉쇄 위반 유조선 공격 \"선원 부상 없어\"",
-     "u": "https://www.news1.kr/world/usa-canada/6377731",
-     "s": "뉴스1"
+     "t": "‘덕장’ 장인화 포스코 회장 연임에 쏠리는 눈",
+     "u": "https://www.dt.co.kr/article/12099132",
+     "s": "www.dt.co.kr"
     }
    ],
    "prev": 0,
@@ -726,119 +737,26 @@
    "new": true
   },
   {
-   "k": "코오롱티슈진",
-   "blogs": [],
-   "src": [
-    "구글 트렌드"
-   ],
-   "score": 100.0,
-   "traffic": "200+",
-   "state": "NEW",
-   "rank": 36,
-   "news": [
-    {
-     "t": "코오롱티슈진 TG-C, 美 임상 3상 두번째도 1차 지표 미충족",
-     "u": "https://www.yna.co.kr/view/AKR20261207152700017",
-     "s": "연합뉴스"
-    },
-    {
-     "t": "코오롱티슈진 ‘인보사’ 美 임상 3상 2건 모두 유효성 입증 실패",
-     "u": "https://stock.mk.co.kr/news/view/1212743",
-     "s": "매일경제 마켓"
-    }
-   ],
-   "prev": 0,
-   "delta": 0,
-   "new": true
-  },
-  {
-   "k": "한준호 아나운서",
-   "blogs": [],
-   "src": [
-    "구글 트렌드"
-   ],
-   "score": 96.0,
-   "traffic": "200+",
-   "state": "NEW",
-   "rank": 37,
-   "news": [
-    {
-     "t": "조종사 합격도 말바꾸기 ’한준호 의혹’ 전면전",
-     "u": "https://www.yonhapnewstv.co.kr/news/MYH20261207164221bvJ",
-     "s": "연합뉴스TV"
-    },
-    {
-     "t": "로이터 \"한준호 사과... 이재명 내각의 과거 행실 논란 후보자\"",
-     "u": "https://www.chosun.com/international/international_general/2026/12/07/YRZOMYXHQJDYNMIC6SIIWE32KI/",
-     "s": "조선일보"
-    }
-   ],
-   "prev": 0,
-   "delta": 0,
-   "new": true
-  },
-  {
-   "k": "산업은행 해킹 정보유출",
-   "blogs": [],
-   "src": [
-    "시그널"
-   ],
-   "score": 93.0,
-   "traffic": "",
-   "state": "",
-   "rank": 38,
-   "news": [],
-   "prev": 39,
-   "delta": 1,
-   "new": false
-  },
-  {
-   "k": "맘다니",
-   "blogs": [],
-   "src": [
-    "구글 트렌드"
-   ],
-   "score": 92.0,
-   "traffic": "200+",
-   "state": "",
-   "rank": 39,
-   "news": [
-    {
-     "t": "‘한류 전도사’ 대니얼 대 킴, 뉴욕 중국인 폭행 사망에 “아시아계 과연 안전할 수 있을지 의문”",
-     "u": "https://www.chosun.com/international/us/2026/12/07/KNOV2DBZ6BFVBMW6OIGZX5F2GQ/",
-     "s": "조선일보"
-    },
-    {
-     "t": "트럼프, 뉴욕 지하철 폭행 사망 중국인 유족에 비자 승인",
-     "u": "https://imnews.imbc.com/news/2026/world/article/6871580_36925.html",
-     "s": "MBC 뉴스"
-    }
-   ],
-   "prev": 0,
-   "delta": 0,
-   "new": true
-  },
-  {
-   "k": "일본 방위성",
+   "k": "부승찬",
    "blogs": [],
    "src": [
     "구글 트렌드",
     "시그널"
    ],
-   "score": 92.0,
-   "traffic": "200+",
+   "score": 100.0,
+   "traffic": "100+",
    "state": "NEW",
-   "rank": 40,
+   "rank": 36,
    "news": [
     {
-     "t": "日, 민간 드론 개발사에 자위대 훈련장 개방",
-     "u": "https://www.yna.co.kr/view/AKR20261207054600009",
-     "s": "연합뉴스"
+     "t": "부승찬 “30년 이상 재직 소방ㆍ경찰공무원, 국립현충원 안장해야”",
+     "u": "https://www.fpn119.co.kr/260522",
+     "s": "FPN-소방방재신문"
     },
     {
-     "t": "일본, 드론 개발 기업에 자위대 훈련장 개방 자국산 양산 지원 By 알파경제 alphabiz",
-     "u": "https://kr.investing.com/news/stock-market-news/article-2200795",
-     "s": "Investing.com 한국어"
+     "t": "부승찬 의원, 30년 재직 경찰·소방방공무원도 현충원 안장 대상 돼야",
+     "u": "https://www.incheonilbo.com/news/articleView.html?idxno=1338739",
+     "s": "인천일보"
     }
    ],
    "prev": 0,
@@ -846,32 +764,131 @@
    "new": true
   },
   {
-   "k": "FC서울 K리그1 수상",
+   "k": "의성군",
+   "blogs": [],
+   "src": [
+    "구글 트렌드",
+    "시그널"
+   ],
+   "score": 96.0,
+   "traffic": "1000+",
+   "state": "NEW",
+   "rank": 37,
+   "news": [
+    {
+     "t": "[산청소식]기본형 공익직불금 137억원 8일부터 지급 등",
+     "u": "https://www.newsis.com/view/NISX20261207_0003898588",
+     "s": "뉴시스"
+    },
+    {
+     "t": "익산시, 기본형 공익직불금 400억원 10일부터 순차 지급",
+     "u": "https://www.yna.co.kr/view/AKR20261207137600055",
+     "s": "연합뉴스"
+    }
+   ],
+   "prev": 0,
+   "delta": 0,
+   "new": true
+  },
+  {
+   "k": "LG 마레이 슛!",
    "blogs": [],
    "src": [
     "시그널"
    ],
    "score": 90.0,
    "traffic": "",
-   "state": "",
-   "rank": 41,
+   "state": "▲",
+   "rank": 38,
    "news": [],
-   "prev": 41,
+   "prev": 0,
    "delta": 0,
-   "new": false
+   "new": true
   },
   {
-   "k": "엘리뇨",
+   "k": "광장시장",
    "blogs": [],
    "src": [
-    "구글 트렌드",
-    "시그널"
+    "구글 트렌드"
    ],
    "score": 88.0,
+   "traffic": "200+",
+   "state": "",
+   "rank": 39,
+   "news": [
+    {
+     "t": "이 대통령 \"바가지 씌우다 망해\"‥광장시장 상인 \"굉장히 송구\"",
+     "u": "https://imnews.imbc.com/news/2026/politics/article/6871584_36911.html",
+     "s": "MBC 뉴스"
+    },
+    {
+     "t": "방한객 3000만 시대 2028년으로 앞당긴다 '지역관광 대전환'",
+     "u": "https://www.korea.kr/news/policyNewsView.do?newsId=148977388&pWise=sub&pWiseSub=R2",
+     "s": "대한민국 정책브리핑"
+    }
+   ],
+   "prev": 0,
+   "delta": 0,
+   "new": true
+  },
+  {
+   "k": "스포츠동아",
+   "blogs": [],
+   "src": [
+    "구글 트렌드"
+   ],
+   "score": 84.0,
    "traffic": "100+",
-   "state": "NEW",
-   "rank": 42,
+   "state": "",
+   "rank": 40,
+   "news": [
+    {
+     "t": "조이웍스 노조, 호카 판권 교체 과정 5대 의혹 공정위 조사 촉구",
+     "u": "https://www.beyondpost.co.kr/view.php?ud=202612021722189608205868f676_30",
+     "s": "비욘드포스트"
+    }
+   ],
+   "prev": 0,
+   "delta": 0,
+   "new": true
+  },
+  {
+   "k": "전국 비 날씨",
+   "blogs": [],
+   "src": [
+    "시그널"
+   ],
+   "score": 81.0,
+   "traffic": "",
+   "state": "▼",
+   "rank": 41,
    "news": [],
+   "prev": 0,
+   "delta": 0,
+   "new": true
+  },
+  {
+   "k": "이삭토스트",
+   "blogs": [],
+   "src": [
+    "구글 트렌드"
+   ],
+   "score": 80.0,
+   "traffic": "500+",
+   "state": "",
+   "rank": 42,
+   "news": [
+    {
+     "t": "토스트 굽는 영상 하나로 1,600만 뷰...이삭토스트 통 큰 보상 [자막뉴스]",
+     "u": "https://www.ytn.co.kr/_ln/0134_202612071550346383",
+     "s": "YTN"
+    },
+    {
+     "t": "[이슈 톡톡] \"AI도 대체 불가능\" 화제의 토스트 알바생‥포상금도 받았다",
+     "u": "https://imnews.imbc.com/replay/2026/nwtoday/article/6871408_37012.html",
+     "s": "MBC 뉴스"
+    }
+   ],
    "prev": 0,
    "delta": 0,
    "new": true
@@ -879,52 +896,45 @@
  ],
  "news": [
   {
-   "t": "\"수학경시대회 다수 수상했다\"던 한준호 교육부 \"교외 입상 기록 전무\"",
-   "u": "https://n.news.naver.com/article/586/0000143819?ntype=RANKING",
-   "s": "시사저널",
+   "t": "여교사 머리채 잡고 폭행한 고등학생, 결국 전학 조치",
+   "u": "https://n.news.naver.com/article/654/0000215615?ntype=RANKING",
+   "s": "강원도민일보",
    "src": "네이버",
    "blogs": []
   },
   {
-   "t": "\"환경미화원이 그랜저를 타?\" 경찰 신고한 시민, 되레 뭇매 왜?",
-   "u": "https://n.news.naver.com/article/469/0000970011?ntype=RANKING",
-   "s": "한국일보",
+   "t": "고이즈미 日 방위상 부인, 주차장서 6살 아들·경비원 차로 치어",
+   "u": "https://n.news.naver.com/article/029/0003063204?ntype=RANKING",
+   "s": "디지털타임스",
    "src": "네이버",
    "blogs": []
   },
   {
-   "t": "\"눈 다 녹았다\" 흙바닥 드러낸 슬로프에 스키장도 '운영 중단'",
-   "u": "https://n.news.naver.com/article/018/0006421464?ntype=RANKING",
-   "s": "이데일리",
-   "src": "네이버",
-   "blogs": []
-  },
-  {
-   "t": "보석 석방 김세의 재구속되나‥공소청, '쯔양 사건'으로 구속영장 발부 요청",
-   "u": "https://n.news.naver.com/article/214/0001540483?ntype=RANKING",
-   "s": "MBC",
-   "src": "네이버",
-   "blogs": []
-  },
-  {
-   "t": "서동주 '반토막' 한탄에 존 리 \"주가 떨어져서 얼마나 좋냐\"",
-   "u": "https://n.news.naver.com/article/015/0005362882?ntype=RANKING",
-   "s": "한국경제",
+   "t": "소년원 송치 의혹에 은퇴 선언했던 조진웅 불의 참지 못하는 형사로 TV 복귀",
+   "u": "https://n.news.naver.com/article/014/0005615484?ntype=RANKING",
+   "s": "파이낸셜뉴스",
    "src": "네이버",
    "blogs": [
     "jiyn74"
    ]
   },
   {
-   "t": "[단독] 경남 경찰관 3명 음주단속 적발돼 직위해제 음주 특별경보 발령",
-   "u": "https://n.news.naver.com/article/056/0012308104?ntype=RANKING",
-   "s": "KBS",
+   "t": "日여성들 ‘원정 성매매’ 몰려간 ‘이 나라’ “현대판 노예” 경고음, 무슨 일 [월드픽]",
+   "u": "https://n.news.naver.com/article/081/0003706701?ntype=RANKING",
+   "s": "서울신문",
    "src": "네이버",
    "blogs": []
   },
   {
-   "t": "직장인 귀갓길에도 '노란 차' 등장...대구 태권도장 하원 차량 화제",
-   "u": "https://n.news.naver.com/article/422/0000933865?ntype=RANKING",
+   "t": "환자에 '락스' 섞인 주사 놓고 고통 지켜본 방사선사...\"부축까지, 소름\"",
+   "u": "https://n.news.naver.com/article/052/0002443254?ntype=RANKING",
+   "s": "YTN",
+   "src": "네이버",
+   "blogs": []
+  },
+  {
+   "t": "[단독] 학식 메뉴에 등장한 리트 만점자 '순두부찌개' 논란에 변경",
+   "u": "https://n.news.naver.com/article/422/0000933817?ntype=RANKING",
    "s": "연합뉴스TV",
    "src": "네이버",
    "blogs": []
@@ -937,6 +947,15 @@
    "blogs": [
     "jinjin2624"
    ]
+  },
+  {
+   "t": "\"코인 100% 다 팔았다\" 비트코인 4만 달러대로 추락, '부자 아빠'는 왜?",
+   "u": "https://n.news.naver.com/article/437/0000524296?ntype=RANKING",
+   "s": "JTBC",
+   "src": "네이버",
+   "blogs": [
+    "jiyn74"
+   ]
   }
  ],
  "stats": {
@@ -947,69 +966,71 @@
  },
  "homefeed": {
   "version": "v1.9.7",
-  "observedAt": "2026-12-07 19:23",
+  "observedAt": "2026-12-07 21:03",
   "observedDate": "2026-12-07",
   "stale": false,
   "ok": true,
   "stats": {
-   "total": 47,
+   "total": 65,
    "len": {
-    "min": 13,
-    "median": 35,
+    "min": 10,
+    "median": 36,
     "mean": 35.3,
-    "max": 59,
+    "max": 67,
     "buckets": {
-     "~24자": 8,
-     "25~36자": 18,
-     "37~44자": 11,
+     "~24자": 11,
+     "25~36자": 23,
+     "37~44자": 21,
      "45~50자": 7,
      "51자~": 3
     }
    },
    "counts": {
-    "digit": 22,
-    "money": 12,
-    "quote": 12,
-    "question": 8,
-    "exclaim": 4,
-    "limit": 3,
+    "digit": 34,
+    "money": 20,
+    "quote": 23,
+    "question": 21,
+    "exclaim": 8,
+    "limit": 11,
     "flip": 1,
-    "vague": 0,
+    "vague": 1,
     "first": 1,
-    "brand": 11,
-    "badEnding": 3,
+    "brand": 17,
+    "badEnding": 2,
     "questionOnly": 0
    },
    "rates": {
-    "digit": 46.8,
-    "money": 25.5,
-    "quote": 25.5,
-    "question": 17.0,
-    "exclaim": 8.5,
-    "limit": 6.4,
-    "flip": 2.1,
-    "vague": 0.0,
-    "first": 2.1,
-    "brand": 23.4,
-    "badEnding": 6.4,
+    "digit": 52.3,
+    "money": 30.8,
+    "quote": 35.4,
+    "question": 32.3,
+    "exclaim": 12.3,
+    "limit": 16.9,
+    "flip": 1.5,
+    "vague": 1.5,
+    "first": 1.5,
+    "brand": 26.2,
+    "badEnding": 3.1,
     "questionOnly": 0.0
    },
    "angles": [
     {
      "n": "①",
      "k": "생활 속 실수·손해 회피",
-     "count": 0,
-     "pct": 0.0,
-     "examples": []
+     "count": 2,
+     "pct": 3.1,
+     "examples": [
+      "당근에서 슈노 구매 했는데 정가품 봐주실수 있으실까용?",
+      "\"그냥 검게 칠한 줄 알았는데...\" 아이오닉 9 블랙잉크, 캘리그래피와 뭐가 다를까?"
+     ]
     },
     {
      "n": "②",
      "k": "확인 1가지",
-     "count": 4,
-     "pct": 8.5,
+     "count": 2,
+     "pct": 3.1,
      "examples": [
-      "침 삼킬 때마다 따끔따끔! 목감기에 좋은음식, 냉장고에서 찾아볼 부드러운 음식 5가지",
-      "위고비·마운자로 맞고 송년회 간다면?⋯술 마실 때 꼭 지켜야 할 3가지",
+      "\"같은 차인데 최대 30가지 조합?\" 무쏘 신형의 반전",
       "AI시대 생존법! MBTI 16가지 성격유형은 AI를 어떻게 쓸까?"
      ]
     },
@@ -1017,314 +1038,313 @@
      "n": "③",
      "k": "반전·상식 뒤집기",
      "count": 1,
-     "pct": 2.1,
+     "pct": 1.5,
      "examples": [
-      "인간관계 좋은 사람들은 '죄송합니다' 대신 '이런 말'을 씁니다"
+      "올겨울은 무채색 말고 꽃무늬! 자카드 스커트 추천 6"
      ]
     },
     {
      "n": "④",
      "k": "공감·내 얘기",
-     "count": 2,
-     "pct": 4.3,
-     "examples": [
-      "송혜교가 말하는 'INFJ'의 삶이 유독 피곤한 이유",
-      "수리하는 생활 - 모호연 │ 좋아하는 것을 오래 곁에 두며 나만의 방식으로 살아가는 기쁨을 발견하는 방법!"
-     ]
+     "count": 0,
+     "pct": 0.0,
+     "examples": []
     },
     {
      "n": "⑤",
      "k": "시즌·시의성",
-     "count": 6,
-     "pct": 12.8,
+     "count": 5,
+     "pct": 7.7,
      "examples": [
-      "요즘은 크림도 챙겨요ㅎㅎ",
-      "유방암 폐전이 5년 차 4기 암 환자의 26년 12월 6일 / 오늘의 식탁, 나의 식 생활 이야기",
-      "마흔 넘도록 결혼 안하면, 요즘은 '이렇게' 삽니다"
+      "10 만원대 더로우 맛? 마시모두띠 겨울 신발 3종 (스웨이드 발레리나 , 플랫슈즈 , 키튼힐 부츠)",
+      "올겨울은 무채색 말고 꽃무늬! 자카드 스커트 추천 6",
+      "2026 연말정산 미리보기 12월 18일 마감! 홈택스 조회 방법 달라진 공제 혜택"
      ]
     },
     {
      "n": "⑥",
      "k": "따옴표 인용·말맛",
-     "count": 12,
-     "pct": 25.5,
+     "count": 23,
+     "pct": 35.4,
      "examples": [
-      "“마운자로로 1kg 뺐다”… 윤남노처럼 효과 못 보는 사람, 이유 있을까",
-      "인간관계 좋은 사람들은 '죄송합니다' 대신 '이런 말'을 씁니다",
-      "교양 있는 척해도 인격이 바닥인 사람은 ‘이럴 때’ 티가 납니다"
+      "50~60대 단발 레이어드컷, 머리숱이 적다면 ‘가벼움’보다 ‘부드러움’을 선택하세요",
+      "일본인이 본 \"한국에서 엄청 많이 본 패션\" 이라는데...",
+      "\"도면이랑 똑같이 만들어 주세요\""
      ]
     },
     {
      "n": "⑦",
      "k": "숫자 실험·기록",
-     "count": 1,
-     "pct": 2.1,
+     "count": 4,
+     "pct": 6.2,
      "examples": [
-      "매일 고관절 스트레칭, 한 달 후 몸에 생기는 변화"
+      "2일 만에 7500대 \"팰리세이드 보다 좋나요?\" 1,471km 달리는 SUV",
+      "비교해보니.. 셀토스보다 크고 쏘렌토보다 예쁜 '국산 SUV'",
+      "22년만에 변화 하는 현대 신평 포터! 풀체인지되면 2.5터보 LPG랑 전기차 출시?"
      ]
     }
    ],
    "panels": {
-    "건강": 16,
-    "지식+": 31
+    "패션뷰티": 17,
+    "추천·구독": 19,
+    "자동차": 29
    },
    "media": {
-    "뉴스": 6,
-    "인플루언서": 19,
-    "블로그": 21,
-    "카페": 1
+    "카페": 10,
+    "블로그": 20,
+    "인플루언서": 31,
+    "뉴스": 4
    },
    "matters": {
-    "건강·질병": 14,
-    "자기계발·심리": 26,
-    "먹거리·장보기": 1,
-    "경제·제도·돈": 1,
-    "육아·교육": 2,
-    "연예·화제": 2,
-    "리빙·살림": 1
+    "패션·뷰티": 21,
+    "건강·질병": 1,
+    "경제·제도·돈": 3,
+    "연예·화제": 12,
+    "기타": 27,
+    "육아·교육": 1
    }
   },
-  "promptBlock": "[📊 네이버 홈판 인기글 실측 — 2026-12-07 비로그인 수집 47건]\n· 판 분포: 지식+ 31 · 건강 16\n· 매체: 블로그 44% · 인플루언서 40% · 뉴스 12% · 카페 2%\n· 제목 길이: 최소 13자 / 중앙 35자 / 최대 59자 — 가장 많은 구간 25~36자 18건(38.3%)\n· 제목 장치: 숫자 46.8% · 금액·수치 25.5% · 따옴표 25.5% · 조건 한정 6.4% · 반전 2.1% · 고유명사 23.4%\n· 7각도 실측: ①0% ②8% ③2% ④4% ⑤13% ⑥26% ⑦2%\n· 이번 실측에서 '후기'로 끝나는 제목은 3건 — 홈판에서 가장 약한 끝맺음이다\n· 실제 제목 예(그대로 베끼지 말고 각도·길이·숫자 감각만 참고):\n  ⑥ “마운자로로 1kg 뺐다”… 윤남노처럼 효과 못 보는 사람, 이유 있을까\n  ⑤ 요즘은 크림도 챙겨요ㅎㅎ\n  ② 침 삼킬 때마다 따끔따끔! 목감기에 좋은음식, 냉장고에서 찾아볼 부드러운 음식 5가지\n  ④ 송혜교가 말하는 'INFJ'의 삶이 유독 피곤한 이유",
+  "promptBlock": "[📊 네이버 홈판 인기글 실측 — 2026-12-07 비로그인 수집 65건]\n· 판 분포: 자동차 29 · 추천·구독 19 · 패션뷰티 17\n· 매체: 인플루언서 47% · 블로그 30% · 카페 15% · 뉴스 6%\n· 제목 길이: 최소 10자 / 중앙 36자 / 최대 67자 — 가장 많은 구간 25~36자 23건(35.4%)\n· 제목 장치: 숫자 52.3% · 금액·수치 30.8% · 따옴표 35.4% · 조건 한정 16.9% · 반전 1.5% · 고유명사 26.2%\n· 7각도 실측: ①3% ②3% ③2% ④0% ⑤8% ⑥35% ⑦6%\n· 이번 실측에서 '후기'로 끝나는 제목은 2건 — 홈판에서 가장 약한 끝맺음이다\n· 실제 제목 예(그대로 베끼지 말고 각도·길이·숫자 감각만 참고):\n  ⑥ 50~60대 단발 레이어드컷, 머리숱이 적다면 ‘가벼움’보다 ‘부드러움’을 선택하세요\n  ⑤ 10 만원대 더로우 맛? 마시모두띠 겨울 신발 3종 (스웨이드 발레리나 , 플랫슈즈 , 키튼힐 부츠)\n  ⑦ 2일 만에 7500대 \"팰리세이드 보다 좋나요?\" 1,471km 달리는 SUV\n  ① 당근에서 슈노 구매 했는데 정가품 봐주실수 있으실까용?",
   "items": [
    {
-    "title": "“마운자로로 1kg 뺐다”… 윤남노처럼 효과 못 보는 사람, 이유 있을까",
-    "url": "https://n.news.naver.com/article/346/0000120022",
-    "panel": "건강",
-    "media": "뉴스"
+    "title": "패딩 그만 산다고 하고 또 산 놈 바로",
+    "url": "https://cafe.naver.com/casuallydressed/893915?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjo4OTM5MTUsImNhZmVVcmwiOiJjYXN1YWxseWRyZXNzZWQiLCJpc3N1ZWRBdCI6MTc5NjY0NDgzNzM2Mn0.2NjHM_56wEm_KL2RcLjAN5fzuzR8Ok6DBOY3sNZUpqQ",
+    "panel": "패션뷰티",
+    "media": "카페"
+   },
+   {
+    "title": "단발펌했어요+ 오주",
+    "url": "https://cafe.naver.com/comdin/264492?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjoyNjQ0OTIsImNhZmVVcmwiOiJjb21kaW4iLCJpc3N1ZWRBdCI6MTc5NjY0NDgzNzM2M30.ENA2E0_kWAaGsEQu5j48uZufKG-QlkJt36QxTYNA1B0",
+    "panel": "패션뷰티",
+    "media": "카페"
+   },
+   {
+    "title": "50~60대 단발 레이어드컷, 머리숱이 적다면 ‘가벼움’보다 ‘부드러움’을 선택하세요",
+    "url": "https://blog.naver.com/minsabu_/224502183549",
+    "panel": "패션뷰티",
+    "media": "블로그"
+   },
+   {
+    "title": "38만 원대 제니 패딩, 받자마자 반품 결정한 이유 (+사이즈 팁)",
+    "url": "https://blog.naver.com/fhl_mm/224501164555",
+    "panel": "패션뷰티",
+    "media": "블로그"
+   },
+   {
+    "title": "시스템옴므 양가죽 무스탕 점퍼 구매했네요",
+    "url": "https://cafe.naver.com/coredenim/1923842?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjoxOTIzODQyLCJjYWZlVXJsIjoiY29yZWRlbmltIiwiaXNzdWVkQXQiOjE3OTY2NDQ4MzczNjN9.sS6Awc8y1_R6p9nt2GiKE2WcC_Qq-H0kL2YcLqljcxw",
+    "panel": "패션뷰티",
+    "media": "카페"
+   },
+   {
+    "title": "10 만원대 더로우 맛? 마시모두띠 겨울 신발 3종 (스웨이드 발레리나 , 플랫슈즈 , 키튼힐 부츠)",
+    "url": "https://blog.naver.com/happydoor0428/224500094850",
+    "panel": "패션뷰티",
+    "media": "블로그"
+   },
+   {
+    "title": "고소영 덕에 처음 본 크롬하츠 패딩 착용샷",
+    "url": "https://in.naver.com/baeksufassion/contents/internal/1023291419129856",
+    "panel": "패션뷰티",
+    "media": "인플루언서"
+   },
+   {
+    "title": "자라 스웨이드 부츠 실착 후기, 귀여움 치사량 초과한 폴딩부츠!",
+    "url": "https://blog.naver.com/a_ololo/224506274085",
+    "panel": "패션뷰티",
+    "media": "블로그"
+   },
+   {
+    "title": "하이드로겐 후드 착샷 ~",
+    "url": "https://cafe.naver.com/hikingf/51156?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjo1MTE1NiwiY2FmZVVybCI6Imhpa2luZ2YiLCJpc3N1ZWRBdCI6MTc5NjY0NDgzNzM2M30.splbS2D7W0n9zRBh3iRbN2sJYDgJMxaAOYi_bDIrDOI",
+    "panel": "패션뷰티",
+    "media": "카페"
+   },
+   {
+    "title": "당근에서 슈노 구매 했는데 정가품 봐주실수 있으실까용?",
+    "url": "https://cafe.naver.com/sssw/17804212?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjoxNzgwNDIxMiwiY2FmZVVybCI6InNzc3ciLCJpc3N1ZWRBdCI6MTc5NjY0NDgzNzM2M30.S3D-xo6odbwZr_zocFC_IIHnKeTp0U5cfHIyUY8lgGQ",
+    "panel": "패션뷰티",
+    "media": "카페"
+   },
+   {
+    "title": "일본인이 본 \"한국에서 엄청 많이 본 패션\" 이라는데...",
+    "url": "https://blog.naver.com/romance1019/224501876430",
+    "panel": "패션뷰티",
+    "media": "블로그"
+   },
+   {
+    "title": "예쁘다고 소문난 수영 뉴발란스 860 v2 운동화",
+    "url": "https://in.naver.com/mongwakos7/contents/internal/1023509079967936",
+    "panel": "패션뷰티",
+    "media": "인플루언서"
+   },
+   {
+    "title": "이 영광을 우리 셀러님과 함께~^^",
+    "url": "https://cafe.naver.com/parisienlook/6017889?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjo2MDE3ODg5LCJjYWZlVXJsIjoicGFyaXNpZW5sb29rIiwiaXNzdWVkQXQiOjE3OTY2NDQ4MzczNjN9._5F_PMT76lkCWZTfYLRZ4tXrDeVRdo5qYNH4WWVR8Ho",
+    "panel": "패션뷰티",
+    "media": "카페"
+   },
+   {
+    "title": "에스파 닝닝 인스타 사복 패션, 50만 원대 디스커버리 구스다운 재킷",
+    "url": "https://blog.naver.com/roomnumber_914/224500332103",
+    "panel": "패션뷰티",
+    "media": "블로그"
+   },
+   {
+    "title": "이게 진짜 옛날 화보라고? 지금 봐도 예쁜 전지현 90-00년대 코디 모음",
+    "url": "https://blog.naver.com/winsome_neul/224506304255",
+    "panel": "패션뷰티",
+    "media": "블로그"
+   },
+   {
+    "title": "블랙핑크 지수 살로몬 운동화 예쁜데 왜 안 신어?",
+    "url": "https://in.naver.com/trendoooo/contents/internal/1025289979018208",
+    "panel": "패션뷰티",
+    "media": "인플루언서"
+   },
+   {
+    "title": "크롬하츠 팀버원 정가품 문의좀 드리겠습니다 선배님들!",
+    "url": "https://cafe.naver.com/erunsipop/207271?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjoyMDcyNzEsImNhZmVVcmwiOiJlcnVuc2lwb3AiLCJpc3N1ZWRBdCI6MTc5NjY0NDgzNzM2M30.OI2croqRvLVig05Q2m3p2i2L5Pmd9pEnzAWIYTMoqMU",
+    "panel": "패션뷰티",
+    "media": "카페"
    },
    {
     "title": "건강식인 줄 알고 맘껏 먹었는데? 계란 하루 섭취량 콜레스테롤 이건 조심!",
     "url": "https://in.naver.com/gemma01/contents/internal/1023685611542848",
-    "panel": "건강",
+    "panel": "추천·구독",
     "media": "인플루언서"
    },
    {
-    "title": "[건강N] 콩팥이 보내는 신호, 혈뇨와 단백뇨",
-    "url": "https://blog.naver.com/nmc_official/224493451058",
-    "panel": "건강",
+    "title": "올겨울은 무채색 말고 꽃무늬! 자카드 스커트 추천 6",
+    "url": "https://in.naver.com/keemzi/contents/internal/1021550699153888",
+    "panel": "추천·구독",
+    "media": "인플루언서"
+   },
+   {
+    "title": "2026 연말정산 미리보기 12월 18일 마감! 홈택스 조회 방법 달라진 공제 혜택",
+    "url": "https://blog.naver.com/kim_the_garden/224506546703",
+    "panel": "추천·구독",
     "media": "블로그"
    },
    {
-    "title": "침 삼킬 때마다 따끔따끔! 목감기에 좋은음식, 냉장고에서 찾아볼 부드러운 음식 5가지",
-    "url": "https://in.naver.com/gemma01/contents/internal/1018287369909760",
-    "panel": "건강",
+    "title": "원더독스 강적 배유나 이게 프로의 벽인가 엄청 잘하네.. 신인감독 김연경2",
+    "url": "https://blog.naver.com/hagdtd/224506569351",
+    "panel": "추천·구독",
+    "media": "블로그"
+   },
+   {
+    "title": "괌 쇼핑 명품 50%세일하고 없어지나봐요",
+    "url": "https://in.naver.com/ailee__k/contents/internal/1025203422620224",
+    "panel": "추천·구독",
     "media": "인플루언서"
    },
    {
-    "title": "요즘은 크림도 챙겨요ㅎㅎ",
-    "url": "https://cafe.naver.com/parisienlook/6007830?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjo2MDA3ODMwLCJjYWZlVXJsIjoicGFyaXNpZW5sb29rIiwiaXNzdWVkQXQiOjE3OTY2Mzg3ODAzMTd9.G1QfpPjPnVzvNyymRftTQPUWqhqbgyPQOaGba8zM9Xo",
-    "panel": "건강",
+    "title": "나영석pd 또 자기복제 예능인데 한지민 이서진 케미 때문에 챙겨봄",
+    "url": "https://blog.naver.com/dearwinterrain/224506512697",
+    "panel": "추천·구독",
+    "media": "블로그"
+   },
+   {
+    "title": "브리저튼 빈티지 드레스가 생각나는 자라 티셔츠 겨울 코디 포인트로 딱!",
+    "url": "https://in.naver.com/aubemood/contents/internal/1021422878570400",
+    "panel": "추천·구독",
+    "media": "인플루언서"
+   },
+   {
+    "title": "맥모닝 크리스마스 한정 맥도날드 메뉴 판매 시간 후기 (+ 해피밀 치이카와)",
+    "url": "https://in.naver.com/mangdy/contents/internal/1025127723650048",
+    "panel": "추천·구독",
+    "media": "인플루언서"
+   },
+   {
+    "title": "같은 엄마배에서 나왔는데.. 극과극 패션 취향 보여준 장다아 장원영 자매 공항룩",
+    "url": "https://blog.naver.com/somethingthatilove/224505788865",
+    "panel": "추천·구독",
+    "media": "블로그"
+   },
+   {
+    "title": "홍창기 4년 80억, 김호령 4년 50억, 외야수 패닉 바잉 시작되나?",
+    "url": "https://blog.naver.com/ksw2069/224505779108",
+    "panel": "추천·구독",
+    "media": "블로그"
+   },
+   {
+    "title": "나이 들수록 무채색만 입게 된다면.. 최지우처럼 입어요",
+    "url": "https://in.naver.com/nilla/contents/internal/1024770883992544",
+    "panel": "추천·구독",
+    "media": "인플루언서"
+   },
+   {
+    "title": "\"도면이랑 똑같이 만들어 주세요\"",
+    "url": "https://cafe.naver.com/dieselmania/47664963?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjo0NzY2NDk2MywiY2FmZVVybCI6ImRpZXNlbG1hbmlhIiwiaXNzdWVkQXQiOjE3OTY2NDQ4NDY0NjZ9.7G_XhGU_2uZRErJC5Eb6qeaOreKhh0t5rdW8ODEdy8w",
+    "panel": "추천·구독",
     "media": "카페"
    },
    {
-    "title": "인간관계 좋은 사람들은 '죄송합니다' 대신 '이런 말'을 씁니다",
-    "url": "https://blog.naver.com/bloyam/224472155082",
-    "panel": "건강",
+    "title": "‘역트레이드 제안’ KIA는 황동하로 주전 3루수를 데려오는 마법을 부릴까?",
+    "url": "https://blog.naver.com/joylife770605/224506711669",
+    "panel": "추천·구독",
     "media": "블로그"
    },
    {
-    "title": "코스트코 시오콘부 2봉 쿠팡 로켓직구가 더 쌀까? 가격비교·보관법·요리법",
-    "url": "https://in.naver.com/yuniworld/contents/internal/1017822038144800",
-    "panel": "건강",
+    "title": "최악의 시즌에도 김호령보다 출루율이 6푼이나 높았다… 기아타이거즈에 홍창기가 필요한 이유",
+    "url": "https://in.naver.com/degr/contents/internal/1025208809101856",
+    "panel": "추천·구독",
     "media": "인플루언서"
    },
    {
-    "title": "유방암 폐전이 5년 차 4기 암 환자의 26년 12월 6일 / 오늘의 식탁, 나의 식 생활 이야기",
-    "url": "https://blog.naver.com/sun162391/224507020578",
-    "panel": "건강",
+    "title": "2026 자라 세일전 특가상품 추천 | 코트 퍼자켓 패딩 니트까지",
+    "url": "https://blog.naver.com/soback21/224496738723",
+    "panel": "추천·구독",
     "media": "블로그"
    },
    {
-    "title": "뭘하고 보냈냐면 그건 바로",
-    "url": "https://blog.naver.com/mjl345/224503161057",
-    "panel": "건강",
-    "media": "블로그"
-   },
-   {
-    "title": "교양 있는 척해도 인격이 바닥인 사람은 ‘이럴 때’ 티가 납니다",
-    "url": "https://blog.naver.com/1stpenguin1/224499508699",
-    "panel": "건강",
-    "media": "블로그"
-   },
-   {
-    "title": "30대 유방암 서울삼성병원 수술 후기｜5박 6일 입원생활, 2인실과 병원 밥 후기",
-    "url": "https://blog.naver.com/jewel90/224481844936",
-    "panel": "건강",
-    "media": "블로그"
-   },
-   {
-    "title": "매일 고관절 스트레칭, 한 달 후 몸에 생기는 변화",
-    "url": "https://blog.naver.com/kimie1129/224504207434",
-    "panel": "건강",
-    "media": "블로그"
-   },
-   {
-    "title": "순천향대 부천병원 교수 \"증상 생기면 이미 진행\", 담낭암 증상과 조기 발견",
-    "url": "https://in.naver.com/wddc/contents/internal/1021002198075264",
-    "panel": "건강",
+    "title": "\"하루에 70만 주씩 살게요\" SK하이닉스 주가 100만 원은 지킨답니다",
+    "url": "https://in.naver.com/consitor/contents/internal/1025185965034528",
+    "panel": "추천·구독",
     "media": "인플루언서"
    },
    {
-    "title": "위고비·마운자로 맞고 송년회 간다면?⋯술 마실 때 꼭 지켜야 할 3가지",
-    "url": "https://n.news.naver.com/article/296/0000108288",
-    "panel": "건강",
+    "title": "'이병헌 한지민이 부부?' 역대급 캐스팅 2027 기대작 6편(방영예정드라마)",
+    "url": "https://in.naver.com/hlogic72/contents/internal/1025180036025152",
+    "panel": "추천·구독",
+    "media": "인플루언서"
+   },
+   {
+    "title": "20년 전 옷인데.. 지금 봐도 세련된 90s-00s 한국 연예인 겨울 코디",
+    "url": "https://blog.naver.com/winsome_neul/224485276276",
+    "panel": "추천·구독",
+    "media": "블로그"
+   },
+   {
+    "title": "버거킹 신메뉴 최자의 해장와퍼 출시일 솔직후기 가격 판매기간",
+    "url": "https://blog.naver.com/mjinchul1/224506637937",
+    "panel": "추천·구독",
+    "media": "블로그"
+   },
+   {
+    "title": "갤럭시S27 프로, '사생활 보호 화면' 적용될 듯…울트라는 기술 고도화",
+    "url": "https://n.news.naver.com/article/421/0009329619",
+    "panel": "자동차",
     "media": "뉴스"
    },
    {
-    "title": "기초연금 선정기준액, 13억2000만원 집 부부는 얼마 받나",
-    "url": "https://blog.naver.com/richdad_academy/224473382047",
-    "panel": "건강",
-    "media": "블로그"
-   },
-   {
-    "title": "아들셋 엄마를 포기했어요",
-    "url": "https://m.blog.naver.com/hylove2016/clip/17061907",
-    "panel": "건강",
-    "media": "블로그"
-   },
-   {
-    "title": "조승우, 무슨 일…건강 문제로 '스위니토드' 일부 공연 취소",
-    "url": "https://n.news.naver.com/article/015/0005362929",
-    "panel": "지식+",
-    "media": "뉴스"
-   },
-   {
-    "title": "“본인만 모른다...” 나이 들수록 ‘추해지는’ 사람들의 행동 TOP 5",
-    "url": "https://blog.naver.com/1stpenguin1/224491196952",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "마흔 넘도록 결혼 안하면, 요즘은 '이렇게' 삽니다",
-    "url": "https://in.naver.com/papervore/contents/internal/1019688223185376",
-    "panel": "지식+",
+    "title": "정신병 걸릴 것 같은 대한민국 고속도로 상황",
+    "url": "https://in.naver.com/leesj4308/contents/internal/1018390698247936",
+    "panel": "자동차",
     "media": "인플루언서"
    },
    {
-    "title": "아들을 존스홉킨스에 보낸 이현이 카니발 뒷좌석에서 4학년까지 한 일",
-    "url": "https://blog.naver.com/fikabook/224472944084",
-    "panel": "지식+",
+    "title": "드림카였던 페라리, 33살에 첫 외제차로 드디어 입문했습니다.",
+    "url": "https://cafe.naver.com/polamfe/1177013?art=ZXh0ZXJuYWwtc2VydmljZS1uYXZlci1haXJz.eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJjYWZlVHlwZSI6IkNBRkVfVVJMIiwiYXJ0aWNsZUlkIjoxMTc3MDEzLCJjYWZlVXJsIjoicG9sYW1mZSIsImlzc3VlZEF0IjoxNzk2NjQ0OTUwMzcxfQ.cq11O2yc6Ypnl2IEQ86frQ7fIw7VUUP0rE_VuhSrRjI",
+    "panel": "자동차",
+    "media": "카페"
+   },
+   {
+    "title": "이게 3천만이면 \"카니발 왜사죠?\" 줄서는 현대 7인승 신형 미니밴",
+    "url": "https://blog.naver.com/keiraso/224504614556",
+    "panel": "자동차",
     "media": "블로그"
-   },
-   {
-    "title": "AI시대 생존법! MBTI 16가지 성격유형은 AI를 어떻게 쓸까?",
-    "url": "https://in.naver.com/sandy0464/contents/internal/1025265314388608",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "처음엔 호감인데 만날수록 쎄한 사람의 특징과 그 이유에 대해서.",
-    "url": "https://blog.naver.com/bloyam/224481322440",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "윤이나의 WTGL, 스크린에 멈춘 공은 실제 그린 어디에 놓일까",
-    "url": "https://blog.naver.com/wondergolf01/224504431645",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "착한 척하는 사람의 본성이 드러나는 순간 5",
-    "url": "https://in.naver.com/bookrum/contents/internal/1020042151414208",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "50대, 마음 편히 살려면 버릴 생각 3가지",
-    "url": "https://blog.naver.com/chungrimpub/224493319436",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "한국에서는 복원하는데, 일본에서는 1달간 5명을 죽인 이 동물",
-    "url": "https://blog.naver.com/ewkgft/224472923256",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "어미를 착각한 새끼곰의 최후... (어미곰 싸움 영역 보호본능 새끼곰 나무타기 습성)",
-    "url": "https://in.naver.com/animalworld/contents/internal/1022209891891488",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "그때는 그저 별것 아닌 줄만 알았네",
-    "url": "https://blog.naver.com/bookbanggu/224479318695",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "며느리와 하인의 야반도주를 도운 시어머니",
-    "url": "https://in.naver.com/dasan_books/contents/internal/1015795577976256",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "요즘 30대가 가장 많이 하는 착각, 집 없으면 실패한 인생? SNS가 만든 착각",
-    "url": "https://in.naver.com/healthandmoney/contents/internal/1016864753223392",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "AI가 개발자를 대체할까? 100명의 개발자가 말한 진짜 현실",
-    "url": "https://blog.naver.com/jwing34/224500163501",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "같은 고양이인데.. 길고양이 들고양이의 기막힌 신분 차이",
-    "url": "https://in.naver.com/srhlmw22/contents/internal/1019253743175680",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "‘AI 3강’ 목표에도… 세계적 AI 학회 논문 50위권에 韓 기관 2곳뿐",
-    "url": "https://n.news.naver.com/article/366/0001209983",
-    "panel": "지식+",
-    "media": "뉴스"
-   },
-   {
-    "title": "북미 확산 코로나 새 변이 '페리조브' 국내 1건 확인…\"기존 백신·치료제 유효\"",
-    "url": "https://n.news.naver.com/article/421/0009330741",
-    "panel": "지식+",
-    "media": "뉴스"
-   },
-   {
-    "title": "삶의 길목에서 잠시 멈춰서는 일 <길 / 윤동주>",
-    "url": "https://blog.naver.com/bldal/224475193682",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "\"30대 결혼이 다시 늘었다?\" 2025년 혼인 증가 연령대 순위",
-    "url": "https://in.naver.com/press02/contents/internal/1016609030333760",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "이번 패밀리데이에 뭐 샀어? 민음사 세계문학전집 추천도서",
-    "url": "https://in.naver.com/snow_maum/contents/internal/1025277066607584",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "송혜교가 말하는 'INFJ'의 삶이 유독 피곤한 이유",
-    "url": "https://blog.naver.com/bookiemb/224484912604",
-    "panel": "지식+",
-    "media": "블로그"
-   },
-   {
-    "title": "의문문 어순, 부정의문문 대답 쉽게 정리",
-    "url": "https://in.naver.com/danielkang/contents/internal/1018553572816608",
-    "panel": "지식+",
-    "media": "인플루언서"
-   },
-   {
-    "title": "12월 추천 도서 3 | 11월 20권 중 꼭 읽어야 할 인생 책 추천",
-    "url": "https://in.naver.com/seeouterplace/contents/internal/1024278682590272",
-    "panel": "지식+",
-    "media": "인플루언서"
    }
   ]
  },
@@ -7145,8 +7165,8 @@
  "hotItems": {
   "version": "1.0",
   "studio": "2.1.0",
-  "generated_at": "2026-12-07T19:24:07+09:00",
-  "generated_label": "12월 7일 19:24 기준",
+  "generated_at": "2026-12-07T21:04:16+09:00",
+  "generated_label": "12월 7일 21:04 기준",
   "auto_note": "매시 10분 GitHub Actions 자동 갱신 · 0원 공개 소스 2곳",
   "keep_hours": 72,
   "sources": [
@@ -7156,7 +7176,7 @@
     "url": "https://www.clien.net/service/board/jirum",
     "ok": true,
     "count": 30,
-    "ms": 853,
+    "ms": 760,
     "error": "",
     "stale": false
    },
@@ -7166,7 +7186,7 @@
     "url": "https://hothub.app/rss.xml",
     "ok": true,
     "count": 25,
-    "ms": 337,
+    "ms": 297,
     "error": "",
     "stale": false
    }
@@ -7186,13 +7206,19 @@
     "k": "다이어트 식단"
    },
    {
+    "k": "달러"
+   },
+   {
     "k": "암 초기증상"
    },
    {
-    "k": "제철 음식"
+    "k": "겨울 여행지"
    },
    {
-    "k": "겨울 여행지"
+    "k": "아파트 값"
+   },
+   {
+    "k": "환율 전망"
    },
    {
     "k": "노후 준비"
@@ -7204,31 +7230,28 @@
     "k": "코스피 급락"
    },
    {
-    "k": "아파트 값"
+    "k": "전세 시세"
    },
    {
-    "k": "환율 전망"
+    "k": "이스라엘 아이젠코트 연정 시한"
+   },
+   {
+    "k": "제철 음식"
    },
    {
     "k": "연금 수령액"
    },
    {
-    "k": "전세 시세"
-   },
-   {
-    "k": "신세계면세점 공정위 조사"
+    "k": "혈당 낮추는 식단"
    },
    {
     "k": "크리스마스 트리"
    },
    {
+    "k": "청년 지원금"
+   },
+   {
     "k": "한파 대비"
-   },
-   {
-    "k": "혈당 낮추는 식단"
-   },
-   {
-    "k": "콘서트 예매"
    },
    {
     "k": "실손보험 갱신"
@@ -7237,40 +7260,34 @@
     "k": "집 정리 수납"
    },
    {
+    "k": "겨울 패딩"
+   },
+   {
+    "k": "심근경색 전조증상"
+   },
+   {
+    "k": "정부 지원금"
+   },
+   {
+    "k": "콘서트 예매"
+   },
+   {
+    "k": "겨울 면역력 음식"
+   },
+   {
+    "k": "고혈압 관리"
+   },
+   {
     "k": "관절·디스크"
    },
    {
     "k": "김장 배추 보관"
    },
    {
-    "k": "부동산 세금"
-   },
-   {
-    "k": "연말정산 환급"
+    "k": "연예인 결혼"
    },
    {
     "k": "영화 추천"
-   },
-   {
-    "k": "정부 지원금"
-   },
-   {
-    "k": "청년 지원금"
-   },
-   {
-    "k": "겨울 면역력 음식"
-   },
-   {
-    "k": "겨울 스킨케어"
-   },
-   {
-    "k": "기준금리 전망"
-   },
-   {
-    "k": "심근경색 전조증상"
-   },
-   {
-    "k": "연예인 결혼"
    },
    {
     "k": "오십견 증상"
@@ -7282,25 +7299,28 @@
     "k": "이불 빨래"
    },
    {
+    "k": "이사 비용"
+   },
+   {
     "k": "장염 증상"
    },
    {
-    "k": "유조선"
+    "k": "장인화"
    },
    {
-    "k": "코오롱티슈진"
+    "k": "부승찬"
    },
    {
-    "k": "한준호 아나운서"
+    "k": "의성군"
    },
    {
-    "k": "산업은행 해킹 정보유출"
+    "k": "LG 마레이 슛!"
    },
    {
-    "k": "맘다니"
+    "k": "광장시장"
    },
    {
-    "k": "일본 방위성"
+    "k": "스포츠동아"
    }
   ],
   "notes": [
@@ -7337,8 +7357,8 @@
     "kind": "info",
     "matched_keywords": [],
     "score": 176.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7350,7 +7370,7 @@
     "topic": "인케이스 외 할인",
     "url": "https://www.clien.net/service/board/jirum/19298517",
     "author": "백화련",
-    "views": 54300,
+    "views": 54500,
     "votes": 5,
     "comments": 32,
     "posted_at": "2026-11-25 19:19:15",
@@ -7368,8 +7388,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 138.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7381,7 +7401,7 @@
     "topic": "RayNeo IO AI안경 단색디스플레이 도수버전 ($349.20/배대지)",
     "url": "https://www.clien.net/service/board/jirum/19299570",
     "author": "오라질",
-    "views": 17000,
+    "views": 17100,
     "votes": 4,
     "comments": 29,
     "posted_at": "2026-11-28 10:47:15",
@@ -7399,8 +7419,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 134.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7412,7 +7432,7 @@
     "topic": "아마존 에어팟 프로 3 ($149.00/미국내무료)",
     "url": "https://www.clien.net/service/board/jirum/19303302",
     "author": "정킈",
-    "views": 6420,
+    "views": 6726,
     "votes": 0,
     "comments": 18,
     "posted_at": "2026-12-06 18:36:29",
@@ -7430,8 +7450,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 104.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7443,7 +7463,7 @@
     "topic": "앤커 랩탑 파워뱅크 25000mAh 165W",
     "url": "https://www.clien.net/service/board/jirum/19302837",
     "author": "LeChatNoir",
-    "views": 12500,
+    "views": 12700,
     "votes": 3,
     "comments": 12,
     "posted_at": "2026-12-05 13:00:47",
@@ -7461,8 +7481,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 98.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7474,7 +7494,7 @@
     "topic": "애플티비 4K 3세대 이더넷 26.9만",
     "url": "https://www.clien.net/service/board/jirum/19301040",
     "author": "네온",
-    "views": 17300,
+    "views": 17500,
     "votes": 1,
     "comments": 14,
     "posted_at": "2026-12-01 19:43:41",
@@ -7492,8 +7512,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 94.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7523,8 +7543,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 92.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7536,7 +7556,7 @@
     "topic": "앤커 파워뱅크 20000mAh 87와트 A1118 43,610원/무배",
     "url": "https://www.clien.net/service/board/jirum/19298969",
     "author": "컴퓨터",
-    "views": 21300,
+    "views": 21400,
     "votes": 7,
     "comments": 5,
     "posted_at": "2026-11-26 20:01:32",
@@ -7554,8 +7574,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 92.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7567,7 +7587,7 @@
     "topic": "보스 마이크로 사운드링크 2세대 (10.3만)",
     "url": "https://www.clien.net/service/board/jirum/19303135",
     "author": "오라질",
-    "views": 10800,
+    "views": 11300,
     "votes": 1,
     "comments": 11,
     "posted_at": "2026-12-06 10:51:16",
@@ -7585,8 +7605,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 88.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7598,7 +7618,7 @@
     "topic": "스타듀밸리 50% 할인 2,950원",
     "url": "https://www.clien.net/service/board/jirum/19298613",
     "author": "컴퓨터",
-    "views": 18800,
+    "views": 18900,
     "votes": 0,
     "comments": 2,
     "posted_at": "2026-11-25 22:59:57",
@@ -7616,8 +7636,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 87.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7629,7 +7649,7 @@
     "topic": "SPHERE 100 SE 29,800원 무료배송",
     "url": "https://www.clien.net/service/board/jirum/19301095",
     "author": "컴퓨터",
-    "views": 10600,
+    "views": 10700,
     "votes": 1,
     "comments": 8,
     "posted_at": "2026-12-01 22:04:08",
@@ -7647,8 +7667,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 86.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7660,7 +7680,7 @@
     "topic": "📱 10GB 이상 또는 네이버페이 혜택 큰 월 1,000원 이하 알뜰폰 요금제 추천 — 2026년",
     "url": "https://www.clien.net/service/board/jirum/19300993",
     "author": "전복죽",
-    "views": 32200,
+    "views": 32600,
     "votes": 2,
     "comments": 6,
     "posted_at": "2026-12-01 18:15:49",
@@ -7678,8 +7698,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 84.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7691,7 +7711,7 @@
     "topic": "파스텔 야돔 오렌지향 인헤일러",
     "url": "https://www.clien.net/service/board/jirum/19300714",
     "author": "LeChatNoir",
-    "views": 16300,
+    "views": 16400,
     "votes": 0,
     "comments": 8,
     "posted_at": "2026-12-01 07:52:55",
@@ -7709,8 +7729,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 84.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7722,7 +7742,7 @@
     "topic": "CFS154 픽셀 코어 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19299552",
     "author": "LeChatNoir",
-    "views": 12600,
+    "views": 12700,
     "votes": 2,
     "comments": 9,
     "posted_at": "2026-11-28 09:20:30",
@@ -7740,8 +7760,8 @@
     "kind": "info",
     "matched_keywords": [],
     "score": 78.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7753,7 +7773,7 @@
     "topic": "SamWatch Digital Shu 2 2025 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19298282",
     "author": "LeChatNoir",
-    "views": 14300,
+    "views": 14400,
     "votes": 3,
     "comments": 7,
     "posted_at": "2026-11-25 11:58:47",
@@ -7771,8 +7791,8 @@
     "kind": "info",
     "matched_keywords": [],
     "score": 76.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7784,7 +7804,7 @@
     "topic": "Zu0̸x7 Dashboard Watch Face 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19301915",
     "author": "LeChatNoir",
-    "views": 6245,
+    "views": 6322,
     "votes": 1,
     "comments": 6,
     "posted_at": "2026-12-03 13:58:02",
@@ -7802,8 +7822,8 @@
     "kind": "info",
     "matched_keywords": [],
     "score": 70.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7815,7 +7835,7 @@
     "topic": "SamWatch Digital E 2025 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19301269",
     "author": "LeChatNoir",
-    "views": 7538,
+    "views": 7601,
     "votes": 2,
     "comments": 5,
     "posted_at": "2026-12-02 09:55:23",
@@ -7833,8 +7853,8 @@
     "kind": "info",
     "matched_keywords": [],
     "score": 70.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7846,7 +7866,7 @@
     "topic": "HTML to App 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19298977",
     "author": "LeChatNoir",
-    "views": 14300,
+    "views": 14400,
     "votes": 1,
     "comments": 2,
     "posted_at": "2026-11-26 20:26:16",
@@ -7864,8 +7884,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 70.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7877,7 +7897,7 @@
     "topic": "Futuristic Dashboard 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19302792",
     "author": "LeChatNoir",
-    "views": 4245,
+    "views": 4329,
     "votes": 4,
     "comments": 6,
     "posted_at": "2026-12-05 11:18:44",
@@ -7894,9 +7914,9 @@
     "adult": false,
     "kind": "info",
     "matched_keywords": [],
-    "score": 68.5,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "score": 69.3,
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7908,7 +7928,7 @@
     "topic": "(에픽 스토어) Bread and Fred & Firestone 무료(12/4 새벽 1시까지)",
     "url": "https://www.clien.net/service/board/jirum/19302133",
     "author": "사연객",
-    "views": 7065,
+    "views": 7144,
     "votes": 6,
     "comments": 0,
     "posted_at": "2026-12-03 22:26:15",
@@ -7926,8 +7946,8 @@
     "kind": "info",
     "matched_keywords": [],
     "score": 68.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7939,7 +7959,7 @@
     "topic": "Stark Kettlebell 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19301586",
     "author": "LeChatNoir",
-    "views": 10600,
+    "views": 10700,
     "votes": 1,
     "comments": 5,
     "posted_at": "2026-12-02 20:31:58",
@@ -7957,8 +7977,8 @@
     "kind": "info",
     "matched_keywords": [],
     "score": 68.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -7970,7 +7990,7 @@
     "topic": "아이패드 미니 7 셀룰러 256GB, 85.14만원",
     "url": "https://www.clien.net/service/board/jirum/19301573",
     "author": "WEST",
-    "views": 9644,
+    "views": 9732,
     "votes": 0,
     "comments": 2,
     "posted_at": "2026-12-02 20:05:03",
@@ -7988,8 +8008,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 68.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -8001,7 +8021,7 @@
     "topic": "Army Shooter: Last Signal 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19301301",
     "author": "LeChatNoir",
-    "views": 9771,
+    "views": 9835,
     "votes": 1,
     "comments": 5,
     "posted_at": "2026-12-02 10:56:31",
@@ -8019,8 +8039,8 @@
     "kind": "info",
     "matched_keywords": [],
     "score": 68.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -8032,7 +8052,7 @@
     "topic": "연말 감사대전 정보 안내 (클리앙 전용 할인코드，결제할인)",
     "url": "https://www.clien.net/service/board/jirum/19302023",
     "author": "김알리",
-    "views": 9258,
+    "views": 9372,
     "votes": 0,
     "comments": 1,
     "posted_at": "2026-12-03 17:20:44",
@@ -8050,8 +8070,8 @@
     "kind": "deal",
     "matched_keywords": [],
     "score": 66.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -8063,7 +8083,7 @@
     "topic": "Zu0̸x7 Hybrid 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19303206",
     "author": "LeChatNoir",
-    "views": 3342,
+    "views": 3459,
     "votes": 2,
     "comments": 10,
     "posted_at": "2026-12-06 14:02:26",
@@ -8080,9 +8100,9 @@
     "adult": false,
     "kind": "info",
     "matched_keywords": [],
-    "score": 63.4,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "score": 64.6,
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -8094,7 +8114,7 @@
     "topic": "카카오페이머니 결제 시 CGV 2D 8천원 쿠폰 등",
     "url": "https://www.clien.net/service/board/jirum/19303003",
     "author": "컴퓨터",
-    "views": 4790,
+    "views": 4907,
     "votes": 0,
     "comments": 0,
     "posted_at": "2026-12-05 22:09:48",
@@ -8111,40 +8131,9 @@
     "adult": false,
     "kind": "deal",
     "matched_keywords": [],
-    "score": 61.9,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
-    "is_new": true
-   },
-   {
-    "id": "clien_19303142",
-    "sn": "19303142",
-    "source": "clien_jirum",
-    "source_name": "클리앙 알뜰구매",
-    "title": "[PSN] Jak and Daxter 아바타 무료",
-    "topic": "Jak and Daxter 아바타 무료",
-    "url": "https://www.clien.net/service/board/jirum/19303142",
-    "author": "LeChatNoir",
-    "views": 3204,
-    "votes": 1,
-    "comments": 0,
-    "posted_at": "2026-12-06 11:05:53",
-    "price": null,
-    "currency": null,
-    "discount_pct": null,
-    "mall": "PSN",
-    "clien_category": "이벤트정보",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "is_product": true,
-    "adult": false,
-    "kind": "deal",
-    "matched_keywords": [],
-    "score": 48.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "score": 63.1,
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -8156,7 +8145,7 @@
     "topic": "신라면10입 +안성탕면5입 +너구리5입 (총 20봉)",
     "url": "https://www.clien.net/service/board/jirum/19303555",
     "author": "샤방샤르방",
-    "views": 2043,
+    "views": 2318,
     "votes": 0,
     "comments": 4,
     "posted_at": "2026-12-07 10:37:39",
@@ -8173,9 +8162,40 @@
     "adult": false,
     "kind": "deal",
     "matched_keywords": [],
-    "score": 46.4,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "score": 49.2,
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
+    "is_new": true
+   },
+   {
+    "id": "clien_19303142",
+    "sn": "19303142",
+    "source": "clien_jirum",
+    "source_name": "클리앙 알뜰구매",
+    "title": "[PSN] Jak and Daxter 아바타 무료",
+    "topic": "Jak and Daxter 아바타 무료",
+    "url": "https://www.clien.net/service/board/jirum/19303142",
+    "author": "LeChatNoir",
+    "views": 3323,
+    "votes": 1,
+    "comments": 0,
+    "posted_at": "2026-12-06 11:05:53",
+    "price": null,
+    "currency": null,
+    "discount_pct": null,
+    "mall": "PSN",
+    "clien_category": "이벤트정보",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "is_product": true,
+    "adult": false,
+    "kind": "deal",
+    "matched_keywords": [],
+    "score": 49.2,
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -8187,7 +8207,7 @@
     "topic": "오뚜기 크러스트 피자 4판(2+2)",
     "url": "https://www.clien.net/service/board/jirum/19303552",
     "author": "샤방샤르방",
-    "views": 1582,
+    "views": 1829,
     "votes": 0,
     "comments": 3,
     "posted_at": "2026-12-07 10:33:03",
@@ -8204,9 +8224,9 @@
     "adult": false,
     "kind": "deal",
     "matched_keywords": [],
-    "score": 39.8,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "score": 42.3,
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    },
    {
@@ -8218,9 +8238,9 @@
     "topic": "ZKin Watch Blue Series Planet 일시 무료",
     "url": "https://www.clien.net/service/board/jirum/19303788",
     "author": "LeChatNoir",
-    "views": 600,
-    "votes": 0,
-    "comments": 2,
+    "views": 993,
+    "votes": 1,
+    "comments": 4,
     "posted_at": "2026-12-07 17:09:45",
     "price": null,
     "currency": null,
@@ -8235,26 +8255,26 @@
     "adult": false,
     "kind": "info",
     "matched_keywords": [],
-    "score": 16.0,
-    "first_seen": "2026-12-07T19:24:07+09:00",
-    "last_seen": "2026-12-07T19:24:07+09:00",
+    "score": 25.9,
+    "first_seen": "2026-12-07T21:04:16+09:00",
+    "last_seen": "2026-12-07T21:04:16+09:00",
     "is_new": true
    }
   ],
   "hot_posts": [
    {
-    "id": "hothub_pstheqoonethot4430156136",
+    "id": "hothub_pstheqoonethot4430423399",
     "source": "hothub",
     "source_name": "핫허브",
-    "title": "4덬하고 92덬하고 122덬하고 219덬하고 353덬하고 378덬하고 428덬하고 462덬하고 609덬하고 662덬하고 670덬하고 781덬하고 955덬 빼고 요즘 30대는 정말 다 듣는다는 소리.jpg(샤라웃 투 민지)",
-    "topic": "4덬하고 92덬하고 122덬하고 219덬하고 353덬하고 378덬하고 428덬하고 462덬하고 609덬하고 662덬하고 670덬하고 781덬하고 955덬 빼고 요즘 30대는 정말 다 듣는다는 소리.jpg(샤라웃 투 민지)",
-    "url": "https://theqoo.net/hot/4430156136",
+    "title": "이삭이순채 알바생이 바이럴되는게 화가 났다는 배달 기사ㅋㅋㅋㅋ.jpg",
+    "topic": "이삭이순채 알바생이 바이럴되는게 화가 났다는 배달 기사ㅋㅋㅋㅋ.jpg",
+    "url": "https://theqoo.net/hot/4430423399",
     "community": "더쿠",
-    "published": "2026-12-07 14:50",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
+    "published": "2026-12-07 18:49",
+    "category": "food",
+    "category_label": "식품·식재료",
+    "category_emoji": "🍎",
+    "blog": "2sunshines",
     "matched_keywords": [],
     "score": 0.0
    },
@@ -8291,30 +8311,14 @@
     "score": 0.0
    },
    {
-    "id": "hothub_tboard300143read77652343",
+    "id": "hothub_tboard300143read77653306",
     "source": "hothub",
     "source_name": "핫허브",
-    "title": "우리나라 Ai 3위는 된다고 했다가 욕먹었었는데",
-    "topic": "우리나라 Ai 3위는 된다고 했다가 욕먹었었는데",
-    "url": "https://bbs.ruliweb.com/best/board/300143/read/77652343",
+    "title": "우리 언니 이혼당할 거 같대, 엄마가.jpg",
+    "topic": "우리 언니 이혼당할 거 같대, 엄마가.jpg",
+    "url": "https://bbs.ruliweb.com/best/board/300143/read/77653306",
     "community": "루리웹",
-    "published": "2026-12-07 18:18",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_dviewidstockusno18728345",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "세입자님 전세자금은 돌려드릴 수 없습니다.",
-    "topic": "세입자님 전세자금은 돌려드릴 수 없습니다.",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=stockus&no=18728345",
-    "community": "디시인사이드",
-    "published": "2026-12-07 15:25",
+    "published": "2026-12-07 20:18",
     "category": "etc",
     "category_label": "기타",
     "category_emoji": "•",
@@ -8339,30 +8343,14 @@
     "score": 0.0
    },
    {
-    "id": "hothub_tmltablepdsnumber1435279",
+    "id": "hothub_maplestory_newno14174573",
     "source": "hothub",
     "source_name": "핫허브",
-    "title": "현재 폭주중인 성인반 태권도 학원 근황. jpg",
-    "topic": "현재 폭주중인 성인반 태권도 학원 근황. jpg",
-    "url": "https://web.humoruniv.com/board/humor/read.html?table=pds&number=1435279",
-    "community": "web.humoruniv.com",
-    "published": "2026-12-07 16:47",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_avelyoutuber2022no232887",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "조튜브 이거 위험한거 아님?",
-    "topic": "조튜브 이거 위험한거 아님?",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=travelyoutuber2022&no=232887",
+    "title": "메갤공식 히로인 이라333 여왕님 끝까지 지킬꺼면 개추.",
+    "topic": "메갤공식 히로인 이라333 여왕님 끝까지 지킬꺼면 개추.",
+    "url": "https://gall.dcinside.com/board/view/?id=maplestory_new&no=14174573",
     "community": "디시인사이드",
-    "published": "2026-12-07 16:34",
+    "published": "2026-12-07 20:44",
     "category": "etc",
     "category_label": "기타",
     "category_emoji": "•",
@@ -8371,190 +8359,14 @@
     "score": 0.0
    },
    {
-    "id": "hothub_viewidai_utilizeno225908",
+    "id": "hothub_dviewidstockusno18728345",
     "source": "hothub",
     "source_name": "핫허브",
-    "title": "⭐후기⭐ 로컬 AI vs 클라우드 AI _ 로컬의 현실",
-    "topic": "⭐후기⭐ 로컬 AI vs 클라우드 AI _ 로컬의 현실",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=ai_utilize&no=225908",
+    "title": "세입자님 전세자금은 돌려드릴 수 없습니다.",
+    "topic": "세입자님 전세자금은 돌려드릴 수 없습니다.",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=stockus&no=18728345",
     "community": "디시인사이드",
-    "published": "2026-12-07 11:43",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_iewidimmovablesno8722564",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "전세사기에 빡친 2030 근황",
-    "topic": "전세사기에 빡친 2030 근황",
-    "url": "https://gall.dcinside.com/board/view/?id=immovables&no=8722564",
-    "community": "디시인사이드",
-    "published": "2026-12-07 18:20",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_oardviewiddcbestno484601",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "[승갤] 중국산 ai 5개 한테 한복 물어봄",
-    "topic": "[승갤] 중국산 ai 5개 한테 한복 물어봄",
-    "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=484601",
-    "community": "디시인사이드",
-    "published": "2026-12-07 13:49",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_idgame_nintendono3664253",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "호요버스 그 게임 금칙어 ㅋㅋ",
-    "topic": "호요버스 그 게임 금칙어 ㅋㅋ",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=game_nintendo&no=3664253",
-    "community": "디시인사이드",
-    "published": "2026-12-07 17:16",
-    "category": "digital",
-    "category_label": "디지털·가전",
-    "category_emoji": "📱",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_tboard300143read77651882",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "지속적 표적 비추천에 대한 전체 체크",
-    "topic": "지속적 표적 비추천에 대한 전체 체크",
-    "url": "https://bbs.ruliweb.com/best/board/300143/read/77651882",
-    "community": "루리웹",
-    "published": "2026-12-07 16:19",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_okrviewcodehumorNo228472",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "도쿄 전철역 사망사고 이후 모습 ㄷㄷ",
-    "topic": "도쿄 전철역 사망사고 이후 모습 ㄷㄷ",
-    "url": "https://www.bobaedream.co.kr/view?code=humor&No=228472",
-    "community": "보배드림",
-    "published": "2026-12-07 17:28",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_dviewidstockusno18727953",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "미신 정보) OPEN AI 상황이 진짜 개좃된거 같은 이유",
-    "topic": "미신 정보) OPEN AI 상황이 진짜 개좃된거 같은 이유",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=stockus&no=18727953",
-    "community": "디시인사이드",
-    "published": "2026-12-07 14:41",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_viewidcar_new1no11591182",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "랜드쿠르저 화재위험으로 10만대리콜",
-    "topic": "랜드쿠르저 화재위험으로 10만대리콜",
-    "url": "https://gall.dcinside.com/board/view/?id=car_new1&no=11591182",
-    "community": "디시인사이드",
-    "published": "2026-12-07 17:54",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_rdviewidkrstockno4060076",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "내가 고닉 누구라곤 얘기 안 하겠는데",
-    "topic": "내가 고닉 누구라곤 얘기 안 하겠는데",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=krstock&no=4060076",
-    "community": "디시인사이드",
-    "published": "2026-12-07 13:51",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_inglebungle1472no2747761",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "싱글벙글 램값 정상화",
-    "topic": "싱글벙글 램값 정상화",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=singlebungle1472&no=2747761",
-    "community": "디시인사이드",
-    "published": "2026-12-07 13:55",
-    "category": "etc",
-    "category_label": "기타",
-    "category_emoji": "•",
-    "blog": "mama2624",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_deal_domesticwr_id573201",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "[지마켓] G7 퓨어블랙 커피 400개입 + 220개입증정 (56,610원/무료)",
-    "topic": "[지마켓] G7 퓨어블랙 커피 400개입 + 220개입증정 (56,610원/무료)",
-    "url": "https://www.dealbada.com/bbs/board.php?bo_table=deal_domestic&wr_id=573201",
-    "community": "www.dealbada.com",
-    "published": "2026-12-07 15:20",
-    "category": "food",
-    "category_label": "식품·식재료",
-    "category_emoji": "🍎",
-    "blog": "2sunshines",
-    "matched_keywords": [],
-    "score": 0.0
-   },
-   {
-    "id": "hothub_ardviewidgalaxyno2412309",
-    "source": "hothub",
-    "source_name": "핫허브",
-    "title": "???:야 스냅아 그거해봐 그거 ㅋㅋㅋㅋ",
-    "topic": "???:야 스냅아 그거해봐 그거 ㅋㅋㅋㅋ",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=galaxy&no=2412309",
-    "community": "디시인사이드",
-    "published": "2026-12-07 12:10",
+    "published": "2026-12-07 15:25",
     "category": "etc",
     "category_label": "기타",
     "category_emoji": "•",
@@ -8579,14 +8391,174 @@
     "score": 0.0
    },
    {
-    "id": "hothub_serviceboardpark19303572",
+    "id": "hothub_EBACB4EBA5B4ED919CEBB294",
     "source": "hothub",
     "source_name": "핫허브",
-    "title": "우리나라 세금의 큰문제는 하위 80%는 전세계 최저급 세금을 내면서 모른다는거",
-    "topic": "우리나라 세금의 큰문제는 하위 80%는 전세계 최저급 세금을 내면서 모른다는거",
-    "url": "https://www.clien.net/service/board/park/19303572",
-    "community": "클리앙",
-    "published": "2026-12-07 12:03",
+    "title": "아무르표범",
+    "topic": "아무르표범",
+    "url": "https://www.google.com/search?q=%EC%95%84%EB%AC%B4%EB%A5%B4%ED%91%9C%EB%B2%94",
+    "community": "www.google.com",
+    "published": "2026-12-07 20:42",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_tmltablepdsnumber1435285",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "카메라 김수현 패씽",
+    "topic": "카메라 김수현 패씽",
+    "url": "https://web.humoruniv.com/board/humor/read.html?table=pds&number=1435285",
+    "community": "web.humoruniv.com",
+    "published": "2026-12-07 17:51",
+    "category": "food",
+    "category_label": "식품·식재료",
+    "category_emoji": "🍎",
+    "blog": "2sunshines",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_dviewidneostockno7368859",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "언니 싱크질 해서 이혼당할거 같다.flv (feat 도축실패)",
+    "topic": "언니 싱크질 해서 이혼당할거 같다.flv (feat 도축실패)",
+    "url": "https://gall.dcinside.com/board/view/?id=neostock&no=7368859",
+    "community": "디시인사이드",
+    "published": "2026-12-07 16:50",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_idgame_nintendono3664253",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "호요버스 그 게임 금칙어 ㅋㅋ",
+    "topic": "호요버스 그 게임 금칙어 ㅋㅋ",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=game_nintendo&no=3664253",
+    "community": "디시인사이드",
+    "published": "2026-12-07 17:16",
+    "category": "digital",
+    "category_label": "디지털·가전",
+    "category_emoji": "📱",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_inglebungle1472no2748143",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "억울억울 난 공식이 내가 쓴 글 멋대로 상업화함",
+    "topic": "억울억울 난 공식이 내가 쓴 글 멋대로 상업화함",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=singlebungle1472&no=2748143",
+    "community": "디시인사이드",
+    "published": "2026-12-07 19:13",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_rdviewidkrstockno4060076",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "내가 고닉 누구라곤 얘기 안 하겠는데",
+    "topic": "내가 고닉 누구라곤 얘기 안 하겠는데",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=krstock&no=4060076",
+    "community": "디시인사이드",
+    "published": "2026-12-07 13:51",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_viewidcar_new1no11591182",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "랜드쿠르저 화재위험으로 10만대리콜",
+    "topic": "랜드쿠르저 화재위험으로 10만대리콜",
+    "url": "https://gall.dcinside.com/board/view/?id=car_new1&no=11591182",
+    "community": "디시인사이드",
+    "published": "2026-12-07 17:54",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_viewidai_utilizeno226743",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "너네도 인수인계 문서 이딴 식으로 되어있음? ㅋㅋㅋ",
+    "topic": "너네도 인수인계 문서 이딴 식으로 되어있음? ㅋㅋㅋ",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=ai_utilize&no=226743",
+    "community": "디시인사이드",
+    "published": "2026-12-07 17:31",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_tboard300143read77651882",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "지속적 표적 비추천에 대한 전체 체크",
+    "topic": "지속적 표적 비추천에 대한 전체 체크",
+    "url": "https://bbs.ruliweb.com/best/board/300143/read/77651882",
+    "community": "루리웹",
+    "published": "2026-12-07 16:19",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_iewidimmovablesno8726261",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "지금 집값이 빨리 하락하며 정상화되는 이유",
+    "topic": "지금 집값이 빨리 하락하며 정상화되는 이유",
+    "url": "https://gall.dcinside.com/board/view/?id=immovables&no=8726261",
+    "community": "디시인사이드",
+    "published": "2026-12-07 14:35",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_iewidemploymentno2426546",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "취업갤러리가 알려주지않는 치명적인 모순들",
+    "topic": "취업갤러리가 알려주지않는 치명적인 모순들",
+    "url": "https://gall.dcinside.com/board/view/?id=employment&no=2426546",
+    "community": "디시인사이드",
+    "published": "2026-12-07 13:44",
     "category": "etc",
     "category_label": "기타",
     "category_emoji": "•",
@@ -8611,14 +8583,14 @@
     "score": 0.0
    },
    {
-    "id": "hothub_pstheqoonethot4430141709",
+    "id": "hothub_oardviewiddcbestno484673",
     "source": "hothub",
     "source_name": "핫허브",
-    "title": "결혼한지 세 달 됐는데 관리사무소에서 연락올 정도로 싸웠어",
-    "topic": "결혼한지 세 달 됐는데 관리사무소에서 연락올 정도로 싸웠어",
-    "url": "https://theqoo.net/hot/4430141709",
-    "community": "더쿠",
-    "published": "2026-12-07 14:50",
+    "title": "[미갤] 트황 속내 나왔다 ㄷㄷ",
+    "topic": "[미갤] 트황 속내 나왔다 ㄷㄷ",
+    "url": "https://gall.dcinside.com/board/view/?id=dcbest&no=484673",
+    "community": "디시인사이드",
+    "published": "2026-12-07 18:12",
     "category": "etc",
     "category_label": "기타",
     "category_emoji": "•",
@@ -8627,14 +8599,62 @@
     "score": 0.0
    },
    {
-    "id": "hothub_oardviewidmouseno1009186",
+    "id": "hothub_dviewidstockusno18727953",
     "source": "hothub",
     "source_name": "핫허브",
-    "title": "난 근데 념글 같은 내용 너무 자주 봐서 오히려 좀",
-    "topic": "난 근데 념글 같은 내용 너무 자주 봐서 오히려 좀",
-    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mouse&no=1009186",
+    "title": "미신 정보) OPEN AI 상황이 진짜 개좃된거 같은 이유",
+    "topic": "미신 정보) OPEN AI 상황이 진짜 개좃된거 같은 이유",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=stockus&no=18727953",
     "community": "디시인사이드",
-    "published": "2026-12-07 16:11",
+    "published": "2026-12-07 14:41",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_rviceboardcm_car19303659",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "겁나 오래된 차입니다.",
+    "topic": "겁나 오래된 차입니다.",
+    "url": "https://www.clien.net/service/board/cm_car/19303659",
+    "community": "클리앙",
+    "published": "2026-12-07 13:24",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_ardviewidcartoonno731948",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "내 여자친구는 어린애! [단편]",
+    "topic": "내 여자친구는 어린애! [단편]",
+    "url": "https://gall.dcinside.com/board/view/?id=cartoon&no=731948",
+    "community": "디시인사이드",
+    "published": "2026-12-07 13:43",
+    "category": "etc",
+    "category_label": "기타",
+    "category_emoji": "•",
+    "blog": "mama2624",
+    "matched_keywords": [],
+    "score": 0.0
+   },
+   {
+    "id": "hothub_oardviewidmouseno1005614",
+    "source": "hothub",
+    "source_name": "핫허브",
+    "title": "rapoo vt1sk (후기)",
+    "topic": "rapoo vt1sk (후기)",
+    "url": "https://gall.dcinside.com/mgallery/board/view/?id=mouse&no=1005614",
+    "community": "디시인사이드",
+    "published": "2026-12-07 19:22",
     "category": "etc",
     "category_label": "기타",
     "category_emoji": "•",
