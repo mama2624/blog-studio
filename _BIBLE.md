@@ -364,6 +364,13 @@ curl -s https://mama2624.github.io/blog-studio/js/config.js | grep -m1 'BS.VERSI
 - 검수: `python3 work/bs274-test/test_v274.py` **119 PASS · 0 FAIL**(v2.6.14 신규) + `test_v273.py` 177 · `test_v272.py` 134 · `test_v271.py` 99 · `test_v270.py` 134 · `test_v269.py` 131 · `test_v268.py` 184 · `test_v267.py` 126 PASS + `verify_prompts.py` **91 PASS · 0 FAIL** + 잠금 번들 ↔ `.src` 5개 파일 일치.
 - 판본이 올라 `BS.GOOGLE_IMAGE.version` 단언(v2.6.13→v2.6.14)을 회귀 테스트 4개(`test_v273`·`test_v272`·`test_v271`)에서 함께 고쳤고, `BS.IMAGE_BASELINE`은 **코어 프롬프트 19개 키만 동결 검사**로 좁혔습니다(여행 필드·checklist 1줄만 추가, 썸네일·본문·배너·guard 원문은 글자 그대로).
 
+### 2-9. 🤖 네이버 AI 브리핑 인용 · 첫 문단 직진 (2026-12-08)
+
+[네이버 AI 브리핑 인용 · 첫 문단 직진]
+1. 글 작성 전 타겟 키워드 검색 시 네이버 AI 브리핑(상단 요약) 노출 여부와 핵심 소제목·인용 글들의 공통 항목을 먼저 파악한다.
+2. 파악한 핵심 항목은 본문 질문형 H2·비교표·FAQ에 빠짐없이 포함한다.
+3. 첫 문단은 인사·날씨·막연한 서론 없이 핵심 결론과 독자 가치로 바로 시작한다.
+
 ---
 
 ## 3. 변경 기록 (Changelog)
