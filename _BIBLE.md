@@ -393,7 +393,8 @@ curl -s https://mama2624.github.io/blog-studio/js/config.js | grep -m1 'BS.VERSI
 1. 내부링크 앵커에 같은 핵심 키워드를 반복하지 말고 글 제목·자연 문장으로 연결한다(핵심 키워드 5% 미만).
 2. 제휴·협찬 링크는 rel="sponsored nofollow" 및 본문 상단 공정위 표기를 지키고, 자사 블로그(www·glow·1sub·sub) 교차 링크는 nofollow를 사용한다.
 
-- 작업실 반영: `.src/js/prompts.js` `bloggerSeoBlock()` 끝(타이포 줄 뒤·`BS.BLOGGER.html.note` 앞)에 2줄 추가. 이 블록은 구글 블로거 4곳(`www`·`glow`·`1sub`·`sub`)의 1단계 원고(`bloggerSystem`)와 2단계 검수(`bloggerReviewPrompt`)에 함께 실립니다. 네이버 원고(`blogArticlePrompt`)·카드 규격(`bloggerSpec`)·`titleRules()`·이미지 프롬프트 기준선은 그대로입니다 — 네이버 링크는 앱(`js/app.js`)이 `rel="noopener nofollow"`로 붙입니다.
+- 작업실 반영(구글 블로거 4곳): `.src/js/prompts.js` `bloggerSeoBlock()` 끝(타이포 줄 뒤·`BS.BLOGGER.html.note` 앞)에 2줄 추가. 이 블록은 구글 블로거 4곳(`www`·`glow`·`1sub`·`sub`)의 1단계 원고(`bloggerSystem`)와 2단계 검수(`bloggerReviewPrompt`)에 함께 실립니다. 카드 규격(`bloggerSpec`)·`titleRules()`·이미지 프롬프트 기준선은 그대로입니다 — 네이버 링크는 앱(`js/app.js`)이 `rel="noopener nofollow"`로 붙입니다.
+- 작업실 반영(네이버 원고 1단계 — 같은 날 확정 추가): `.src/js/prompts.js` `blogArticlePrompt()`의 「[이번 원고에 반드시 적용]」 링크 줄(기관·블로그 링크는 허브 하나로 통일) 바로 뒤에 앵커 규칙 1줄을 더했습니다 — "내부링크 앵커에 같은 핵심 키워드를 반복하지 말고 글 제목·자연 문장 위주로 연결한다(핵심 키워드 5% 미만)." 네이버 4대 블로그(`생활픽스`·`행복한긍정씨`·`긍정예찬`·`긍정사랑`)의 1단계 원고와 원고 변환(`convertPrompt`)에 실립니다. 카페 글(`cafeArticlePrompt`)·구글 블로거 네 카드·`titleRules()`·이미지 기준선은 그대로입니다(기존 줄 삭제·수정 0).
 - 불변: `BS.VERSION`(2.6.7 회귀 계약)·`js/config.js`·`js/gem_raw.js`·`BS.IMAGE_BASELINE`·`BS.GOOGLE_IMAGE`·`BS.TRAVEL_IMAGE`·제목 3층·1초 훅·균형 3기둥·2,500자 상한·영문 변환 v3·올인원 슈퍼잼 이미지 프롬프트 기준선.
 
 ---
