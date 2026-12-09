@@ -385,6 +385,17 @@ curl -s https://mama2624.github.io/blog-studio/js/config.js | grep -m1 'BS.VERSI
 - 제미나이 스킬 반영(2026-12-08): `mama062624`의 `올인원-슈퍼-젬-v3-3`·`mama2624`의 `…-062624-원본-복제` 지침 끝(2026-12-07 여행 실사 블록 뒤)과 두 계정의 `실시간-키워드-제목-발굴-젬` 지침 끝에 같은 블록을 붙여 저장하고, 스킬 목록으로 나갔다 다시 들어와 저장을 확인했습니다. 지식 파일은 그대로입니다.
 - 불변: `BS.VERSION`(2.6.7 회귀 계약)·`BS.IMAGE_BASELINE`·`BS.GOOGLE_IMAGE`·`BS.TRAVEL_IMAGE`·제목 3층·1초 훅·균형 3기둥·2,500자 상한·영문 변환 v3·올인원 슈퍼잼 이미지 프롬프트 기준선.
 
+### 2-11. 🔗 링크 SEO — 앵커 반복 금지 · 제휴·교차 링크 속성 (2026-12-09)
+
+**박지연(@parkjiyeon18) 님 지시** — 유튜브 「구글 SEO 2강(머니대외비)」 검토에서 나온 링크 SEO 규칙 2줄입니다. 기존 지침은 한 글자도 고치지 않고 그대로 더했습니다.
+
+[링크 SEO — 앵커 반복 금지 · 제휴·교차 링크 속성]
+1. 내부링크 앵커에 같은 핵심 키워드를 반복하지 말고 글 제목·자연 문장으로 연결한다(핵심 키워드 5% 미만).
+2. 제휴·협찬 링크는 rel="sponsored nofollow" 및 본문 상단 공정위 표기를 지키고, 자사 블로그(www·glow·1sub·sub) 교차 링크는 nofollow를 사용한다.
+
+- 작업실 반영: `.src/js/prompts.js` `bloggerSeoBlock()` 끝(타이포 줄 뒤·`BS.BLOGGER.html.note` 앞)에 2줄 추가. 이 블록은 구글 블로거 4곳(`www`·`glow`·`1sub`·`sub`)의 1단계 원고(`bloggerSystem`)와 2단계 검수(`bloggerReviewPrompt`)에 함께 실립니다. 네이버 원고(`blogArticlePrompt`)·카드 규격(`bloggerSpec`)·`titleRules()`·이미지 프롬프트 기준선은 그대로입니다 — 네이버 링크는 앱(`js/app.js`)이 `rel="noopener nofollow"`로 붙입니다.
+- 불변: `BS.VERSION`(2.6.7 회귀 계약)·`js/config.js`·`js/gem_raw.js`·`BS.IMAGE_BASELINE`·`BS.GOOGLE_IMAGE`·`BS.TRAVEL_IMAGE`·제목 3층·1초 훅·균형 3기둥·2,500자 상한·영문 변환 v3·올인원 슈퍼잼 이미지 프롬프트 기준선.
+
 ---
 
 ## 3. 변경 기록 (Changelog)
