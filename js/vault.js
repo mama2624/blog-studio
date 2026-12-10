@@ -17,7 +17,7 @@
   var S = window.BS_SEALED || null;
   var K_KEY = "bs.vault.v3";                 // 이 브라우저 기억 — 파생 열쇠(base64)
   var K_OLD = ["bs.unlock.v2", "bs.unlocked"];  // v2.1.1~v2.5.3 의 해제 기억 — 청소만 한다
-  var APP_SRC = "js/app.js?v=2.6.3";
+  var APP_SRC = "js/app.js?v=2.6.15";
   var busy = false;
   var booted = false;
 

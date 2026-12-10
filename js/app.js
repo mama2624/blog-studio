@@ -6181,20 +6181,28 @@
     return stripEmphasisMarks(parseRecommendedTitle(pickSection(r.sections, ["최종 추천 제목", "추천 제목"])) || (r.titles || [])[0] || "");
   }
 
+  /* 숨은 문자 정리(v2.6.15 · 2026-12-10) — 제로폭 공백·BOM·워드조이너·방향 제어 문자는
+     네이버 스마트에디터·블로거에서 글자 수와 줄바꿈을 어긋나게 한다. 복사·내보내기 직전에만 지운다. */
+  var HIDDEN_CHAR_RE = /[\u00AD\u180E\u200B-\u200F\u202A-\u202E\u2060-\u2064\uFEFF]/g;
+  function stripHiddenChars(s) {
+    return String(s == null ? "" : s).replace(HIDDEN_CHAR_RE, "");
+  }
   function updateRawViews() {
     var r = state.result;
     if (!r) return;
     if (r.blogger) {
-      $("#rawMd").value = r.md || "";
-      $("#rawHtml").value = (r.blogger && r.blogger.html) || "";
+      $("#rawMd").value = stripHiddenChars(r.md || "");
+      $("#rawHtml").value = stripHiddenChars((r.blogger && r.blogger.html) || "");
       return;
     }
-    $("#rawMd").value = buildMarkdown();
-    $("#rawHtml").value = buildRichHtml();
+    $("#rawMd").value = stripHiddenChars(buildMarkdown());
+    $("#rawHtml").value = stripHiddenChars(buildRichHtml());
   }
 
   /* ---------------- 6. 복사/저장 ---------------- */
   function copyRich(html, plain) {
+    html = stripHiddenChars(html);
+    plain = plain ? stripHiddenChars(plain) : plain;
     if (navigator.clipboard && window.ClipboardItem) {
       var item = new ClipboardItem({
         "text/html": new Blob([html], { type: "text/html" }),
@@ -6223,6 +6231,7 @@
     return ok;
   }
   function copyPlain(text) {
+    text = stripHiddenChars(text);
     if (navigator.clipboard && navigator.clipboard.writeText) {
       return navigator.clipboard.writeText(text).then(function () { return true; }).catch(function () { return legacyCopy(text.replace(/\n/g, "<br>")); });
     }
@@ -11366,7 +11375,7 @@
     }
     $("#btnDownloadMd").addEventListener("click", function () {
       if (!state.result) return;
-      var blob = new Blob([buildMarkdown()], { type: "text/markdown;charset=utf-8" });
+      var blob = new Blob([stripHiddenChars(buildMarkdown())], { type: "text/markdown;charset=utf-8" });
       var a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = (state.result.title || "원고").replace(/[\\/:*?"<>|]/g, "").slice(0, 60) + ".md";
