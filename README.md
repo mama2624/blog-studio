@@ -54,7 +54,7 @@ python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html �
 | ✅ **기존 규격 그대로** | 총 6장(썸네일 1 + 본문 5장 이상)·반타블랙 `#000100` 썸네일·한글/영문 라벨·`/s1000/`~`/s1200/`·상세 alt·AI 안내·full-frame·3:1 배너 영문 원문 불변. 생활 소품으로 프레임을 채우던 생활감 규칙만 여행지에서 '현장에 실제로 있는 사람·간판·좌판·계절 소품'으로 바꿔 적용 | `BS.GOOGLE_IMAGE`(v2.6.14) · `BS.IMAGE_BASELINE`(코어 불변) |
 
 - **반영 위치**: `BS.TRAVEL_IMAGE`(config · 문구 정본) · `googleImageBlock()`이 네 카드 **1단계 system·2단계 검수**에 여행 블록을 이어 붙임 · `bloggerOutputKo`·`bloggerOutputCeleb` `- 여행·장소:` 줄 · `BS.BLOGGER.en.output`·`glow.output` PART 1 이미지 줄 · 네이버 `BS.IMAGE_BASELINE.travel` + `imagePromptSetFormat()`·`imagePromptRequest()`(여행 주제일 때만 여행 줄, 생활·건강·경제 글 불변) · `BS.RULESET` · 젬 지침(`gem_raw.js` directive ⑤ — 지식 파일 불변). 제미나이 스킬 2곳(`mama062624` `올인원-슈퍼-젬-v3-3` · `mama2624` `올인원-슈퍼-젬-v3-3-062624-원본-복제`)은 지침 끝에 `[✈️ 여행·장소 글 실사 고증 — 실제 현장 그대로 (2026-12-07 v2.6.14)]` 블록(현장 실사·지명·시설·계절, 정보 카드 1장, 기존 규격 불변)을 붙여 저장하고 재진입으로 확인했습니다.
-- **검증**: `python3 work/bs274-test/test_v274.py` **119 PASS · 0 FAIL**(이번 판 신규) + `test_v273.py` 177 · `test_v272.py` 134 · `test_v271.py` 99 · `test_v270.py` 134 · `test_v269.py` 131 · `test_v268.py` 184 · `test_v267.py` 126 PASS + `BS_LOCK_PASSWORD=062624 python3 work/bs268-verify/verify_prompts.py` **91 PASS · 0 FAIL** + 잠금 번들 ↔ `.src` 5개 파일 일치.
+- **검증**: `python3 work/bs274-test/test_v274.py` **119 PASS · 0 FAIL**(이번 판 신규) + `test_v273.py` 177 · `test_v272.py` 134 · `test_v271.py` 99 · `test_v270.py` 134 · `test_v269.py` 131 · `test_v268.py` 184 · `test_v267.py` 126 PASS + `BS_LOCK_PASSWORD=<비밀번호> python3 work/bs268-verify/verify_prompts.py` **91 PASS · 0 FAIL** + 잠금 번들 ↔ `.src` 5개 파일 일치.
 - **`BS.VERSION`은 2.6.7 그대로**(회귀 계약), `BS.BLOGGER.toc`은 v2.6.12 그대로 — 새 판본은 `BS.RULESET`·`BS.TRAVEL_IMAGE.version`·`BS.GOOGLE_IMAGE.version: "v2.6.14"`로 표기합니다. 판본이 올라 `BS.GOOGLE_IMAGE.version` 단언을 회귀 테스트에서 함께 갱신했고(`test_v273`·`test_v272`·`test_v271`), `BS.IMAGE_BASELINE`은 **코어 프롬프트 19개 키만 동결 검사**로 좁혔습니다(여행 필드·checklist 1줄만 추가).
 
 ## 🖼️ 구글블로그 이미지 생활감·밀도 — "냉장고 사진처럼" (v2.6.13 · 2026-12-07)
@@ -73,7 +73,7 @@ python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html �
 | ✅ **그대로 유지** | 총 6장 이상(썸네일 1 + 본문 5장 이상) · 반타블랙 `#000100` · 한국어 카드 한글 라벨 / 영문 카드 영문 라벨 · `/s1000/`~`/s1200/` · 상세 alt 1~2문장 · AI 안내 1줄 · 목차 `gq-toc-list` · 썸네일은 기존대로 반타블랙 | `BS.GOOGLE_IMAGE`(v2.6.13) · `BS.BLOGGER.toc`(v2.6.12) |
 
 - **반영 위치**: `BS.GOOGLE_IMAGE`(version `v2.6.13` · rules 8개·audit 4개 추가 = rules 16·audit 9, 기존 8개 규칙은 문구 그대로) · `BS.BLOGGER.en.output`·`BS.BLOGGER.glow.output` PART 1 이미지 줄 · `bloggerOutputKo`·`bloggerOutputCeleb` '## 이미지 6장'의 `- 장면:`·`- 이해:`·`- 형식:` 줄 · `BS.RULESET`(🖼️ 6장 v2.6.13 + 📸 생활감·밀도 v2.6.13 + 🖼️ 그림만 봐도 이해 v2.6.13 + 🔀 이미지 형식 배합 v2.6.13) · `googleImageBlock()`은 그대로 16개 규칙을 모두 싣습니다.
-- **검증**: `python3 work/bs273-test/test_v273.py` **159 PASS · 0 FAIL**(이번 판 신규) + `test_v272.py` 116 · `test_v271.py` 81 · `test_v270.py` 116 · `test_v269.py` 113 · `test_v268.py` 166 · `test_v267.py` 108 PASS + `BS_LOCK_PASSWORD=062624 python3 work/bs268-verify/verify_prompts.py` **91 PASS · 0 FAIL** + 잠금 번들 ↔ `.src` 5개 파일 일치.
+- **검증**: `python3 work/bs273-test/test_v273.py` **159 PASS · 0 FAIL**(이번 판 신규) + `test_v272.py` 116 · `test_v271.py` 81 · `test_v270.py` 116 · `test_v269.py` 113 · `test_v268.py` 166 · `test_v267.py` 108 PASS + `BS_LOCK_PASSWORD=<비밀번호> python3 work/bs268-verify/verify_prompts.py` **91 PASS · 0 FAIL** + 잠금 번들 ↔ `.src` 5개 파일 일치.
 - **`BS.VERSION`은 2.6.7 그대로**(v2.6.7 회귀 계약), `BS.BLOGGER.toc`은 v2.6.12 그대로 — 새 판본은 `BS.RULESET`과 `BS.GOOGLE_IMAGE.version: "v2.6.13"`으로 표기합니다. 판본이 오르며 회귀 테스트의 판본 단언도 함께 갱신했습니다(`test_v272`·`test_v271`의 `BS.GOOGLE_IMAGE.version` 단언 v2.6.12→v2.6.13, `test_v271`의 '이미지 규칙 8개'를 '8개 이상'으로).
 
 ## 🖼️ 구글블로그 이미지 6장 + 📑 목차 불릿 겹침 방지 (v2.6.12 · 2026-12-06)
@@ -100,7 +100,7 @@ python3 repos/blog-studio/tools/seal_page.py .src/블로그-작업현황.html �
 ```
 
 - **반영 위치**: `BS.GOOGLE_IMAGE`(config · v2.6.11 영문 전용 `BS.EN_IMAGE`를 대체) · `BS.BLOGGER.toc` · `BS.BLOGGER.en.output`·`BS.BLOGGER.glow.output` PART 1 · `bloggerOutputKo`·`bloggerOutputCeleb` '## 이미지 6장' · `googleImageBlock()`·`tocBlock()`(prompts) → 네 카드 1단계 system·2단계 system.
-- **검증**: `python3 work/bs272-test/test_v272.py`(이번 판) + `test_v271.py`·`test_v270.py`·`test_v268.py`·`test_v269.py`·`test_v267.py` 회귀 + `BS_LOCK_PASSWORD=062624 python3 work/bs268-verify/verify_prompts.py`.
+- **검증**: `python3 work/bs272-test/test_v272.py`(이번 판) + `test_v271.py`·`test_v270.py`·`test_v268.py`·`test_v269.py`·`test_v267.py` 회귀 + `BS_LOCK_PASSWORD=<비밀번호> python3 work/bs268-verify/verify_prompts.py`.
 - **`BS.VERSION`은 2.6.7 그대로**(v2.6.7 회귀 계약) — 새 규칙은 `BS.RULESET`과 `BS.GOOGLE_IMAGE.version: "v2.6.12"`로 표기합니다.
 
 ## 🎆 연말 새해 선점 · 🏠 홈판 글 사진 5~7장 · ♻️ 이미 뜬 글 수정 · 🔗 한국어 구글블로그 4대 블로그 내부링크 (v2.6.9 · 2026-12-05)
