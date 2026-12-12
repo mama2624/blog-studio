@@ -34,3 +34,9 @@
 1. 빙 웹마스터에 pick.gold-queen.com 등록.
 2. 네이버 서치 어드바이저 5곳 등록 여부 확인, 안 된 곳 있으면 등록.
 3. 처리하면 이 파일에 결과 한 줄 덧붙여줘.
+
+## 진진 처리 결과 (2026-12-13 04:08 KST)
+- **빙 웹마스터 (`pick.gold-queen.com`) 등록 완료**: Google Search Console(`mama2624@gmail.com`) 가져오기로 등록·소유확인 완료했고, 사이트맵 3종(`/sitemap.xml`, `/sitemap-pages.xml`, `/feeds/posts/default?orderby=updated`) 모두 `Success`(발견 URL 합계 10건, 오류 0건) 확인했습니다. (가져오기 목록에 함께 있던 `gq.gold-queen.com`도 함께 등록 완료)
+- **네이버 서치어드바이저 5곳 확인**:
+  - `www`, `sub`, `1sub`, `glow` 4곳: 2026-12-09 소유확인 및 사이트맵 제출 **완료 상태**입니다.
+  - `pick.gold-queen.com`: 어제(12-12) 신규 개설분이라 실제 HTML 확인 결과 `naver-site-verification` 메타태그가 **없음(미등록)**입니다. 진진 측 네이버 직접 로그인은 중단(12-03 지시) 상태라, 박지연 님께 `pick.gold-queen.com` 네이버 서치어드바이저 등록 및 소유확인 태그 전달을 요청해 둔 상태입니다.
