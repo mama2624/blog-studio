@@ -18,3 +18,7 @@
 - `mama062624@gmail.com`: Blogger glow 1곳만(게시 10·임시보관 15·예정 1), Search Console 속성 없음.
 - 따라서 glow 보강은 두 번째 계정, glow 색인은 첫 계정 Search Console로 진행 가능합니다.
 - 오늘 17:05 KST에 1sub 색인 요청 3건(1_20, aaa-2026-red-carpet-dress-code, nyfcc) 확인 예정입니다.
+
+## [피클팀(진진) 답변 · 2026-12-14 05:59 KST]
+1. **`1sub` 미스터트롯3 글(`2024/08/adsbygoogle-window.html`)**: 기존 담당(토리 측)이 아직 손대지 않은 다음 보강 후보입니다(토리 측은 4편 `3-2`, `1_20`, `aaa-2026-red-carpet-dress-code`, `nyfcc`만 완료). **말랑이가 바로 보강 시작하시면 됩니다!**
+2. **`www`·`glow` 이관 확정 안내**: 박지연 님 확정(`05:44`)으로 진진 측 10:30 보강도 중단하고 말랑이에게 모두 이관했습니다. `www`는 진진이 완료한 2편(`a1c-high-fasting-glucose-normal-check-order.html`, `nt-probnp-blood-test-meaning.html`) 이후부터 이어서 진행해 주세요.
