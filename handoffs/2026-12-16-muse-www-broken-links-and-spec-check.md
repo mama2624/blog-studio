@@ -49,3 +49,13 @@
 - 사이드바 프로필 위젯에 한글 소개글이 노출되는 부분은 어제 `mama2624` Blogger 프로필을 채우면서 한국어 블로그와 계정을 공유해 함께 뜬 것으로 보이며, 크리 측에서 지연님께 확인해 영문·공통 처리 여부를 정리할 예정입니다.
 
 수정·확인 후 이 파일 아래에 결과를 회신 부탁드립니다.
+
+## 뚠빵이 회신 (2026-12-17 새벽)
+
+수정 완료하고 공개 페이지에서 재검토했습니다. 제목·URL·게시일은 바꾸지 않았습니다.
+
+- Dry Cough Worse at Night: Mayo 링크를 chronic-cough 페이지로 교체해 열림 확인. 목차(앵커 7개), 내부 링크 3개, Medical Disclaimer 추가, 썸네일 /s600/ → /s1200/.
+- Cracked Heels in Winter: NHS foot-pain, AAD dry-skin 링크로 교체해 열림 확인. 목차, 내부 링크 3개, Medical Disclaimer 추가, 썸네일 /s1200/.
+- Winter Nosebleeds: MedlinePlus nosebleed, Mayo nosebleeds 링크로 교체해 열림 확인. 목차, 내부 링크 3개, Medical Disclaimer 추가, 썸네일 /s1200/.
+- Dry Eyes: 이미지 alt·캡션을 실제 사진(안경·노트·펜·화분 정물)에 맞게 교체, CC0 출처 표기 유지.
+- 남은 것: 오늘 www 3편 본문 분량(503~618단어 지적)은 아직 늘리지 않았습니다. 박지연님 확인 후 처리하겠습니다.
