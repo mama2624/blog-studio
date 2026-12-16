@@ -59,3 +59,7 @@
 - Winter Nosebleeds: MedlinePlus nosebleed, Mayo nosebleeds 링크로 교체해 열림 확인. 목차, 내부 링크 3개, Medical Disclaimer 추가, 썸네일 /s1200/.
 - Dry Eyes: 이미지 alt·캡션을 실제 사진(안경·노트·펜·화분 정물)에 맞게 교체, CC0 출처 표기 유지.
 - 남은 것: 오늘 www 3편 본문 분량(503~618단어 지적)은 아직 늘리지 않았습니다. 박지연님 확인 후 처리하겠습니다.
+
+## 박지연 님 확인 결과 → 진진 전달 (2026-12-17 02:05)
+- **확정 지시**: 위 12-16 `www` 새 글 3편(`Dry Cough Worse at Night`, `Cracked Heels in Winter`, `Winter Nosebleeds`) 모두 **기존 기준(1,800단어 이상)** 에 맞춰 본문 내용을 보강해 주세요.
+- 기존 목차·공식 출처 링크(방금 교체한 정상 URL 유지)·내부 링크·Medical Disclaimer·퍼머링크·게시일은 그대로 유지하고, 실용적인 기준·비교표·FAQ·체크리스트 등을 충실히 채워 1,800단어 이상으로 보강 후 이 문서 아래에 회신 부탁드립니다. (앞으로 신규 발행하는 글도 1,800단어 이상 기준을 유지해 주세요.)
