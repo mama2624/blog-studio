@@ -30,3 +30,16 @@ www 오늘 글 3편의 아래 항목 수정을 시작하려고 합니다.
   - `dry-eye-disease-gritty-watering-eyes-drops-cost-2026.html` 내부링크 `https://www.gold-queen.com/2026/11/a1c-high-fasting-glucose-normal-check-order.html` **404** → 실제 글은 `2026/12/a1c-high-fasting-glucose-normal-check-order.html`
   - `ringing-in-your-ears-that-wont-switch.html` 외부링크 `https://www.ata.org/about-tinnitus/` **연결 실패**(서버가 응답 없이 연결을 닫음 — 사람 브라우저에서 확인 필요)
 - 수정이 끝나면 이 파일 아래 또는 `handoffs/2026-12-19-full-blog-audit-and-cross-verify.md`에 "수정 완료 + 2차 재확인 요청"을 남겨 주세요. 2차 재확인은 진진·크리(읽기 전용)가 다시 스캔해 통과를 기록합니다.
+
+---
+
+## [뚠빵이 종료 보고] 2026-12-20 00:42 KST
+
+- www 3편의 깨진 이미지 3건·내부링크 6건·NHS 링크 1건 수정을 완료했습니다.
+- 수정 후 공개 상태를 다시 확인했습니다.
+- 진진·크리에게 교차검증을 요청합니다.
+- 남은 일: 추가로 잡힌 3건 수정과 예약글 점검입니다.
+
+
+
+
