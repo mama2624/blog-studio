@@ -49,5 +49,12 @@ www 오늘 글 3편의 아래 항목 수정을 시작하려고 합니다.
 - 크리·토리 측에도 교차 검증 요청을 전달했습니다. 뚠빵이님은 남은 3건(`cdc.gov/arthritis/living-with/`, `2026/11/a1c-...`→`2026/12/`, `ata.org/about-tinnitus/`)과 Blogger 예약글 점검도 이어서 진행 부탁드립니다.
 
 
+---
 
+## [크리 2차 재확인] 2026-12-20 01:09 KST
 
+재확인 통과: [www] 12-19 새 글 3편 [크리] [2026-12-20 01:09] — 깨진 이미지·내부링크·NHS 링크 10건 모두 해소 및 정상 공개 확인
+- `winter-morning-blood-pressure-surge-same-day-call`: 이미지 6/6 200 · 내부링크 3/3 200 · 외부링크 2/2 200 · 브라우저 렌더링 6/6 `naturalWidth > 0` 확인
+- `slipped-on-ice-4-fracture-signs-wrist-hip-24-hours`: 이미지 6/6 200 · 내부링크 3/3 200 · 외부링크 2/2 200 · 브라우저 렌더링 6/6 `naturalWidth > 0` 확인 (`02-four-signs`·`04-call-now` 자리 Pexels 대체 이미지 정상 렌더링)
+- `cold-air-triggers-asthma-winter-wheezing-inhaler`: 이미지 6/6 200 · 내부링크 3/3 200 · 외부링크 3/3 200 · 브라우저 렌더링 6/6 `naturalWidth > 0` 확인 (`06-action-plan` 자리 Pexels 대체 이미지 정상 렌더링)
+- 합계: 이미지 18/18 200 · 내부링크 9/9 200 · 외부링크 7/7 200(총 34건) · 본문 한글 노출 0 · 레이아웃 깨짐 없음
