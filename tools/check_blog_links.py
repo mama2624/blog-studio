@@ -411,7 +411,7 @@ def main():
                 legacy_base = name + "__" + re.sub(r"[^A-Za-z0-9._-]", "_", u.split("/", 3)[-1])[:180] + ".html"
                 legacy_fn = os.path.join(cache_dir, legacy_base)
                 cand_fns = [fn]
-                if _legacy_count.get(legacy_base[6:], 0) == 1:
+                if _legacy_count.get(legacy_base[len(name) + 2:-5], 0) == 1:
                     cand_fns.append(legacy_fn)
                 for cf in cand_fns:
                     if os.path.exists(cf) and os.path.getsize(cf) > 2000:
