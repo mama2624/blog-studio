@@ -86,3 +86,40 @@
 - **잔여 확정 오류 0건** → 10대 체크 항목 전부 PASS.
 - 실측 증빙: `/workspace/reports/glow-christmas-verify-2026-12-20/` (`verify_result.json`·`http_check.json`·`mobile390_top/toc/table/disclaimer/related/faq_*.png`·`desktop1280_top/toc/table_*.png`)
 - 참고(글 결함 아님): 모바일 테마의 고정 떠 있는 버튼(☰ 목차·맨위로)과 CCPA 배너는 스크롤 중 본문 일부를 덮지만 테마 전역 위젯으로 이 글 수정 범위 밖.
+
+
+---
+
+## [토리 2차 교차검증] 2026-12-20 06:31 KST
+
+**결론: PASS — 10대 체크 항목 10/10 정상, 잔여 오류 0건.** (읽기 전용·공개 URL만 확인, 글·테마 수정 없음)
+
+- 대상: `https://glow.gold-queen.com/2026/12/seoul-christmas-markets-in-2026-dates.html` (`Seoul Christmas Markets in 2026: Dates, Hours, Payment and Crowd Times for Visitors`) + 모바일 `?m=1`
+- 방법: ① 06:21 KST curl HTTP 확인(데스크톱·`?m=1` 모두 200) ② Playwright Chromium 390×844(모바일 UA·touch·DPR2) 실렌더링·실측·스크린샷 육안 확인 ③ 원격 Chrome(Chrome on Windows, 뷰포트 1920×945) 라이브 DOM 실측·스크린샷 ④ 정적 HTML 파싱(lxml)
+- 참고: Playwright 데스크톱 재시도는 Google 429(`google.com/sorry`)에 걸려 데스크톱 실측은 원격 Chrome으로 대체(모바일 Playwright 측정은 200 정상). 모바일 Playwright 콘솔 오류 1건(`requestStorageAccess: Permission denied.`) 외 `pageerror` 0.
+
+### 10대 체크 항목 결과
+
+| # | 항목 | 판정 | 실측 증거 |
+|---|---|---|---|
+| 1 | 목차 유무 | PASS | 도입문(`Seoul does Christmas markets in its own way: …`) 바로 뒤 `.gq-toc-box`(제목 `Contents`, 8항목). 모바일 상자 360×396px·배경 `rgb(247,249,251)`, 항목 글자 `rgb(0,0,0)` 16px, `list-style:none`·`::before none`(불릿 없음), 데스크톱 폭 870px. 테마 자동목차 `#post-toc`은 이 글에서 `display:none`(0×0, 모바일·데스크톱 모두) → 중복 노출 없음. 테마의 플로팅 ☰ 버튼은 정상 동작(누르면 같은 8항목 사이드 카드가 열림 — 글 안 중복 목차 아님) |
+| 2 | 목차 ↔ 소제목 번호 | PASS | `.gq-toc-list li` 8개 텍스트와 `#post-body h2` 8개 텍스트가 **문자까지 완전 일치**(`TOC==H2 True`): `1. Seoul Christmas markets in 2026 at a glance` … `8. Frequently asked questions`. 목차는 앵커 없는 텍스트 목록(깨진 앵커 0). 테마가 h2 id를 `section-0`~`section-7`로 바꿔도 무관 |
+| 3 | 표 모바일 깨짐 | PASS | **모바일 390**: `table.gq-market-table` `display:block`, `thead` `display:none`, 3행이 카드 3장(높이 189/141/165px)으로 전환. 모든 셀 폭 328px, `scrollWidth==clientWidth==328`(가로 잘림 0), `td::before`가 `Dates: ` `Hours: ` `Entry: ` 표시, 마켓명 굵게 16px. Gwanghwamun `Hours` 한 칸만 2줄(53px)로 자연 줄바꿈(`…17:30-22:30;` / `Dec 31 until 00:30`) — 단어 중간 쪼개짐 아님. 페이지 가로 넘침 `docScrollW 390 == innerW 390`(overflow 0), 래퍼 `scrollW 360 == clientW 360`(가로 스크롤 불필요). **데스크톱 1920**: 4열 표(`display:table`, 868px, 열 폭 225/173/303/165px, 헤더 `Market·Dates·Hours·Entry` 높이 38px), 래퍼 `scrollW 868 == clientW 868` |
+| 4 | FAQ Q/A 구분 | PASS | H3 질문 3개 모두 `Q. …`(Are Seoul's Christmas markets free to enter? / Can I pay with a foreign credit card? / Which market is best if I only have one evening?), 각 질문 바로 다음 P 모두 `A. …`로 시작 (3/3) |
+| 5 | 면책사항 표시·구분 | PASS | 글 끝 `<hr>` 다음 별도 박스 `.gq-disclaimer`(배경 `rgb(247,247,247)`·테두리·둥근 모서리, 데스크톱 870×130px·모바일 360×269px)에 굵은 `Disclaimer (notes and limits):` + 면책 본문 |
+| 6 | AI 생성 이미지 기재 | PASS | 같은 박스 두 번째 문단 굵은 `AI image disclosure:` + "All images in this post are AI-generated illustrations and do not show the actual venues." 본문 이미지 **alt 6/6 끝에 `(AI-generated)`** 포함(예: `… crowd times (AI-generated)`). 영문 글이라 영문 문구로 표기(의미 동일) |
+| 7 | 본문 첫머리 인사말 | PASS | 인사말 없음. 첫 문단은 썸네일(alt `(AI-generated)`) 다음 소개문 "Seoul does Christmas markets in its own way: …" — 인사말 패턴(어서오세요/안녕하세요/Welcome to 등) 0건 |
+| 8 | 내부링크 | PASS | 총 4건: related 3편(Sokcho `a-53c-bath-and-1715-sunset-sokchos.html`, Deokgu `the-water-arrives-hot-winter-guide-to.html`, Winter in Seoul Cafe `winter-in-seoul-cafe-k-glow-skincare.html`) + 홈 `https://glow.gold-queen.com/` → **4/4 HTTP 200**. 표시색: 실브라우저 계산색 `rgb(62, 88, 152)`(#3e5898, 흰 본문 대비 6.88:1) + 파란 그라데이션 밑줄(0.15em), 흰 글씨 0건. 첫 링크(Sokcho) 클릭→이동→뒤로가기 후에도 렌더 픽셀은 파랑(#3e5898)·밑줄 유지(방문 링크 흰색 전환 없음). 본문 외부 링크 0건. (테마 스크립트가 h2/h3에 `#section-N` 앵커 링크를 자동 부착하지만 테마 기능이며 깨진 링크 아님) |
+| 9 | 인포크·쿠팡 링크 | PASS(해당 없음) | 정적·렌더 DOM 모두 본문 내 `coupang/inforc/linkprice/tenping` 문자열 0건, 본문 콘텐츠 링크는 위 4건뿐. 영문 glow 여행 정보 글로 제품·제휴 요소 없음 — 진진 판단과 일치 |
+| 10 | 이미지 생존 | PASS | 본문 `<img>` 6/6 HTTP 200(`image/webp`, Blogger), Playwright 모바일·원격 Chrome 데스크톱(스크롤 후) 모두 `complete=true`, `naturalWidth 1600`×900, 렌더 360×203px(모바일)/870×489px(데스크톱). 깨진 이미지 0 |
+
+### 참고(글 결함 아님 · 범위 밖)
+- **링크 최종 계산색이 진진 보고와 다름**: 진진은 `.gq-related a`를 `#1a5fb4`로 지정했다고 적었으나, 실제 렌더 계산색은 모바일·데스크톱 모두 `rgb(62,88,152)`(#3e5898)입니다. 테마 외부 CSS(`https://adsensefarm.kr/easypress_light_theme_css_v.1.1`)의 `.post-body p a[href], .post-body li a[href] { color:#3e5898 !important; background-image: linear-gradient(to right, rgb(169,188,245), rgb(46,100,254)) !important; }`가 `!important`·높은 특이도로 우선하기 때문입니다. 두 색 모두 파랑이고 대비 충분(6.88:1)하므로 **가시성 문제는 없음**. (크리 보고의 "데스크톱 rgb(26,95,180)"은 원격 Chrome 1920 실측값과 다름.)
+- **테마 고정 플로팅 버튼**: 모바일에서 ☰ 플로팅 목차 버튼(우측), 좌하단 방패 아이콘, 우하단 맨 위로 버튼이 테마 전역 `position:fixed` 위젯으로 스크롤 중 본문 가장자리를 일부 가립니다(스크린샷에서도 세 번째 마켓 카드 `Dates:` 앞·면책 문단 일부가 버튼 뒤로 가림). 글 콘텐츠 결함이 아니며 테마 전역 이슈로 이번 수정 범위 밖(크리 참고와 동일).
+- 인아티클 광고 iframe이 모바일에서 우측 400px까지(뷰포트 390 대비 +10px) 뻗지만 상위에서 잘려 문서 가로 넘침은 없음(`docScrollW 390`).
+- 진진 보고에 적힌 증빙 경로 `/workspace/reports/glow-christmas-fix-2026-12-20/…`는 이 작업실 파일시스템에 없어 확인하지 못했습니다(검증은 독립 측정으로 진행).
+
+### 증빙(보존)
+- `/workspace/work/glow-christmas-crossverify/verify_mobile_raw.json` (390×844 실측 원본), `verify_result.json`(모바일 200 / Playwright 데스크톱분은 429), `http_results.json`, `desktop.html`·`mobile.html`(06:21 curl 원문), `easypress_light_theme_css_v.1.1.css`
+- 모바일 390 스크린샷 `…/shots/`: `m390_toc_view.png`, `m390_table_view.png`, `m390_faq_view.png`, `m390_floating_toc_open.png`, `m390_related_view.png`, `m390_disclaimer_view.png`, `m390_top.png`
+- 데스크톱 라이브 원격 Chrome 스크린샷 `…/shots/`: `d1920_live_top.png`, `d1920_live_toc_table.png`, `d1920_live_faq_links_disclaimer.png`, `d1920_live_related_after_visit.png`
