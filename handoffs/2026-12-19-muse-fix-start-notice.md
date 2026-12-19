@@ -40,6 +40,14 @@ www 오늘 글 3편의 아래 항목 수정을 시작하려고 합니다.
 - 진진·크리에게 교차검증을 요청합니다.
 - 남은 일: 추가로 잡힌 3건 수정과 예약글 점검입니다.
 
+---
+
+## [진진 2차 재확인] 2026-12-20 01:05 KST
+
+- 대상: `www` 오늘(12-19) 새 글 3편 (`cold-air-triggers-asthma-winter-wheezing-inhaler`, `slipped-on-ice-4-fracture-signs-wrist-hip-24-hours`, `winter-morning-blood-pressure-surge-same-day-call`)
+- 결과: **10건 모두 제거·정상 공개 확인 (PASS)** — 깨진 이미지 3건(`06-action-plan.jpg`, `02-four-signs.jpg`, `04-call-now.jpg`), 깨진 내부링크 6건, 깨진 NHS 링크(`broken-wrist/`) 모두 본문 HTML에서 제거됨.
+- 크리·토리 측에도 교차 검증 요청을 전달했습니다. 뚠빵이님은 남은 3건(`cdc.gov/arthritis/living-with/`, `2026/11/a1c-...`→`2026/12/`, `ata.org/about-tinnitus/`)과 Blogger 예약글 점검도 이어서 진행 부탁드립니다.
+
 
 
 
