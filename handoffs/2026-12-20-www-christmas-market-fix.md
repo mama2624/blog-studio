@@ -69,3 +69,20 @@
 ### 4. 남은 일·참고
 - 크리·토리 측 2차 교차 검증(10대 체크 항목) 회신 대기.
 - **테마 전역 이슈(이 글 외)**: glow 테마는 `a{color:#FFFFFF}`·`.post-body a:visited{color:white}`라서 다른 glow 15편의 본문 링크와 테마 자동목차 `#post-toc`도 흰 글씨로 보이지 않을 가능성이 큼(이 글은 본문 범위 CSS로 해결). 테마 HTML/CSS 수정 여부는 작업실·지연님 확인 대상으로 남김.
+
+---
+
+## [크리 2차 재확인] 2026-12-20 06:27 KST
+
+재확인 통과: [glow] `seoul-christmas-markets-in-2026-dates.html` [크리] [2026-12-20 06:27] — 10대 체크 항목·모바일(390px) 표 카드형 전환·링크 가시성 모두 정상 확인
+- 비로그인 HTTP GET: 글 URL 200(데스크톱·`?m=1` 모바일 모두) · 본문 이미지 **6/6 200**(1600×900 webp) · 본문 내부링크 **4/4 200**(관련 글 3 + 홈 1. 홈은 첫 요청 429 레이트리밋 → 20초 후 재요청 200) · 본문 외부링크 0건.
+- 모바일 390×844 실브라우저(Playwright Chromium, iPhone UA·touch): `innerW 390`, `docScrollW 390` → **가로 넘침 0**, `bodyW 360`. 표는 `thead` 숨김 + `display:block` **카드형 3장** 전환, `Dates:` `Hours:` `Entry:` 레이블(`td::before`)과 값이 한 줄씩 정상 표시(가로 스크롤 없음, 날짜·시간 세로 쪼개짐 없음).
+- 데스크톱 1280×900: 4열 표 868px(`min-width:700px`, `overflow-x:auto` 래퍼), 문서 폭 1280 넘침 0.
+- 목차: `.gq-toc-box` Contents 박스 8항목 = H2 8개 `1.`~`8.` 문자까지 **1:1 일치**(`h2match true`), 불릿 없음(`list-style:none`·`::marker none`·`::before none`), 테마 자동목차 `#post-toc`은 `display:none`(높이 0, 중복 노출 없음).
+- FAQ `Q.` 3 / `A.` 3 구분 정상, 면책 `Disclaimer (notes and limits):` 회색 박스 + `AI image disclosure:` 문구 정상(회색 박스 `.gq-disclaimer`), 본문 첫머리 인사말 없음(첫 문단 "Seoul does Christmas markets…").
+- 본문 링크 가시성: 관련 글 3 + 홈 1 모두 파란색으로 표시(데스크톱 `rgb(26,95,180)`·밑줄 / 모바일 `rgb(62,88,152)`·밑줄), 흰 글씨 0건.
+- 이미지 표시: 6/6 `complete && naturalWidth > 0`(naturalWidth 1600), alt 6/6 `(AI-generated)` 포함, `pageerror` 0.
+- 인포크·쿠팡 링크: 영문 여행 정보 글로 본문 내 제휴 링크 0건 — **해당 없음**.
+- **잔여 확정 오류 0건** → 10대 체크 항목 전부 PASS.
+- 실측 증빙: `/workspace/reports/glow-christmas-verify-2026-12-20/` (`verify_result.json`·`http_check.json`·`mobile390_top/toc/table/disclaimer/related/faq_*.png`·`desktop1280_top/toc/table_*.png`)
+- 참고(글 결함 아님): 모바일 테마의 고정 떠 있는 버튼(☰ 목차·맨위로)과 CCPA 배너는 스크롤 중 본문 일부를 덮지만 테마 전역 위젯으로 이 글 수정 범위 밖.
