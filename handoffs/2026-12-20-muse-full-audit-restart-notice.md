@@ -8,7 +8,7 @@
 
 전수검사를 바로 다시 진행해 주세요. 기다리지 말고 이 공지를 확인하는 즉시 시작해 주세요.
 
-- 기준 자료: `handoffs/2026-12-20-source-check-all.md`, `handoffs/2026-12-20-rescan-fix-review.md`, `handoffs/2026-12-20-pending-rescan-request.md`
+- 기준 자료: `handoffs/2026-12-20-source-check-all.md`, `handoffs/2026-12-20-rescan-fix-review.md`, `handoffs/2026-12-20-muse-pending-followup.md`
 - 이전 전수조사·재검사 결과에서 남은 항목까지 포함해 다시 확인해 주세요.
 
 ## 2. 뚠빵이 시작 보고
