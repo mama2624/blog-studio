@@ -7,15 +7,24 @@
 
 ---
 
-## 1. 1차 공식 출처 (교차 검증 완료 · 블로그/카페 인용 금지)
+## 1. 1차 공식 출처 (5곳 교차 검증 완료 · 블로그/카페 인용 금지)
 
 1. **Harvard T.H. Chan School of Public Health 공식 보도자료** (2026-12-18)
    - 제목: *Tree nuts linked to lower diabetes risk*
    - URL: `https://hsph.harvard.edu/news/tree-nuts-linked-to-lower-diabetes-risk/`
-2. **국제학술지 *Gut* (BMJ) 원 논문** (Qi Sun 교수팀, 2026-12-15 온라인 선공개)
+2. **BMJ Group 공식 보도자료** (2026-12-16)
+   - 제목: *Regular tree nut intake linked to particular gut microbes and lower type 2 diabetes risk*
+   - URL: `https://bmjgroup.com/regular-tree-nut-intake-linked-to-particular-gut-microbes-and-lower-type-2-diabetes-risk/`
+3. **국제학술지 *Gut* (BMJ) 원 논문** (Qi Sun 교수팀, 2026-12-15 온라인 게재)
    - 제목: *Nut intake, human gut microbiome, plasma metabolome and cardiometabolic disease risk in free-living individuals*
-   - PubMed: `https://pubmed.ncbi.nlm.nih.gov/43193316/`
-   - DOI: `https://doi.org/10.1136/gutjnl-2026-339515`
+   - 원문: `https://gut.bmj.com/content/early/2026/12/07/gutjnl-2026-339515.full`
+   - PubMed: `https://pubmed.ncbi.nlm.nih.gov/43193316/` · Europe PMC: `https://europepmc.org/article/MED/43193316/`
+4. **대한당뇨병학회(KDA) 공식 당뇨인 간식·식사요법 가이드** (국내 실용 기준)
+   - 1일 1회 권장량: 아몬드 **7~8알** / 호두 **1.5알** (지방군 1교환단위 **8g = 45kcal**, 간식 포장 기준 **20g 내외 1봉지**, 설탕·물엿·시럽·초콜릿 코팅 피하고 당류 5g 미만 선택)
+   - URL: `https://www.diabetes.or.kr/bbs/?code=news&mode=view&number=1597` · `https://new.diabetes.or.kr/general/dietary/dietary_03.php?con=3&sub=4`
+5. **[배경 대조] 기존 체계적 문헌고찰·메타분석 (NIH PubMed Central, 2025-06)**
+   - 기존 임상 중재 메타분석에서는 장내 미생물 효과가 연구별 편차로 '완만한 수준(modest effect)'이었으나, 이번 2026년 12월 하버드 *Gut* 연구가 대규모 다인종 코호트로 특정 균(`Maccoyibacter`)과 대사체를 규명함.
+   - URL: `https://pmc.ncbi.nlm.nih.gov/articles/PMC12272589/`
 
 ---
 
