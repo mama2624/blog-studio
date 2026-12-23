@@ -16,8 +16,8 @@
 
 4. Fingers Turning White in the Cold? Raynaud's Triggers and When to Get Checked — https://www.gold-queen.com/2026/12/fingers-turning-white-in-cold-raynauds-triggers-when-to-get-checked.html — 목차 링크 없음, 이미지 6장 캡션 없음
 5. Holiday Heartburn or Chest Pain? 5 Signs That Mean Emergency Care, Not Antacids — https://www.gold-queen.com/2026/12/holiday-heartburn-or-chest-pain-5-signs-emergency-care-not-antacids.html — 목차 링크 없음, 이미지 6장 캡션 없음, FAQ 4개
-6. Fever After a Holiday Gathering? Flu, COVID and RSV Test Timing by Day — https://www.gold-queen.com/2026/12/fever-after-holiday-gathering-flu-covid-rsv-test-timing-by-day.html — 목차 링크 없음, 이미지 5장 캡션 없음, FAQ 4개, 출처 링크 2개 404(CDC flu·COVID testing)
-7. Dark at 5 p.m.? Winter Sleep and Mood Checks — https://www.gold-queen.com/2026/12/dark-at-5-pm-winter-sleep-and-mood.html — 목차 링크 없음, 이미지 5장 캡션 없음, FAQ 4개, 출처 링크 1개 404(NIH)
+6. Fever After a Holiday Gathering? Flu, COVID and RSV Test Timing by Day — https://www.gold-queen.com/2026/12/fever-after-holiday-gathering-flu-covid-rsv-test-timing-by-day.html — 목차 링크 없음, 이미지 5장 캡션 없음, FAQ 4개, 출처 링크 2개 404(MedlinePlus flu test)
+7. Dark at 5 p.m.? Winter Sleep and Mood Checks — https://www.gold-queen.com/2026/12/dark-at-5-pm-winter-sleep-and-mood.html — 목차 링크 없음, 이미지 5장 캡션 없음, FAQ 4개, 출처 링크 1개 404(CDC sleep hygiene)
 8. 5 Warning Signs to Stop Shoveling Snow Before Your Heart Pays — https://www.gold-queen.com/2026/12/snow-shoveling-heart-warning-signs-stop.html — 목차 링크 없음, 이미지 5장 캡션 없음, FAQ 4개, 출처 링크 1개 404(AHA Cold Weather Fitness)
 9. 3 Stages of a Cold Sore: Winter Triggers and What Shortens It — https://www.gold-queen.com/2026/12/cold-sore-3-stages-winter-triggers-treatment.html — 목차 링크 없음, 이미지 6장 캡션 없음, 출처 1개(NHS)
 10. 7 Days of Sore Throat? When a Strep Test Beats Waiting It Out — https://www.gold-queen.com/2026/12/sore-throat-7-days-strep-test-when-to-test.html — 목차 링크 없음, 이미지 6장 캡션 없음. 이전 회신 파일의 `sore-throat-strep-test-timing.html`은 실제 글이 아니므로 이 URL로 정정한다.
@@ -32,8 +32,8 @@
 
 | 순서 | 글 | 수정 내용 | 완료 기준 |
 |---|---|---|---|
-| 1 | Fever After a Holiday Gathering? | 404 출처 2개(CDC flu·COVID testing)를 현행 공식 URL로 교체 | 출처 링크 전부 200, 클릭 확인 |
-| 2 | Dark at 5 p.m.? Winter Sleep and Mood Checks | 404 출처 1개(NIH) 교체 | 출처 링크 전부 200 |
+| 1 | Fever After a Holiday Gathering? | 404 출처 2개(MedlinePlus flu test)를 현행 공식 URL로 교체 | 출처 링크 전부 200, 클릭 확인 |
+| 2 | Dark at 5 p.m.? Winter Sleep and Mood Checks | 404 출처 1개(CDC sleep hygiene) 교체 | 출처 링크 전부 200 |
 | 3 | 5 Warning Signs to Stop Shoveling Snow | 404 출처 1개(AHA Cold Weather Fitness) 교체 | 출처 링크 전부 200 |
 | 4 | Sneezing by the Tree? Christmas Tree Allergy vs Cold | 출처 1개 → 공식 출처 3개 이상으로 보강 | 출처 3개 이상, 전부 200 |
 | 5 | Party Food Out 2 Hours? | 출처 2개 → 3개 이상 보강. slug `blog-post.html`은 임의 변경 시 기존 URL이 깨지므로 변경하지 않고 유지로 확정, 내부링크·공유 문구에서 제목으로 식별 | 출처 3개 이상, slug 유지 결정 기록 |
