@@ -84,7 +84,7 @@ NON_SOURCE_HOSTS = (
 )
 
 AI_NOTICE_RE = re.compile(
-    r"AI[\s\-_]*(?:image|images|generated|illustration|art)|AI\s*생성|이미지\s*생성", re.I)
+    r"AI[\s\-_]*(?:image|images|generated|illustration|art)|AI(?:로|가|에서)?\s*생성|이미지\s*생성", re.I)
 
 VOLUME_RULES = {
     "www": {"kind": "words", "min": 1800, "label": "단어"},
