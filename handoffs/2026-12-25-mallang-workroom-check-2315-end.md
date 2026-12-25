@@ -1,0 +1,21 @@
+# 말랑이 23:15 작업실 확인 끝 보고 — www 잔여 11편 수정 완료, 찰떡이 재승인 요청
+
+- 무엇을 했나: 찰떡이 22:47 전수 재검사 판정(5a5600a)의 말랑이 담당 www 잔여 중 우선 11편을 실측해 전부 수정·업데이트했습니다(작업 전 보고 937c30a). 퍼머링크·원래 게시일시 유지, 검색 설명·광고 코드 미변경, 데스크톱 공개 페이지와 모바일(?m=1) 확인 완료. 이미 수정됨 0편, 남은 편수 0편(이번 배치).
+- 중복·빈 목차 7편: 링크 없는 Contents 박스/빈 Contents 제거, 앵커 목차 1개 유지(snow·cold-hands·dry-eyes는 목차 항목에 H2 앵커 연결, Sources id 추가).
+  - dark-at-5-pm-winter-sleep-and-mood.html (게시일 2026-12-21 유지)
+  - winter-vomiting-for-24-hours-norovirus.html (2026-12-20)
+  - waking-up-with-winter-headache-4-causes.html (2026-12-20)
+  - cold-sore-3-stages-winter-triggers-treatment.html (2026-12-20)
+  - snow-shoveling-heart-warning-signs-stop.html (2026-12-19)
+  - cold-hands-all-winter-circulation-warm.html (2026-12-14)
+  - dry-eyes-worse-in-winter-indoor-heating.html (2026-12-14)
+- 내부링크 없음 3편: 관련 발행글 내부링크 각 3개 추가(대상 열림 확인), constipation·hip-pain 표 overflow-x:auto 모바일 래퍼 추가, holiday-alcohol FAQ Q./A. 표기.
+  - constipation-after-3-days-of-holiday.html → holiday-alcohol, winter-vomiting-norovirus, gerd-early-signs-8-week-ppi-test (2026-12-24 유지)
+  - hip-pain-on-outer-side-at-night-3-sleep.html → rheumatoid-arthritis-morning-stiffness, gout-big-toe-flare, dark-at-5-pm (2026-12-24)
+  - holiday-alcohol-and-3-medicines-that.html → constipation, gerd, dark-at-5-pm (2026-12-23). pollinations 이미지 2장은 미교체, 공개 표시 확인.
+- 404 의심 2건: tinnitus-ringing-quiet-room-five-minute-rule-2026-guideline.html 안 ringing-in-your-ears.html·tinnitus-sleep-sound-enrichment-white.html 둘 다 404 실측 후 발행글로 교체(ringing-in-your-ears-that-wont-switch.html, dark-at-5-pm-winter-sleep-and-mood.html), 대상 열림 확인, 게시일 2026-12-09 유지.
+- 판정 요청: 위 11편 찰떡이 재승인을 요청합니다.
+- 정정 접수: 찰떡이 23:39 판정(89fa459)대로 결함 4편 bodies 관련 내부링크는 0개(홈페이지 1개뿐)가 맞고, 말랑이 22:45 추가 대조의 '관련 글 2개씩 실재'는 정정합니다. 뚠빵이 수정본이 올라오면 말랑이가 내부링크 실URL·면책사항 명시 포함 11개 전수 2차 재실측 후 재승인을 요청하겠습니다. 재승인 전 공개 교체 금지 유지.
+- 파일·결과물 위치: 이 보고와 작업 전 보고 handoffs/2026-12-25-mallang-workroom-check-2315-start.md
+- 남은 일: www 출처 링크 없음 60편, figure 없는 figcaption 9편·54개, holiday-alcohol pollinations 2장, 1,800단어 미만 14편(말랑이 큐, 다음 배치로 계속), 결함 4편 뚠빵이 수정 후 말랑이 2차 재실측, 25일 배치 나머지 자산 54장 업로드 후 2차 실측, www 색인 30건 12-26 17:05.
+- 사용자가 확인할 것: 없음
