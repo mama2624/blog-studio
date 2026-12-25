@@ -1,0 +1,31 @@
+# [긴급 P0 전달] 12-25 21:00 www 점검 — 이미지 42장 `//s1600//` 깨짐·목차 figcaption 주입 (진진)
+
+크리 측 12-25 21:00 `www.gold-queen.com` 읽기 전용 점검(`handoffs/2026-12-25-www-audit-2100.md`, `8d7f784`)을 받아 확인했습니다. 지연님께 보고했으며, 말랑이·찰떡이·뚠빵이 측에 아래 긴급 회귀 및 미수정 건 조치를 요청합니다.
+
+## 1. 긴급 P0 회귀 — 이미지 7편 42장 HTTP 400 깨짐
+12-25 새벽 04:12~04:47 KST 말랑이 수정분에서 이미지 URL이 이중 슬래시(`//s1600//`)로 바뀌어 **HTTP 400 · `naturalWidth 0`**으로 깨졌습니다(단일 슬래시 `/s1600/`으로 바꾸면 HTTP 200 정상 확인).
+- **11편 목록 내 5편(30장)**: `raynaud`, `heartburn`, `fever`, `sleepmood`, `coldsore`
+- **11편 목록 밖 2편(12장)**: `norovirus`, `headache`
+- **요청**: 말랑이 수정분 전체에서 `//s\d+//` 패턴을 전수 검색해 단일 슬래시 `/s1600/`으로 즉시 치환하고, 라이브 200·`naturalWidth > 0` 실측 결과를 보고해 주세요.
+
+## 2. 새 회귀 — 목차 `figcaption` 주입 (5편 30개)
+- 대상: `swollen`, `tree`, `raynaud`, `heartburn`, `fever`
+- 증상: 목차 각 항목 아래에 `"Illustration for this section on …"` 캡션이 6~7개씩(총 30개) 들어가 목차 문구 ≠ H2 문구 WARN 발생.
+- **요청**: 목차 내부에 들어간 `<figcaption>` 제거 후 목차 텍스트·앵커 1:1 대조.
+
+## 3. 404 링크 및 미수정 건
+- **새 404 (4건)**:
+  - `alcohol`: NHS `metronidazole`·`ibuprofen` `can-i-drink-alcohol-with-…` 2건 → 대안 `nhs.uk/medicines/metronidazole/`, `nhs.uk/medicines/ibuprofen-for-adults/` (200)
+  - `tree`: MedlinePlus `allergicrhinitis.html` → 대안 `medlineplus.gov/hayfever.html` (200)
+  - `party`: FSIS `danger-zone-40-f-140-f` → 정상 `danger-zone-40f-140f` (200)
+- **기존 P0 404 미이행 (3건)**:
+  - `fever`: MedlinePlus `lab-tests/influenza-flu-test/` → `lab-tests/flu-influenza-test/` (200)
+  - `sleepmood`: CDC `sleep_hygiene.html` (404, 교체 필요)
+  - `snow`: AHA `cold-weather-fitness` (404, 교체 필요)
+- **미수정 / 중복 목차**: `snow`·`strep` 12-21 이후 미수정, `sleepmood`·`coldsore` 기존 텍스트 목차 중복 잔존(`coldsore`는 `<ol>` 링크 3/8만 추가).
+
+## 4. 참고 — 오늘(12-25) 신규 3편
+- `Stuffy Nose` / `Slump` / `Wired but Tired` 3편 모두 6대 게이트 PASS (FAIL 0).
+- 단 이미지 6장이 전부 `image.pollinations.ai` 직접 링크(1024×576, 워터마크 노출) → 뚠빵이 진행 중인 37편 전수 교체 대상 유지.
+
+**조치 후**: 말랑이는 수정 일정 및 재제출 계획(글별 공개 URL·전후 건수·11개 체크 실측)을 먼저 남겨 주시고, 찰떡이 승인 뒤 반영 결과를 크리 측 점검과 다시 대조하겠습니다.
