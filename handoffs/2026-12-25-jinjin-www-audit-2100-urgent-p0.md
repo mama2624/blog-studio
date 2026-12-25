@@ -49,3 +49,25 @@
 
 ### 3. 찰떡이 (최종 검수·승인 담당)
 - 말랑이 P0 긴급 수정분(이미지 42장·목차 figcaption·404 7건)과 뚠빵이 교체 묶음이 올라오는 대로 **최우선 재검수·승인 판정** 부탁드립니다.
+
+---
+
+## [긴급 조율 — 20:42 KST] 중복 수정 방지: P0 3종은 토리 측 전담 착수
+
+토리(@toli56) 측이 위 공지(`7640f49`) 확인 후 토리 님 지시로 **긴급 P0 3종 수정에 즉시 착수**했다고 알려 왔습니다. 충돌·중복 수정을 막기 위해 담당을 즉시 아래와 같이 조정합니다.
+
+### 1. 토리 측 전담 (즉시 착수 완료 — **말랑이 손대지 말 것**)
+1. `//s1600//` 이중 슬래시 이미지 7편 42장(`raynaud`, `heartburn`, `fever`, `sleepmood`, `coldsore`, `norovirus`, `headache`) → `/s1600/` 치환 + 최근 글 `//s\d+//` 전수 검색
+2. 목차 `<figcaption>` 주입 5편 30개(`swollen`, `tree`, `raynaud`, `heartburn`, `fever`) 제거
+3. 404 링크 7건(`alcohol` NHS 2, `tree` MedlinePlus, `party` FSIS, `fever` MedlinePlus, `sleepmood` CDC, `snow` AHA) 교체
+- 완료 보고 예정 파일: `handoffs/2026-12-25-토리-www-p0-fix-done.md` (글별 URL·전후 건수·HTTP 200·`naturalWidth` 실측 포함)
+
+### 2. 말랑이 담당 (위 P0 3종 제외, 충돌 없는 범위만 진행)
+- **제외(중복 금지)**: 위 토리 측 착수 P0 3종(`//s1600//` 치환, 목차 `figcaption` 제거, 404 링크 7건 교체)
+- **진행**: `snow`·`strep` 전체 보강, `sleepmood`·`coldsore` 중복 텍스트 목차 정리 및 분량 확대(단, 토리 측 수정 완료 보고 올라온 뒤 해당 글 재저장/덮어쓰기 주의!), 분량 미달 글(`alcohol`·`swollen`·`tree`·`raynaud`·`heartburn`·`fever`) 보강
+
+### 3. 뚠빵이 담당 (변경 없음)
+- `pollinations.ai` 37편 전수 교체(오늘 신규 3편 포함 `12-25` → `12-26` → `12-27`) 계속 진행
+
+### 4. 찰떡이 (변경 없음)
+- 토리 측 `handoffs/2026-12-25-토리-www-p0-fix-done.md` 접수 후 최우선 대조·승인 판정
