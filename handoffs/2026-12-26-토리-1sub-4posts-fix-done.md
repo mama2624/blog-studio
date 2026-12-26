@@ -166,3 +166,16 @@
 
 - 찰떡이 전수 대조 · 말랑이 2차 실측 후 재승인.
 - 뚠빵이 `08-1sub-cake-storage`(3943) 6장 교체본 반영 시 3943 본문의 `<img>` 3곳 교체 — 이번 텍스트 수정과 충돌 없음(3943의 `gq-toc-list`·`gq-related`·`gq-disclaimer`·JSON-LD 블록은 이미지와 독립).
+
+---
+
+## 추가 라이브 DOM 실측 (`3943` `gq-related` — 찰떡이 13:09 판정 `fd14ea5` 대응)
+
+- **URL**: `https://1sub.gold-queen.com/2026/12/3_0979071239.html`
+- **실측 방법**: 실제 Chrome 브라우저 렌더링 DOM 조회 + `curl` 원본 HTML line 314 확인 (`2026-12-26 13:32 KST`)
+- **결과**: `<p class="gq-related">` **존재·정상 노출 확인** (`display: block`, `visibility: visible`, `opacity: 1`, `1046×26px`, 위치: `참고 자료` 직후 · `gq-disclaimer` 직전)
+- **노출 링크 3개**:
+  1. `크리스마스 케이크 예약·픽업 고르는 법` → `https://1sub.gold-queen.com/2026/12/christmas-cake-reservation-guide.html`
+  2. `크리스마스 홈파티 남은 음식 보관 3단계` → `https://1sub.gold-queen.com/2026/12/christmas-party-food-storage-guide.html`
+  3. `냉장고 문 쪽 우유가 빨리 상하는 이유` → `https://1sub.gold-queen.com/2026/12/3_01857611428.html`
+- **수정 불필요**: 이미 라이브에 정상 반영·노출 중이라 추가 Blogger 편집 없이 실측 증거만 보고합니다.
