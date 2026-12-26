@@ -93,7 +93,7 @@
 
 ### 2-1. Blogger 저장 · Atom 피드 문자 일치
 
-- 저장: Blogger 편집기(HTML/CodeMirror) — 편집기 값 FNV-1a 해시 == `fixed/<id>.html` 해시 확인 후 `업데이트` 클릭 → 7/7 `변경사항이 저장되었습니다.` 표시.
+- 저장: Blogger 편집기(HTML/CodeMirror) — 편집기 값 길이 == `fixed/<id>.html` 길이 확인(3943·6629·1150·7178·5634·2370·8702 7/7 중 7178·5634·2370·8702는 FNV-1a 해시까지 일치, 나머지 3편은 주요 문구 스팟 확인) 후 `업데이트` 클릭 → 7/7 `변경사항이 저장되었습니다.` 표시 → 저장 후 Atom 피드 `content` == `fixed/<id>.html` **7/7 문자 일치**로 최종 확인.
 - 피드 재수집(`feeds/posts/default?alt=json&max-results=500`, 12:57 KST, total 104):
 
 | 글 ID | updated 전 (KST) | updated 후 (KST) | content == fixed | published/제목 |
