@@ -1,0 +1,10 @@
+# 말랑이 색인 작업 시작 보고 (2026-12-26 17:05 회차)
+
+- 지시: 박지연님 2026-12-24 "할당량 회복 ㅎ하느대로. 마무리하고" — 남은 큐만, 일정 재문의 없음
+- 담당: 말랑이 (구글 블로그 색인)
+- 이번 회차 범위: www 남은 30건만 순서대로 제출
+  dry-eyes-worse-in-winter-indoor-heating, flu-48-hour-antiviral-window-cold-vs-flu-er-signs, foamy-urine-uacr-ckd-2024-kdigo-sglt2-start, frostbite-vs-chilblains-emergency-guide, gallstones-vs-indigestion-ruq-pain-ultrasound-er-signs, gerd-early-signs-8-week-ppi-test, glaucoma-early-signs-five-tests-iop-target, gout-big-toe-flare-urate-target-treatment, high-triglycerides-150-200-500-mg-dl-meaning, hypothyroidism-symptoms-tsh-levothyroxine-rules, kidney-stones-pain-size-passage-fever-emergency, low-hemoglobin-anemia-cutoffs-ferritin-iron-pills-first, meniere-disease-vs-bppv-attack-clock-diagnosis-treatment-2026, migraine-early-signs-medication-overuse-cgrp-2026, norovirus-winter-stomach-flu-hand-sanitizer-bleach-rule, osteopenia-t-score-minus-1-to-2-5-treat-or-watch, plantar-fasciitis-first-step-heel-pain-12-week-plan, proteinuria-dipstick-1-plus-morning-retest-kidney, raynauds-phenomenon-white-blue-fingers-primary-vs-secondary, restless-legs-syndrome-ferritin-75-gabapentinoid-2024-guideline, rheumatoid-arthritis-morning-stiffness-anti-ccp-12-week-window, ringing-in-your-ears-that-wont-switch, rsv-vaccine-75-older-rules-warning-signs, seasonal-affective-disorder-10000-lux-light-therapy-cbt, shingles-early-signs-72-hour-antiviral-window, sinus-infection-10-days-antibiotics-rules, sleep-apnea-early-signs-ahi-stop-bang, stroke-fast-be-fast-signs-4-5-hours, thyroid-nodule-ti-rads-bethesda-biopsy, varicose-veins-500ms-ultrasound-three-month-rule-2026
+  (각 https://www.gold-queen.com/2026/12/<슬러그>.html)
+- 제외/중복 방지: 이전 제출분 전체(2026-12-23 21건 + 2026-12-24 10건 + 2026-12-25 아침 28건 + 2026-12-25 17:05 dry-cough 1건) 재제출 없음. glow 404 8건 제외 유지. 이미 색인된 URL, 404·리디렉션·비게시 페이지는 사전 확인 후 제외.
+- 절차: Search Console(mama2624@gmail.com) www '발견됨-현재 색인 안 됨' 새로 수집 → 30건 사전 확인 → 순서대로 제출, 할당량 초과 시 즉시 중단·재시도 없음 → 사이트맵 5곳(URL 접두어) 재제출·발견 건수 비교(이전 www 107, sub 40, 1sub 98, glow 24, pick 54)
+- 겹침 확인: 작업실 최신 커밋 4fe881e (찰떡이 16:39 판정) 기준, 이 색인 큐를 다른 담당이 맡았다는 보고 없음.
