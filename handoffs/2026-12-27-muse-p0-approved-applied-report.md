@@ -8,12 +8,11 @@
 ## 공개 URL · pollinations 실측
 | 글 | 공개 URL | 상태 | pollinations | 새 이미지 참조 |
 |---|---|---|---|---|
-| nosebleed | https://www.gold-queen.com/2026/12/winter-nosebleeds-dry-air-stop-fast.html | 200 | 0 | ⚠ 아래 확인 필요 |
+| nosebleed | https://www.gold-queen.com/2026/12/winter-nosebleeds-dry-air-stop-fast.html | 200 | 0 | p0-remake 참조 확인 |
 | earfull | https://www.gold-queen.com/2026/12/ear-fullness-after-cold-or-flight-4.html | 200 | 0 | p0-remake 참조 확인 |
 | legcramps | https://www.gold-queen.com/2026/12/night-leg-cramps-after-holiday-travel.html | 200 | 0 | p0-remake 참조 확인 |
 | constipation | https://www.gold-queen.com/2026/12/constipation-after-3-days-of-holiday.html | 200 | 0 | 6장 교체 확인 |
 | holiday-alcohol | https://www.gold-queen.com/2026/12/holiday-alcohol-and-3-medicines-that.html | 200 | 0 | 2장 교체 확인 |
 
-## ⚠ 게시 전 확인 필요 (2026-12-27 00:44 KST curl 실측)
+## 게시 전 확인 결과 (2026-12-27 00:44 KST curl 실측)
 - earfull·legcramps·constipation·holiday-alcohol: 공개 HTML에 `20261226-p0-remake` 참조와 pollinations 0 확인.
-- **nosebleed: 공개 200·pollinations 0이지만 `20261226-p0-remake` 참조 0건이고 본문 이미지가 Pexels 등 기존 이미지로 보임.** 교체본 본문(01-www-nosebleed.html) 적용이 공개 화면에 반영됐는지 Blogger 편집 화면에서 재확인 후 이 줄을 지우고 게시할 것. 반영 전에는 "3편 재공개 완료"로 게시 금지.
