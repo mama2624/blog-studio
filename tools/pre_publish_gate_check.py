@@ -14,9 +14,10 @@ FAIL 이 1건이라도 있으면 **exit code 1**. 전부 통과하면 **exit 0**
 채널: www | blogger-ko | tistory | naver   (기본 www)
 
 6대 게이트
-  ① 이미지·해상도        <img> 0장, Blogger /s<1000/ 저해상도(히어로 크롭 w###-h### 은 WARN),
-                         alt 비어 있음·www 40자 미만·한글, AI 이미지 안내 1줄,
-                         figcaption 0개(WARN, --strict 시 FAIL)
+  ① 이미지·해상도        <img> 0장, 금지 호스트(pollinations.ai), Blogger /s<1000/ 저해상도
+                         (히어로 크롭 w###-h### 은 WARN), 외부 이미지 실측 너비 < 1000px FAIL
+                         (--skip-http 시 실측 생략), alt 비어 있음·www 40자 미만·한글,
+                         AI 이미지 안내 1줄, figcaption 0개(WARN, --strict 시 FAIL)
   ② 목차 앵커·번호 1:1   목차 컨테이너가 있는데 앵커 0개(텍스트 div 회귀), 깨진 #앵커,
                          H2 개수·번호·문구와 목차 항목 1:1
   ③ 링크·출처 HTTP 200   모든 <img>, 모든 <a href> HTTP 확인(404/410/5xx/DNS FAIL,
@@ -32,6 +33,7 @@ import concurrent.futures as cf
 import json
 import re
 import ssl
+import struct
 import sys
 import urllib.error
 import urllib.parse as up
@@ -75,6 +77,9 @@ BODY_FALLBACK_TOKENS = ["post-body", "contents_style", "tt_article_useless_p_mar
                         "se-main-container", "entry-content", "article-body", "articleBody"]
 
 SELF_HOSTS = ("gold-queen.com", "blogspot.com", "blogger.com")
+BANNED_IMAGE_HOSTS = (
+    "pollinations.ai",
+)
 NON_SOURCE_HOSTS = (
     "googleusercontent.com", "google.com", "googleapis.com", "gstatic.com", "google.co.kr",
     "facebook.com", "twitter.com", "x.com", "pinterest.com", "linkedin.com", "reddit.com",
@@ -337,17 +342,122 @@ def is_blogger_image_host(url):
             or "blogger.googleusercontent.com" in host)
 
 
-def gate_images(gate, body, text, channel, strict):
+def banned_image_host(url):
+    host = (up.urlsplit(url).hostname or "").lower()
+    for banned in BANNED_IMAGE_HOSTS:
+        if host == banned or host.endswith("." + banned):
+            return banned
+    return None
+
+
+def parse_image_dimensions(data: bytes):
+    """PNG / GIF / JPEG / WebP 바이트 헤더에서 (width, height) 추출. 실패 시 None."""
+    if len(data) < 10:
+        return None
+    # PNG
+    if data[:8] == b"\x89PNG\r\n\x1a\n" and len(data) >= 24:
+        w, h = struct.unpack(">II", data[16:24])
+        return (w, h) if w > 0 and h > 0 else None
+    # GIF
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        w, h = struct.unpack("<HH", data[6:10])
+        return (w, h) if w > 0 and h > 0 else None
+    # WebP
+    if data[:4] == b"RIFF" and len(data) >= 30 and data[8:12] == b"WEBP":
+        chunk = data[12:16]
+        if chunk == b"VP8X" and len(data) >= 30:
+            w = 1 + int.from_bytes(data[24:27], "little")
+            h = 1 + int.from_bytes(data[27:30], "little")
+            return (w, h) if w > 0 and h > 0 else None
+        if chunk == b"VP8 " and len(data) >= 30 and data[23:26] == b"\x9d\x01\x2a":
+            w, h = struct.unpack("<HH", data[26:30])
+            return (w & 0x3FFF, h & 0x3FFF)
+        if chunk == b"VP8L" and len(data) >= 25 and data[20] == 0x2F:
+            b0, b1, b2, b3 = data[21:25]
+            w = 1 + (((b1 & 0x3F) << 8) | b0)
+            h = 1 + (((b3 & 0x0F) << 10) | (b2 << 2) | ((b1 & 0xC0) >> 6))
+            return (w, h) if w > 0 and h > 0 else None
+    # JPEG
+    if data[:2] == b"\xff\xd8":
+        i = 2
+        n = len(data)
+        sof_markers = {
+            0xC0, 0xC1, 0xC2, 0xC3,
+            0xC5, 0xC6, 0xC7,
+            0xC9, 0xCA, 0xCB,
+            0xCD, 0xCE, 0xCF,
+        }
+        while i + 9 < n:
+            if data[i] != 0xFF:
+                i += 1
+                continue
+            while i < n and data[i] == 0xFF:
+                i += 1
+            if i >= n:
+                break
+            marker = data[i]
+            i += 1
+            if marker in (0xD8, 0xD9, 0x01) or 0xD0 <= marker <= 0xD7:
+                continue
+            if i + 2 > n:
+                break
+            seg_len = struct.unpack(">H", data[i:i + 2])[0]
+            if seg_len < 2 or i + seg_len > n:
+                break
+            if marker in sof_markers and i + 7 <= n:
+                h, w = struct.unpack(">HH", data[i + 3:i + 7])
+                return (w, h) if w > 0 and h > 0 else None
+            i += seg_len
+    return None
+
+
+def fetch_image_dimensions(url: str, timeout: float = 12.0):
+    """외부 이미지 헤더를 읽어 (width, height, err) 반환 (최대 512KB/2MB 읽기)."""
+    ctx = ssl.create_default_context()
+    opener = urllib.request.build_opener(urllib.request.HTTPSHandler(context=ctx))
+    req = urllib.request.Request(url, headers={
+        "User-Agent": UA_BROWSER,
+        "Accept": "image/avif,image/webp,image/png,image/jpeg,image/*;q=0.8,*/*;q=0.5",
+        "Range": "bytes=0-262143",
+    })
+    try:
+        with opener.open(req, timeout=timeout) as resp:
+            data = resp.read(262144)
+        dims = parse_image_dimensions(data)
+        if dims is not None:
+            return dims[0], dims[1], ""
+        # 일부 JPEG는 EXIF/ICC 메타데이터로 인해 SOF 마커가 256KB 뒤에 있을 수 있음 → 2MB 재시도
+        req2 = urllib.request.Request(url, headers={
+            "User-Agent": UA_BROWSER,
+            "Accept": "image/*,*/*;q=0.8",
+        })
+        with opener.open(req2, timeout=timeout) as resp2:
+            data2 = resp2.read(2 * 1024 * 1024)
+        dims2 = parse_image_dimensions(data2)
+        if dims2 is not None:
+            return dims2[0], dims2[1], ""
+        return None, None, "해상도 헤더 파싱 실패"
+    except Exception as e:
+        return None, None, f"{type(e).__name__}: {e}"
+
+
+def gate_images(gate, body, text, channel, strict, skip_http=False, timeout=12.0):
     imgs = [el for el in body.iter_elements() if el.tag == "img"]
     if not imgs:
         gate.fail("이미지 0장 — 대표 썸네일 1장 + 목차(H2)별 1장 필수")
         return
 
+    ext_to_probe = []
     for i, img in enumerate(imgs, 1):
         src = (img.get("src") or img.get("data-src") or img.get("data-lazy-src") or "").strip()
         tail = "/".join(up.urlsplit(src).path.split("/")[-2:]) if src else "(src 없음)"
         alt_raw = img.attrs.get("alt")
         alt = "" if alt_raw is None else alt_raw.strip()
+
+        # 금지 호스트(pollinations.ai 등) — skip_http 여부와 무관하게 즉시 FAIL
+        banned = banned_image_host(src) if src else None
+        if banned:
+            gate.fail(f"img[{i}] 금지 이미지 호스트({banned}) — 워터마크·부적절 이미지 재발 위험, 교체 필수 — {tail}")
 
         # alt
         if not alt:
@@ -376,6 +486,26 @@ def gate_images(gate, body, text, channel, strict):
                     gate.fail(f"img[{i}] 저해상도 /{token}/ (w{w} < 1000) — {tail}")
                 elif kind == "h" and h is not None and h < 1000:
                     gate.warn(f"img[{i}] 높이 파라미터 /{token}/ (h{h} < 1000) — {tail}")
+        elif src and not banned and src.startswith(("http://", "https://", "//")):
+            probe_url = normalize_url(src)
+            ext_to_probe.append((i, probe_url, tail))
+
+    # 외부 이미지 실제 해상도(<1000px) 실측
+    if ext_to_probe and not skip_http:
+        with cf.ThreadPoolExecutor(max_workers=6) as ex:
+            futs = {ex.submit(fetch_image_dimensions, u, timeout): (i, u, tail) for i, u, tail in ext_to_probe}
+            results = {}
+            for fut in cf.as_completed(futs):
+                i, u, tail = futs[fut]
+                results[i] = (fut.result(), tail)
+        for i in sorted(results):
+            (w, h, err), tail = results[i]
+            if err or w is None or h is None:
+                gate.warn(f"img[{i}] 외부 이미지 해상도 확인 불가({err or 'unknown'}) — {tail}")
+            elif w < 1000:
+                gate.fail(f"img[{i}] 외부 이미지 저해상도 실측 {w}×{h} (< 1000px) — {tail}")
+            else:
+                gate.info(f"img[{i}] 외부 이미지 해상도 {w}×{h} OK — {tail}")
 
     # figcaption
     figcaps = [el for el in body.iter_elements() if el.tag == "figcaption"]
@@ -869,7 +999,7 @@ def run_check(args):
     g_url = Gate("url_lang", "⑤ URL·언어·제목")
     g_vol = Gate("volume", "⑥ 분량 하한")
 
-    gate_images(g_images, body, text, channel, args.strict)
+    gate_images(g_images, body, text, channel, args.strict, args.skip_http, args.timeout)
     gate_toc(g_toc, body, doc)
     http_info = gate_links(g_links, body, channel, args.skip_http, args.timeout)
     req_info = gate_required(g_req, body, text)
