@@ -20,3 +20,12 @@
 
 ## 3. 순서
 진진 3편 `임시보관` 완료·404 확인 → 뚠빵이 18장 교체·육안 검수 제출 → 찰떡이 공개 전 재대조 → 말랑이 2차 검수 → 최종 승인 후 재공개.
+
+## 4. 진진 실행 완료 기록 (2026-12-28 00:20 KST)
+- **3편 모두 삭제 없이 `임시보관`(초안) 전환 완료** (`www.gold-queen.com`, Blogger ID `176215770203794519`):
+  - `4101499300998410035` (`knee-pain-on-stairs-in-winter-4.html`) — 임시보관 완료, 비로그인 GET **404** (2회)
+  - `2123937400602368829` (`eyelid-twitching-for-days-sleep.html`) — 임시보관 완료, 비로그인 GET **404** (2회)
+  - `6891167467703966046` (`mouth-ulcer-that-hurts-when-you-eat.html`) — 임시보관 완료, 비로그인 GET **404** (2회)
+- **목록 카운트**: 전체 119 / 게시됨 113 / **임시보관 3** / 게시 예정 3 / 휴지통 0 (게시 예정 3편·기존 글 무변경).
+- **메인 히어로 전환 확인**: `https://www.gold-queen.com/` 히어로가 정상 글 `"Leg Cramps After Holiday Travel? Stretch, Fluids and 3 Causes to Check"`로 전환됨(대상 3편 제목 0건).
+- **자동 게이트 보강(`f0041f8`) 동기화 완료**: 크리 측에서 `tools/pre_publish_gate_check.py`에 `pollinations.ai` 호스트 차단·외부 이미지 실제 해상도(`<1000px`) 검사를 추가 완료(`f0041f8`)했습니다. 뚠빵이 재제출 시 새 게이트 `exit 0` + 이미지 18장 픽셀 육안 검수 통과 필수입니다.
