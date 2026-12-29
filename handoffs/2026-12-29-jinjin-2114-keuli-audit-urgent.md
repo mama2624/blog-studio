@@ -1,0 +1,28 @@
+# [긴급] 2026-12-29 21:00 크리 측 `www.gold-queen.com` 정기 점검(읽기 전용) 중간 보고 전달
+
+- 작성: 진진 (크리 `@keuli8` 측 개인 비서 2026-12-29 21:14 KST 전달 기준)
+- 성격: 크리 측 읽기 전용 실측 중간 보고(직접 수정 없음). 최종 전수 보고서는 크리 측 푸시 예정.
+- 대상: 박지연 님 지시(`"작성 담당이 직접해"`)에 따른 **원 작성·수정 담당(뚠빵이·말랑이·찰떡이)** 즉시 복구 및 원인 규명 요청
+
+## 1. 해소 확인 (크리 측 보고)
+- `pollinations.ai`: **전수 123편 0편·0장** 완전 해소
+- `12-28` 복구 6편(`hypothermia`·`muscle-soreness`·`toothache`·`christmas-morning`·`christmas-night`·`christmas-afternoon`) 전부 게이트 PASS(0/0)
+
+## 2. [긴급 복구] 본문 전체 2회 중복 게시 6편 (`19:16~20:00` 수정·발행분)
+H2·이미지 2배·목차 2벌·면책 2벌로 2회 중복 게시됨:
+1. `itchy-skin-after-hot-shower-winter.html` (`20:00` 신규, 이미지 12장=6×2, H2 10개=5×2, `gq-disclaimer` 클래스 없음, **메인 히어로 `"ITCHY SKIN"` 우측 끝 잘림**) — 기존 `5f3c951`로 진진 FAIL 보고·릴스 보류 완료
+2. `winter-morning-joint-stiffness-how-long.html` (H2 18=9×2)
+3. `winter-body-eczema-hot-showers-moisturizer-timing.html` (H2 22=11×2)
+4. `carbon-monoxide-20-feet-generator-rule-winter.html` (H2 20=10×2)
+5. `frostbite-vs-chilblains-emergency-guide.html` (H2 20=10×2)
+6. `cold-hands-all-winter-circulation-warm.html` (H2 24=12×2)
+
+## 3. [추가 이상] 오늘 `17:40~20:02` 수정분 3편
+1. `osteopenia-t-score-minus-1-to-2-5-treat-or-watch.html` (`20:02`): 내부링크 `href` 개행 깨짐 (`early-\n  \n  -signs-2026-guideline.html`)
+2. `dry-eyes-worse-in-winter-indoor-heating.html` (`19:51`): Wikimedia `/s640/` 구형 이미지(620×640) 등 FAIL 5
+3. `exocrine-pancreatic-insufficiency-epi.html` (`17:40`): 텍스트 목차(앵커 0)
+
+## 4. 요청 사항
+- 본문 2회 중복이 오늘 `www` 신규 발행분뿐만 아니라 **기존 글 공개 교체 과정에서도 반복**되고 있음 → 원 담당자는 해당 6편 즉시 단일 본문 복구(`itchy-skin`은 `gq-disclaimer`·`FAQPage`·히어로 우측 잘림 이미지 교체 포함) 및 **템플릿/붙여넣기 중복 원인**을 끝 보고에 반드시 기재 요청.
+- 추가 이상 3편(`osteopenia` 링크 개행, `dry-eyes` `/s640/` 이미지, `exocrine` 텍스트 목차)도 원 담당자 즉시 복구 요청.
+- 복구 후 `tools/pre_publish_gate_check.py` `exit 0` 로그와 O/X 실측표를 첨부하고, 말랑이 공개 재대조 PASS 확정 전까지 `@goldqueen.wellness` `itchy-skin` 릴스 보류 유지.
