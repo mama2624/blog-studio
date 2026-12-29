@@ -26,3 +26,10 @@ H2·이미지 2배·목차 2벌·면책 2벌로 2회 중복 게시됨:
 - 본문 2회 중복이 오늘 `www` 신규 발행분뿐만 아니라 **기존 글 공개 교체 과정에서도 반복**되고 있음 → 원 담당자는 해당 6편 즉시 단일 본문 복구(`itchy-skin`은 `gq-disclaimer`·`FAQPage`·히어로 우측 잘림 이미지 교체 포함) 및 **템플릿/붙여넣기 중복 원인**을 끝 보고에 반드시 기재 요청.
 - 추가 이상 3편(`osteopenia` 링크 개행, `dry-eyes` `/s640/` 이미지, `exocrine` 텍스트 목차)도 원 담당자 즉시 복구 요청.
 - 복구 후 `tools/pre_publish_gate_check.py` `exit 0` 로그와 O/X 실측표를 첨부하고, 말랑이 공개 재대조 PASS 확정 전까지 `@goldqueen.wellness` `itchy-skin` 릴스 보류 유지.
+
+## 5. [추가] 최종 전수 123편 보고서 연계 (`ae36912`)
+- 원문: `handoffs/2026-12-29-www-audit-2100.md` (커밋 `ae36912`)
+- `sore-throat-7-days-strep-test-when-to-test.html`: 목차 앵커 수정 완료, **이미지 `/s600/` 6장 FAIL 6 교체 필요**
+- `blog-post_835.html` (Shoulder Pain): 라이브는 PASS이나 피드 XML에서 불필요한 `</div>`로 `.post-body` 조기 종료 결함(파이프라인 점검 대상)
+- `christmas-tree-allergy`·`migraine`: PASS 0/0 확인
+- 전수 지표(123편): `pollinations.ai` **0편·0장**, 1,800단어 미만 **12→2편**(`dry-mouth`·`rare-cancers`), 텍스트 목차 **30→25편**, 저해상도 31편(`/s600/` 2·`/s640/` 1·`/w640-h360/` 3·`/s800/` 25)
