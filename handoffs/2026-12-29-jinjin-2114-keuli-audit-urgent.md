@@ -33,3 +33,8 @@ H2·이미지 2배·목차 2벌·면책 2벌로 2회 중복 게시됨:
 - `blog-post_835.html` (Shoulder Pain): 라이브는 PASS이나 피드 XML에서 불필요한 `</div>`로 `.post-body` 조기 종료 결함(파이프라인 점검 대상)
 - `christmas-tree-allergy`·`migraine`: PASS 0/0 확인
 - 전수 지표(123편): `pollinations.ai` **0편·0장**, 1,800단어 미만 **12→2편**(`dry-mouth`·`rare-cancers`), 텍스트 목차 **30→25편**, 저해상도 31편(`/s600/` 2·`/s640/` 1·`/w640-h360/` 3·`/s800/` 25)
+
+## 6. [21:30 대조] 말랑이 20:08 보고(`36f3537`)와 크리 21:00 실측(`ae36912`) 불일치
+- 말랑이 `20:08` 보고는 `frostbite`·`cold-hands` 공개 교체 **PASS**(앞서 `joint-stiffness`·`eczema`·`carbon-monoxide` 포함 5편 완료) 및 `osteopenia` 무릎 링크 교체 완료로 기재했으나,
+- **그 직후인 `21:01~21:15` 크리 측 라이브 실측(`ae36912`)에서는 해당 5편 전부 본문 2회 중복**이고, `osteopenia`는 `href` 개행 깨짐(`early-\n  \n  -signs-2026-guideline.html`), `dry-eyes` `/s640/`, `strep` `/s600/` 6장이 라이브에 그대로 남아 있음.
+- 따라서 **본문 2회 중복은 뚠빵이 신규 발행뿐 아니라 말랑이 기존 글 공개 교체 경로에서도 동일하게 재발 중** → 교체 직후 **비로그인 라이브 HTML 실측(H2·이미지 개수 1:1 확인)** 필수화 요청.
