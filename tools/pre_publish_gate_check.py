@@ -20,7 +20,8 @@ FAIL 이 1건이라도 있으면 **exit code 1**. 전부 통과하면 **exit 0**
                          AI 이미지 안내 1줄, figcaption 0개(WARN, --strict 시 FAIL)
   ② 목차 앵커·번호 1:1   목차 컨테이너가 있는데 앵커 0개(텍스트 div 회귀), 깨진 #앵커,
                          H2 개수·번호·문구와 목차 항목 1:1
-  ③ 링크·출처 HTTP 200   모든 <img>, 모든 <a href> HTTP 확인(404/410/5xx/DNS FAIL,
+  ③ 링크·출처 HTTP 200   모든 <img>, 모든 <a href>를 브라우저 UA GET으로 확인
+                         (리다이렉트 추적 후 최종 상태 기준; 404/410/5xx/DNS FAIL,
                          403/429/999 WARN=봇차단), www 외부 공식 출처 1개 미만 FAIL
   ④ 필수 요소            FAQ(Q./A.), 면책 박스(gq-disclaimer/disclaimer/면책), AI 안내
   ⑤ URL·언어·제목        기본 슬러그(blog-post.html 등), www 본문·제목 한글 노출
@@ -692,6 +693,10 @@ def is_source_link(url):
     return True
 
 
+GET_PREFIX_BYTES = 2048  # GET 본문은 앞부분만 읽고 close — 대용량 응답 안전 처리
+BLOCK_STATUSES = (401, 403, 429, 999)
+
+
 def _http_once(url, method, timeout, ua=None):
     ctx = ssl.create_default_context()
     req = urllib.request.Request(url, method=method, headers=_headers(ua or UA))
@@ -702,7 +707,7 @@ def _http_once(url, method, timeout, ua=None):
             final = resp.geturl()
             if method == "GET":
                 try:
-                    resp.read(2048)
+                    resp.read(GET_PREFIX_BYTES)  # 앞부분만 읽고 with 종료 시 연결 close
                 except Exception:
                     pass
             return int(status), "", final
@@ -717,27 +722,40 @@ def _http_once(url, method, timeout, ua=None):
         return 0, f"{type(e).__name__}: {reason}", url
 
 
+def _is_ok(status, err):
+    return err == "" and 200 <= status < 300
+
+
+def _prefer_result(primary, secondary):
+    """브라우저 UA 1차 결과와 감사 UA 교차 결과 중 더 정확한 판정을 고른다.
+    - HTTP 응답(오류 없음) > 네트워크 오류
+    - 일반 4xx/5xx > 봇차단 추정(401/403/429/999)
+    """
+    st, err, final = primary
+    st2, err2, final2 = secondary
+    if err and not err2:
+        return secondary
+    if err2:
+        return primary
+    if st in BLOCK_STATUSES and st2 not in BLOCK_STATUSES:
+        return secondary
+    return primary
+
+
 def check_url_status(url, timeout=12.0):
-    """HEAD → (2xx 아니면) GET. 401/403/429/999 는 브라우저 UA로 재확인.
+    """브라우저 UA GET 기준 — 리다이렉트를 추적한 뒤 도착 응답의 최종 상태로 판정.
+    Blogger(GSE) 등은 없는 글 URL에도 HEAD에 200(content-length 0)을 주고 GET에 404를
+    주므로 HEAD는 쓰지 않는다 (HEAD 200 / GET 404 오탐 방지).
+    브라우저 UA가 403/429 등으로 막히면 감사 UA GET으로 교차 확인한다.
     (CDC 등은 브라우저 UA를 403으로 막고 일반 UA에는 정상 200/404를 준다)
     반환: (status, err, final_url)"""
-    st, err, final = _http_once(url, "HEAD", timeout)
-    if err == "" and 200 <= st < 300:
-        return st, err, final
-    st2, err2, final2 = _http_once(url, "GET", timeout)
-    if err2 == "" and 200 <= st2 < 300:
-        return st2, err2, final2
-    best = (st2, err2, final2) if not err2 else (st, err, final)
-    if err2 == "" and err == "":
-        best = (st2, err2, final2)
-    status, err, final = best
-    if err == "" and status in (401, 403, 429, 999):
-        st3, err3, final3 = _http_once(url, "GET", timeout, ua=UA_BROWSER)
-        if err3 == "" and st3 != status:
-            return st3, err3, final3
-        if err3 == "" and 200 <= st3 < 300:
-            return st3, err3, final3
-    return status, err, final
+    primary = _http_once(url, "GET", timeout, ua=UA_BROWSER)
+    if _is_ok(primary[0], primary[1]):
+        return primary
+    secondary = _http_once(url, "GET", timeout)
+    if _is_ok(secondary[0], secondary[1]):
+        return secondary
+    return _prefer_result(primary, secondary)
 
 
 def classify_status(status, err):
@@ -777,7 +795,8 @@ def gate_links(gate, body, channel, skip_http, timeout, workers=4):
     if skip_http:
         gate.info("HTTP 점검 생략(--skip-http) — 링크·이미지 상태 미확인")
         return {"skipped": True, "img_total": len(img_urls), "link_total": len(link_urls),
-                "img_bad": [], "link_bad": [], "link_warn": [], "source_links": source_links}
+                "img_bad": [], "link_bad": [], "link_warn": [], "redirects": [],
+                "source_links": source_links}
 
     all_urls = img_urls + [u for u in link_urls if u not in img_urls]
     results = {}
@@ -790,11 +809,11 @@ def gate_links(gate, body, channel, skip_http, timeout, workers=4):
             except Exception as e:  # pragma: no cover
                 results[u] = (0, f"{type(e).__name__}: {e}", u)
 
-    img_bad, link_bad, link_warn = [], [], []
+    img_bad, link_bad, link_warn, redirects = [], [], [], []
     for u in img_urls:
         st, err, final = results.get(u, (0, "no result", u))
         if not (err == "" and 200 <= st < 300):
-            img_bad.append({"url": u, "status": st, "error": err})
+            img_bad.append({"url": u, "status": st, "error": err, "final": final})
 
     for u in link_urls:
         st, err, final = results.get(u, (0, "no result", u))
@@ -803,15 +822,29 @@ def gate_links(gate, body, channel, skip_http, timeout, workers=4):
             link_bad.append({"url": u, "status": st, "error": err, "final": final})
         elif verdict == "WARN":
             link_warn.append({"url": u, "status": st, "error": err, "final": final})
+        elif final and final != u:
+            redirects.append({"url": u, "final": final, "status": st})
 
     for b in img_bad:
         detail = f"HTTP {b['status']}" if not b["error"] else b["error"]
+        if b.get("final") and b["final"] != b["url"]:
+            detail += f" · 리다이렉트 최종: {b['final']}"
         gate.fail(f"이미지 비정상({detail}) — {b['url']}")
     for b in link_bad:
         detail = f"HTTP {b['status']}" if not b["error"] else b["error"]
+        if b.get("final") and b["final"] != b["url"]:
+            detail += f" · 리다이렉트 최종: {b['final']}"
         gate.fail(f"링크 오류({detail}) — {b['url']}")
     for w in link_warn:
-        gate.warn(f"링크 봇차단 의심(HTTP {w['status']}) 별도 확인 필요 — {w['url']}")
+        detail = f"HTTP {w['status']}" if not w["error"] else w["error"]
+        if w.get("final") and w["final"] != w["url"]:
+            detail += f" · 리다이렉트 최종: {w['final']}"
+        gate.warn(f"링크 봇차단 의심({detail}) 별도 확인 필요 — {w['url']}")
+    if redirects:
+        sample = " / ".join(f"{r['url'][:90]} → {r['final'][:90]} (최종 HTTP {r['status']})"
+                            for r in redirects[:3])
+        gate.info(f"리다이렉트 후 최종 2xx 확인 {len(redirects)}건 — {sample}"
+                  + (" ..." if len(redirects) > 3 else ""))
 
     ok_imgs = len(img_urls) - len(img_bad)
     ok_links = len(link_urls) - len(link_bad) - len(link_warn)
@@ -819,7 +852,7 @@ def gate_links(gate, body, channel, skip_http, timeout, workers=4):
               f" · 링크 FAIL {len(link_bad)} · WARN {len(link_warn)}")
     return {"skipped": False, "img_total": len(img_urls), "link_total": len(link_urls),
             "img_bad": img_bad, "link_bad": link_bad, "link_warn": link_warn,
-            "source_links": source_links}
+            "redirects": redirects, "source_links": source_links}
 
 
 # ---------------------------------------------------------------------------
@@ -1035,7 +1068,8 @@ def run_check(args):
             "gates": [g.to_dict() for g in gates],
             "metrics": metrics,
             "http": {k: http_info[k] for k in ("skipped", "img_total", "link_total",
-                                                "img_bad", "link_bad", "link_warn", "source_links")},
+                                                "img_bad", "link_bad", "link_warn", "redirects",
+                                                "source_links")},
         }
         print(json.dumps(out, ensure_ascii=False, indent=2))
         return exit_code
