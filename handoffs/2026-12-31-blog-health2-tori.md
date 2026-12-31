@@ -1,7 +1,7 @@
 # ✍️ 긍정뿜뿜(blog.gold-queen.com) 2026-12-31 2편 사전 제작 보고 (토리 @toli56)
 
 지시: `handoffs/✍️-긍정뿜뿜-2026-12-31-2편-사전-제작/plan.md` (토리님 확정: `in` 1 + `gq` 2 + `긍정뿜뿜` 2 = 하루 5편)
-상태: **2편 원고·이미지·Drive 공개 URL·`gate-check.py` 12항목 2/2 PASS·가이드·ZIP·백업 메일(SENT)·HTTP/모바일 검증 완료 / 티스토리 임시저장만 대기(브라우저 미접속) / 공개 발행·예약 없음**
+상태: **2편 원고·이미지·Drive 공개 URL·`gate-check.py` 12항목 2/2 PASS·가이드·ZIP·백업 메일(SENT)·HTTP/모바일 검증 완료 / 티스토리 blog 임시저장 2편 완료(0→2개, 2026-12-31 10:32·10:36 KST) / 공개 발행·예약 없음**
 검수 게이트: `fa2597f` 「토리 티스토리 검수 예외」 적용 — 자체 검수 후 보고.
 
 ---
@@ -10,7 +10,7 @@
 
 - **`gate-check.py` 12항목: 2편 모두 PASS(exit 0)** (`--today 2026-12-31`, `work/blog-health-2-2026-12-31/gate_check.txt`).
 - **백업 메일 발송 완료(SENT 확인)**: messageId `1a2c9b16bef6cc7c`, threadId `1a2c9b12c801d78d` → `mama2624@nate.com`, 첨부 `blog-health-2-copy-guide.html`(90,240B)·`blog-health-2-images-2026-12-31.zip`(5,137,662B). 본문에 "티스토리 blog 임시저장은 대기 중" 명시.
-- **티스토리 임시저장은 대기**: 다른 작업이 티스토리 세션을 쓰고 있어 브라우저를 열지 않음. 1줄 HTML txt 2개를 Drive `tmp-1231-blog2-transfer`(`1WaSweO1dey--E6L-bxRuSsiHEdF8OP8R`)에 공개 업로드해 두었음 — post1 `1cNp_JIj2L2w-lMFmkPqgQ8ISeuNiOO_I`, post2 `1FKVaAow3-W73-u658o2p79oMe1awEjmm`.
+- **티스토리 blog 임시저장 2편 완료(2026-12-31 10:32~10:36 KST)**: `blog-gold-queen.tistory.com/manage/newpost`에서 카카오 로그인 세션(저장된 프로필)으로 접속 → 카테고리(`생활정보`/`건강`) → 제목·태그 5개 입력 → HTML 모드에서 Drive 임시 txt를 Ctrl+A·Ctrl+C → CodeMirror Ctrl+V → 앞 4줄·끝 `파일명 표시 중입니다.` 1줄 제거 → CodeMirror 값이 로컬 `post_tistory_1line.html`과 길이·JS 해시 완전 일치(post1 11,616자/1715624626, post2 14,284자/180557782) → `기본모드`에서 사진 7장·표·FAQ·면책 렌더 확인 후 `임시저장` 클릭(공개 발행·예약·완료 버튼 누르지 않음). 임시저장 개수 **0→2개**(post1 10:32 → post2 10:36, 저장 목록 최상단 `방금` 아세트아미노펜·`4분전` 2027년 국가건강검진). 임시저장 목록 스크린샷 `work/blog-health-2-2026-12-31/screenshots/tistory-blog-draft-list-2026-12-31.png`(1920×945). 새 글 작성 시 Tistory "이어서 작성하시겠습니까?"(직전 자동복구분) 대화상자는 모두 취소. 옮김용 Drive `tmp-1231-blog2-transfer`(`1WaSweO1dey--E6L-bxRuSsiHEdF8OP8R`)와 안의 txt(`1cNp_JIj2L2w-lMFmkPqgQ8ISeuNiOO_I`·`1FKVaAow3-W73-u658o2p79oMe1awEjmm`)는 휴지통 처리(trashed:true 확인), 이미지 폴더 `1uvCGI5kINj1C4L_hNziOiRzpB6VClw9c`는 그대로. `browser_close`로 세션 종료.
 - 자체 검수 중 수정: ① 첫 초안 3,131·2,759자 → 2,495·2,496자로 압축 ② post1 "2027년 1월 1일부터"가 미래 날짜(`2027-01-01`)로 읽혀 gate ⑫ FAIL → "2027년 1월부터"로 수정 ③ gate ②에서 sub 링크가 순간 429(Blogger rate limit) → 재검사 200 확인 후 PASS.
 
 ---
@@ -77,6 +77,7 @@
 | ⑩ 인포크·쿠팡 링크 | 제휴·상품 링크 없음 / 허브 배너 `link.gold-queen.com` | 동일(허브 배너만) |
 | ⑪ 이미지 생존 HTTP 200 | 이미지 7장 전부 200 | 이미지 7장 전부 200 |
 
-## 4. 남은 일
-- **티스토리 blog 임시저장 2편** — `blog-gold-queen.tistory.com/manage` 새 글 → 카테고리(`생활정보`/`건강`) → 태그 5개 → HTML 모드 → `post_tistory_1line.html`(또는 Drive transfer txt) Ctrl+A → Ctrl+V → 기본모드 확인 → `임시저장`. 공개 발행·예약은 하지 않음.
-- 산출물: `work/blog-health-2-2026-12-31/` (post1·post2, `blog-health-2-copy-guide.html`, `blog-health-2-images-2026-12-31.zip`, `gate_check.txt`, `http_check.txt`, `drive-map.tsv`, `screenshots/`, `mail/`, `QA.md`)
+## 4. 임시저장 완료 확인
+- ✅ **티스토리 blog 임시저장 2편 완료** — 임시저장 개수 **0→2개**(2026-12-31 10:32 post1 · 10:36 post2 KST), 카테고리 `생활정보`(post1)·`건강`(post2), 제목·태그 5개는 `content.py` 값 그대로. 스크린샷 `work/blog-health-2-2026-12-31/screenshots/tistory-blog-draft-list-2026-12-31.png`.
+- 공개 발행·예약 없음 — 발행·예약은 사용자가 DKAPTCHA 통과 후 직접. 옮김용 Drive 임시 폴더·txt 2개는 휴지통 처리 완료(이미지 폴더는 유지).
+- 산출물: `work/blog-health-2-2026-12-31/` (post1·post2, `blog-health-2-copy-guide.html`, `blog-health-2-images-2026-12-31.zip`, `gate_check.txt`, `http_check.txt`, `drive-map.tsv`, `screenshots/`(tistory-blog-draft-list-2026-12-31.png 포함), `mail/`, `QA.md`)
