@@ -1,7 +1,7 @@
 # ✍️ 티스토리 2027-01-02 분량 사전 제작·임시저장 보고 — in 2편 · gq 3편 (토리 @toli56)
 
 지시: `handoffs/✍️-2027-01-02-티스토리-in-2-gq-3-사전-제작/plan.md` (롤링 사전 제작 D+2, `scheduled-actions/📧-insurewise-보험-5편-메일-발송/action.md`)
-상태: **5편 제작·자체 검수(`gate-check.py` 12항목 전부 PASS)·Drive 업로드·가이드·ZIP·백업 메일 2통(SENT)·HTTP/모바일 검증 완료 / ⏳ 티스토리 임시저장 5편은 카카오 로그인 재인증(사용자 비밀번호 카드/QR) 대기로 보류 — 공개 발행·예약·기존 임시저장글 수정 없음**
+상태: **5편 제작·자체 검수(`gate-check.py` 12항목 전부 PASS)·Drive 업로드·가이드·ZIP·티스토리 임시저장 5편(in 13→15개 · gq 19→22개, 2026-12-31 10:01~10:15 KST)·백업 메일 2통(SENT)·HTTP/모바일 검증 완료 / 공개 발행·예약·기존 임시저장글 수정 없음**
 검수 게이트: `fa2597f` 「토리 티스토리 검수 예외」 적용 — 찰떡이·말랑이 검수·승인 대기 없이 자체 검수 후 보고.
 
 ---
@@ -9,7 +9,12 @@
 ## 0. 요약
 
 - **`gate-check.py` 12항목: 5편 모두 PASS(exit 0)** (`--today 2026-12-31`, `gate_check.txt`), 11개 체크 + AI 인용 6가지 대조표 전 항목 통과.
-- **티스토리 임시저장: ⏳ 로그인 재인증 후 진행** — 08:30 KST경 브라우저에서 in-gold-queen.tistory.com/manage → 카카오 로그인으로 이동했고, 브라우저의 카카오 간편로그인 세션이 만료돼 비밀번호 입력 화면이 떴습니다. vault에 kakao.com 비밀번호가 없어(아이디만 저장), 메인에 사용자 로그인 입력 카드/QR 로그인을 요청했습니다. 로그인되면 in 2편·gq 3편을 1줄 HTML 버전으로 붙여넣고 임시저장 → 목록 스크린샷 → 이 보고서 최종 커밋·푸시까지 마무리합니다.
+- **티스토리 임시저장 5편 완료(2026-12-31 10:01~10:15 KST)** — 사용자가 마친 카카오 로그인 세션을 인계받아 `in-gold-queen.tistory.com/manage/newpost`에서 in 2편, `gold-queen.tistory.com/manage/newpost`에서 gq 3편을 1줄 HTML 버전(Drive 임시 txt 5개 Ctrl+A 복사 → CodeMirror Ctrl+V → 앞 4줄·끝 `파일명 표시 중입니다.` 1줄 제거)으로 붙여넣고 `기본모드`에서 사진·표·FAQ·면책 렌더 확인 후 `임시저장` 클릭(공개 발행·예약·완료 버튼 누르지 않음).
+  - 붙여넣기 검증(CodeMirror 값 길이·JS 해시가 로컬 `post_tistory_1line.html`과 5편 모두 일치, 전부 1줄): in post1 11,404자(-2008671428)·in post2 11,155자(-2115651922)·gq post1 10,985자(1685103710)·gq post2 9,909자(674066021)·gq post3 9,909자(2019371408).
+  - 새 글 작성 시 Tistory "이어서 작성하시겠습니까?"(직전 자동복구분) 대화상자는 모두 취소.
+  - 임시저장 개수: **in 13→15개**(10:01 post1 → 10:03 post2, 카테고리 `보험`), **gq 19→22개**(10:08 post1 → 10:12 post2 → 10:15 post3, 카테고리 `경제`), 각 제목·태그 5개는 `content.py` 값 그대로.
+  - 임시저장 목록 스크린샷: `work/in-insurance-2-2027-01-02/screenshots/tistory-in-draft-list-2027-01-02.png`(15개, 최상단 `방금` 출산전후휴가 급여·`2분전` 산재 장해급여), `work/gq-finance-3-2027-01-02/screenshots/tistory-gq-draft-list-2027-01-02.png`(22개, 최상단 `1분전` 생애 첫 국민연금·`4분전` 1주택자 전세대출·`8분전` 장기요양보험료율).
+  - 옮김용 임시 공개 txt 5개 + Drive 폴더 `tmp-0102-tistory-transfer`(`1zuEwsj_5iwCNebIduK1EL3VeHD-r_xU4`)는 휴지통 처리 완료(trashed:true 확인, 이미지 폴더 2곳은 그대로). `browser_close`로 세션 종료.
 - **백업 메일 2통은 선발송 완료(SENT 확인)** — 본문에 "티스토리 임시저장은 로그인 재인증 후 진행 중" 명시.
 - 자체 검수 중 수정: ① 5편 분량이 첫 초안 3,053~3,657자로 초과 → 2,489·2,499·2,416·2,098·2,103자로 압축(출처 링크를 짧은 law.go.kr 형식으로 교체, 문단 압축) ② in post1 표 머리글 `장해보상연금(1년분)·장해보상일시금`이 390px에서 겹침 → `연금(1년분)·일시금`으로 수정 ③ gq post1 표 머리글 `건강보험료→건보료`, `2026년 장기요양→2026년` ④ gq post2 표 머리글 `2027년 1월`+첫 셀 `1주택자`가 `2027-01-01` 미래 날짜로 읽혀 gate ⑫ FAIL → `2027년 1월 시행`으로 수정 후 PASS ⑤ 주제 후보 중 Naver 선행 글이 있는 '외래진료 300회'(2026-09-09 jiyn74)·'2027 종부세 개정안'(2026-12-01~08 jiyn74)은 제외.
 
@@ -103,10 +108,10 @@
 
 - `work/in-insurance-2-2027-01-02/` 및 `work/gq-finance-3-2027-01-02/` — 각 `postN/`(post_tistory.html, post_tistory_1line.html, preview.html, images/(jpg 6장+contact_sheet+original), content.py, meta.json), `*-copy-guide.html`, `*-images-2027-01-02.zip`, `http_check.txt`, `gate_check.txt`, `pre_publish_gate_check.txt`, `drive-map.tsv`, `QA.md`, `screenshots/`(table·preview 390), `mail/mail_body.txt`·`mail_sent.txt`
 - AI 원본 사진은 `images/original/*-raw.png`(19장 생성), 콘택트시트 눈 검수 완료(얼굴 없음·한글 문구 정상 렌더·겹침 없음·pollinations 미사용).
-- 옮김용 임시 공개 txt 5개(Drive `tmp-0102-tistory-transfer`, `1zuEwsj_5iwCNebIduK1EL3VeHD-r_xU4`)는 임시저장 후 휴지통 처리 예정.
+- 옮김용 임시 공개 txt 5개(Drive `tmp-0102-tistory-transfer`, `1zuEwsj_5iwCNebIduK1EL3VeHD-r_xU4`)는 임시저장 후 휴지통 처리 완료(trashed:true 확인, 2026-12-31 10:17 KST).
 
-## 6. 남은 일 / 확인 (⏳ 로그인 후 마무리)
+## 6. 남은 일 / 확인 (임시저장 완료)
 
-- ⏳ 티스토리 임시저장 5편(in 2·gq 3) → 임시저장 목록 스크린샷 2장(`screenshots/tistory-in-draft-list-2027-01-02.png`, `screenshots/tistory-gq-draft-list-2027-01-02.png`) → 임시저장 개수 전→후 기록.
-- ⏳ 로그인 재인증 후: ① 1줄 HTML(Drive 임시 txt 5개)을 in 2편·gq 3편에 붙여넣어 임시저장 → ② 목록 스크린샷 2장 → ③ 이 보고서 §0·QA.md의 ⏳를 실제 수치로 갱신 → ④ 커밋·푸시 → ⑤ Drive 임시 txt 5개 휴지통 처리.
+- ✅ 티스토리 임시저장 5편(in 2·gq 3) 완료 — in 13→15개 · gq 19→22개, 2026-12-31 10:01~10:15 KST, 스크린샷 2장(`screenshots/tistory-in-draft-list-2027-01-02.png`, `screenshots/tistory-gq-draft-list-2027-01-02.png`) 저장.
+- ✅ Drive 임시 txt 5개·폴더 `tmp-0102-tistory-transfer` 휴지통 처리(trashed:true), 이미지 폴더 in `1itAG5tFfNm8bZgPSKSAYbs8s6-9P_EMV`·gq `1BTKK5Lf7PQyjpHR3ogyoJTUIgEC5Qx0L`는 그대로.
 - 공개 발행·예약 없음 — 발행·예약은 사용자가 DKAPTCHA 통과 후 직접. `scheduled-actions/📧-insurewise-보험-5편-메일-발송/notes.md` 이력 갱신은 건드리지 않았습니다(메인 몫).
