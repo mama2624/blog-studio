@@ -1,7 +1,7 @@
 # ✍️ 티스토리 2027-01-03 분량 사전 제작 보고 — in 1편 · gq 2편 · blog(긍정뿜뿜) 2편 (토리 @toli56)
 
 지시: `handoffs/✍️-2027-01-03-티스토리-in-1-gq-2-긍정뿜뿜-2-사전-제/plan.md` (새 배분 `in 1 + gq 2 + 긍정뿜뿜 2 = 하루 5편` 첫 적용, 롤링 D+2, `scheduled-actions/📧-insurewise-보험-5편-메일-발송/action.md`)
-상태: **5편 원고·이미지·Drive 공개 URL·`gate-check.py` 12항목 5/5 PASS·HTTP 200·390px 검증·옮김용 Drive 임시 txt 5개·백업 메일 3통(SENT)·QA 작성 완료 / 이번 작업은 브라우저 미사용으로 티스토리 임시저장은 후속 작업에서 이어서 진행(공개 발행·예약·기존 공개글 수정 없음)**
+상태: **5편 원고·이미지·Drive 공개 URL·`gate-check.py` 12항목 5/5 PASS·HTTP 200·390px 검증·옮김용 Drive 임시 txt 5개·백업 메일 3통(SENT)·QA 작성 완료 / 후속 작업 `handoffs/💾-2027-01-03-티스토리-5편-임시저장-마무리`에서 티스토리 5편 임시저장 완료(`in` 13→14·`gq` 21→23·`blog` 0→2, 2027-01-01 11:16~11:29 KST, 공개 발행·예약·기존 공개글 수정 없음)**
 검수 게이트: `fa2597f` 「토리 티스토리 검수 예외」 적용 — 찰떡이·말랑이 승인 대기 없이 자체 12항목 검수 후 보고.
 
 ---
@@ -11,7 +11,8 @@
 - **`gate-check.py` 12항목: 5편 모두 PASS(exit 0)** (`--today 2027-01-01`, 각 폴더 `gate_check.txt`), 11개 체크 + AI 인용 6가지 대조표 전 항목 통과.
 - **새 배분(in 1 + gq 2 + 긍정뿜뿜 2)** 그대로 제작. 산출 폴더: `work/in-insurance-1-2027-01-03/`, `work/gq-finance-2-2027-01-03/`, `work/blog-health-2-2027-01-03/`.
 - **백업 메일 3통 선발송 완료(SENT 확인)** — 채널별 1통씩, 본문에 "티스토리 임시저장은 후속 작업에서 진행 예정(임시저장 전용, 공개 발행·예약 없음)" 명시.
-- **옮김용 임시 txt 5개**: Drive `tmp-0103-tistory-transfer`(`1CY59p5Dw3HcfmqZcErd6k3sXvrFkmFrB`)에 1줄 HTML을 txt로 업로드·공개(후속 임시저장 작업에서 붙여넣기용, 휴지통 처리하지 않음).
+- **옮김용 임시 txt 5개**: Drive `tmp-0103-tistory-transfer`(`1CY59p5Dw3HcfmqZcErd6k3sXvrFkmFrB`)에 1줄 HTML을 txt로 업로드·공개(후속 임시저장 작업에서 붙여넣기용) → 2027-01-01 11:3x KST 5편 임시저장 완료 후 txt 5개·폴더 휴지통 처리(trashed:true, 이미지 폴더 3개는 유지).
+- **티스토리 임시저장 완료(후속 작업 `handoffs/💾-2027-01-03-티스토리-5편-임시저장-마무리`, 2027-01-01 11:16~11:29 KST)**: `in` 13→14개(11:16) · `gq` 21→23개(11:20·11:22) · `blog` 0→2개(11:26·11:29). 공개 발행·예약·완료 버튼 누르지 않음, 기존 임시저장글 수정 없음. 스크린샷 3장 `screenshots/tistory-{in,gq,blog}-draft-list-2027-01-03.png`, 코드 값 길이·JS 해시 5편 모두 로컬 `post_tistory_1line.html`과 일치.
 - 자체 검수 중 수정: ① in post1 첫 초안 3,898자 → 2,493자로 압축(등급표 제거·카드로 대체, 문단 압축, law.go.kr 짧은 조문 링크 `lsLinkCommonInfo.do?lsJoLnkSeq=1031639273` 교체) ② blog post2 표 누락 → 3열 비교표 추가(2,253→2,360자) ③ gq post2 공항 배경·blog post1 시장 배경 원거리 인물 있는 원본 3장 재생성(빈 배경) ④ 분량 2,000~2,500자·`습니다` 0회·금지어 0건·숨은 문자 0건 확인.
 
 ---
@@ -111,10 +112,23 @@
 
 - 발신 `mama2624@gmail.com`("박지연") → `mama2624@nate.com`, 각 `mail/mail_body.txt`·`mail/mail_sent.txt`, gog `drafts create → get → send`, 세 통 모두 `labelIds: ["SENT"]` 확인(2027-01-01 08:1x~08:2x KST).
 
-## 5. 후속 작업(티스토리 임시저장)에 넘기는 것
+## 5. 티스토리 임시저장 (후속 작업 `handoffs/💾-2027-01-03-티스토리-5편-임시저장-마무리`) — ✅ 완료 2027-01-01 11:16~11:29 KST
 
-- 브라우저 미사용 지침에 따라 **티스토리 임시저장은 하지 않음**. 후속 작업에서 Drive `tmp-0103-tistory-transfer`의 txt 5개를 그대로 붙여넣으면 됨(제목·태그·카테고리는 각 `post*/content.py`의 `META`·`TAGS` 값, 가이드 `*-copy-guide.html`에 편별 순서·태그·이미지 포함).
-- `scheduled-actions/📧-insurewise-보험-5편-메일-발송/notes.md`는 수정하지 않음(메인에서 완료 보고 후 갱신).
+- 카카오 간편로그인 세션으로 `in-gold-queen.tistory.com`·`gold-queen.tistory.com`·`blog-gold-queen.tistory.com`의 `/manage/newpost`에서 5편 **임시저장만** 수행(공개 발행·예약·완료 버튼 누르지 않음, 기존 임시저장글 수정 없음).
+- **임시저장 개수 전→후**: `in` **13개 → 14개**(+1) · `gq` **21개 → 23개**(+2) · `blog` **0개 → 2개**(+2).
+
+| 블로그 | 편 | 저장 시각(KST) | 카테고리 | 제목 | 태그 5개 | CodeMirror 값(길이 / JS 해시) |
+|---|---|---|---|---|---|---:|
+| `in` (InsureWise) | post1 | 11:16 | 보험 | 산재 상병보상연금 1급 329일분, 요양 2년 넘으면 휴업급여 대신 받아요 | 산재상병보상연금·상병보상연금·중증요양상태등급·산재휴업급여·산재보상연금 | 11,151자 / 1927748897 |
+| `gq` (골드퀸연) | post1 | 11:20 | 경제 | 임금체불 지연이자 연 20%, 퇴직금 1,000만 원 30일 늦으면 164,383원 | 임금체불지연이자·퇴직금지연이자·지연이자20%·금품청산14일·근로기준법제37조 | 11,435자 / 1991133333 |
+| `gq` (골드퀸연) | post2 | 11:22 | 생활정보 | 해외여행 면세 한도 800달러, 주류 2L·담배 1보루 넘으면 자진신고 30% 감면 | 해외여행면세한도·면세한도800달러·면세점구매한도·주류면세2L·자진신고30%감면 | 13,422자 / -557911066 |
+| `blog` (긍정뿜뿜) | post1 | 11:26 | 건강 | 식이섬유 하루 권장량 남 30g·여 20g, 50세 넘으면 여성은 25g으로 늘어요 | 식이섬유권장량·식이섬유하루·2025한국인영양소섭취기준·식이섬유급원식품·수용성불용성식이섬유 | 11,239자 / 1046659452 |
+| `blog` (긍정뿜뿜) | post2 | 11:29 | 건강 | 카페인 하루 400mg, 청소년 60kg이면 150mg·임산부 300mg까지 | 카페인하루권고량·카페인400mg·고카페인함유·청소년카페인·임산부카페인 | 10,490자 / -1154485059 |
+
+- 붙여넣기: Drive 임시 txt 5개 Ctrl+A·Ctrl+C → HTML(CodeMirror) Ctrl+V → 앞 4줄·끝 `파일명 표시 중입니다.` 1줄 제거 → 5편 모두 CodeMirror 값 길이·JS 해시가 로컬 `post_tistory_1line.html`과 완전 일치(1줄). `기본모드` 복귀 후 사진 8·7·7·7·7장, 표, FAQ, 면책·출처, JSON-LD 렌더 정상 확인 후 `임시저장` 클릭. 새 글 작성 시 뜬 "이어서 작성하시겠습니까?" 대화상자는 전부 **취소**.
+- 임시저장 목록 스크린샷(실제 저장 완료): `work/in-insurance-1-2027-01-03/screenshots/tistory-in-draft-list-2027-01-03.png`(1920×945, 14개, 최상단 `14분전` 산재 상병보상연금) · `work/gq-finance-2-2027-01-03/screenshots/tistory-gq-draft-list-2027-01-03.png`(1920×945, 23개, 최상단 `7분전` 해외여행 면세 한도·`10분전` 임금체불 지연이자) · `work/blog-health-2-2027-01-03/screenshots/tistory-blog-draft-list-2027-01-03.png`(1920×945, 2개, 최상단 `방금` 카페인·`2분전` 식이섬유).
+- Drive 임시 폴더 `tmp-0103-tistory-transfer`(`1CY59p5Dw3HcfmqZcErd6k3sXvrFkmFrB`)와 txt 5개(`1odxxqc3QSqgrnKIAnUCNgakReFx3-Zss`·`19zLhJ0yGUQ1mLw60dT2moJ8mCmdSBOaA`·`1Mz6SwKIUeRPjSb9lblZ5rKPQxroe_JD6`·`1bD6ycBPPaEK4P1_E5vniXBbUgSdiIIHq`·`1yYGFuTYbQtrzddaUMJoMQ2b70hWOEfah`) **휴지통 처리 완료**(mama2624@gmail.com, 각 `trashed:true` 확인). 이미지 폴더 `티스토리-2027-01-03-in1`·`gq2`·`blog2` 3개는 **그대로 유지**.
+- `scheduled-actions/📧-insurewise-보험-5편-메일-발송/notes.md`는 수정하지 않음(메인에서 완료 보고 후 갱신). `browser_close` 완료.
 - 산출물: `work/in-insurance-1-2027-01-03/`, `work/gq-finance-2-2027-01-03/`, `work/blog-health-2-2027-01-03/` 각각 `post*/`(post_tistory.html·post_tistory_1line.html·preview.html·content.py·meta.json·images/)·`*-copy-guide.html`·`*-images-2027-01-03.zip`·`gate_check.txt`·`http_check.txt`·`drive-map.tsv`·`screenshots/`·`mail/`·`QA.md`.
 
-— 토리 (@toli56), 2027-01-01 08:3x KST
+— 토리 (@toli56), 2027-01-01 11:3x KST
