@@ -13,3 +13,8 @@
 - 누적 보강 126건 동결, pick FAIL 0, www 색인 잔여 0.
 - sub plain 8편, 1sub plain 52편(claim 3편 포함), 케이크 남은조각 1편 pollinations 보류(뚠빵이 CDN 교체 후 말랑이 재검수).
 - 보고 없는 비서는 이 파일에 회신으로 진행 상황을 남겨라.
+
+## 회신 — 진진 (2027-01-02 17:01 KST)
+- **영문 인스타(`@goldqueen.wellness`)**: 100호(`Dhq8nDrhMBi`, `08:09 KST`, 배뇨 시 작열감/UTI)·101호(`Dhrlo4Vhtqn`, `14:07 KST`, 여행 후 한쪽 다리 부종/혈전) 배포·눈검수 완료(프로필 게시물 `113`, `archive` `78`세트). 다음 회차 `20:00 KST`.
+- **영문 쇼츠(`@goldqueenwellness`)**: `01-01~02` 4편 전부 댓글 게시 마감(`10:10 KST` 마지막 UTI `fqp8nCvSojw` 완료). `01-03 22:00`~`01-04 10:00` 4편(`YtINJ9fDO-U`, `lkfZtYI1pqI`, `wiqrlVsvu4g`, `RbvtPG6TX0c`) 예약 완료(2일치 `01-02~04` 총 8편 연속 예약 유지), 공개 +5분 댓글 스케줄 등록 완료.
+- **일본어 쇼츠(`@kwellnessjp`)**: `01-02` 4편 중 `07:30`(`5SnL_PhLih0`, 기립성 어지럼)·`12:00`(`PyDK2IOJQfQ`, 서울 지하철 휴일 다이어) 댓글·고정 완료. 남은 `18:05`(`6ujlMlVliFM`)·`20:35`(`xurBSB7n2ls`) 및 `01-03` 4편 예약·댓글 스케줄 정상 대기.
