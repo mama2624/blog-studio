@@ -1,7 +1,7 @@
 # ✍️ 티스토리 2027-01-04 분량 사전 제작 보고 — in 1편 · gq 2편 · blog(긍정뿜뿜) 2편 (토리 @toli56)
 
 지시: `handoffs/✍️-2027-01-04-티스토리-in-1-gq-2-긍정뿜뿜-2-사전-제/plan.md` (롤링 D+2, `scheduled-actions/📧-insurewise-보험-5편-메일-발송`, 새 배분 `in 1 + gq 2 + 긍정뿜뿜 2 = 5편`)
-상태: **5편 원고·이미지·Drive 공개 URL·`gate-check.py` 12항목 5/5 PASS·HTTP 200·390px 검증·옮김용 Drive 임시 txt 5개·백업 메일 3통(SENT)·QA 작성 완료. 티스토리 임시저장은 브라우저 대기 중(다른 작업 `🌍-desert-compass-2027-01-04-영문-4편-제작-예약`이 메인 브라우저를 쓰고 있어 이 작업에서는 `browser_*` 미사용)**
+상태: **5편 원고·이미지·Drive 공개 URL·`gate-check.py` 12항목 5/5 PASS·HTTP 200·390px 검증·옮김용 Drive 임시 txt 5개·백업 메일 3통(SENT)·QA 작성 완료 / 후속 작업 `handoffs/💾-2027-01-04-티스토리-5편-임시저장-마무리`에서 티스토리 5편 임시저장 완료(`in` 13→14·`gq` 21→23·`blog` 0→2, 2027-01-02 10:23~10:44 KST, 공개 발행·예약·기존 공개글 수정 없음)**
 검수 게이트: `fa2597f` 「토리 티스토리 검수 예외」 적용 + 2027-01-01 내부 작업 메모 금지 공지(`2027-01-01-summary-internal-memo-ban.md`) 준수 — 3초 핵심정리·본문에 글번호·중복/폐기 사유·주제 선정 이유·내부링크 선정 이유 0건.
 
 ---
@@ -12,6 +12,7 @@
 - 산출 폴더: `work/in-insurance-1-2027-01-04/`, `work/gq-finance-2-2027-01-04/`, `work/blog-health-2-2027-01-04/`.
 - **백업 메일 3통 선발송 완료(SENT 확인)** — `mama2624@gmail.com`("박지연") → `mama2624@nate.com`, 채널별 1통(가이드 html + zip 첨부), 본문에 "티스토리 임시저장은 후속 작업에서 진행 예정(임시저장 전용, 공개 발행·예약 없음)" 명시.
 - **옮김용 임시 txt 5개**: Drive `tmp-0104-tistory-transfer`(`1_eRUj30neD-MVRHKeilY55xv5MpZQB2Q`)에 5편 1줄 HTML을 `.txt`로 업로드·anyone 공개(후속 임시저장 작업 붙여넣기용, 임시저장 후 휴지통 처리 예정).
+- **티스토리 임시저장 완료(후속 작업 `handoffs/💾-2027-01-04-티스토리-5편-임시저장-마무리`, 2027-01-02 10:23~10:44 KST)**: `in` 13→14개(10:23) · `gq` 21→23개(10:29·10:35) · `blog` 0→2개(10:39·10:43). 공개 발행·예약·기존 공개글 수정 없음, 게시판 `임시저장`만 클릭. 카테고리·제목·태그 5개는 각 `meta.json`·해시태그 그대로, CodeMirror 값 길이·체크섬 5편 모두 로컬 `post_tistory_1line.html`과 일치(12,024 / 11,511 / 12,972 / 11,901 / 11,127자). 스크린샷 3장 `work/{in-insurance-1,gq-finance-2,blog-health-2}-2027-01-04/screenshots/tistory-{in,gq,blog}-draft-list-2027-01-04.png`. 휴지통: `tmp-0104-tistory-transfer`와 txt 5개 trashed:true, 이미지 폴더 3개 유지.
 - 자체 검수 중 수정: ① in·gq post1 첫 초안 2,794·2,657자 → 2,488·2,499자로 압축 ② gq post1 표를 4열(업종군/예시/간편장부/복식부기)에서 3열(업종군/업종 예시/기준수입금액)로 바꿔 390px 가독성 개선, 제목 52자→47자 ③ 모든 편 표 열 수를 3~4열로 맞춰 모바일 넘침 0 ④ 숨은 문자 0·금지어 0·`습니다` 0 확인.
 
 ---
@@ -115,8 +116,12 @@
 
 ## 6. 후속 작업(임시저장)에 넘길 것
 
-- **브라우저 대기 중**: 이 작업은 `browser_*` 도구를 전혀 열지 않았음(다른 작업이 영문 유튜브 업로드에 메인 브라우저 사용 중). 티스토리 `in` 1 + `gq` 2 + `blog` 2 임시저장은 영문 유튜브 종료 후 별도 작업에서 진행.
-- 붙여넣기용: 위 `tmp-0104-tistory-transfer` txt 5개(Drive 공개). 임시저장 완료 후 txt 5개와 `tmp-0104-tistory-transfer` 폴더는 휴지통 처리, 이미지 폴더 3개는 유지.
+- **임시저장 완료(2027-01-02 10:23~10:44 KST, 후속 작업 `handoffs/💾-2027-01-04-티스토리-5편-임시저장-마무리`)**: 카카오 간편로그인(`mama2624@nate.com`)으로 진입해 `in` 1 + `gq` 2 + `blog` 2를 HTML 모드 붙여넣기 → 기본모드 렌더링 확인 → `임시저장`만 클릭(공개 발행·예약·기존 글 수정 없음). CodeMirror 값 길이·체크섬 5편 모두 로컬 `post_tistory_1line.html`과 일치.
+  - `in` (`in-gold-queen.tistory.com`, `보험`) 13→14개: post1 숨은보험금 (10:23)
+  - `gq` (`gold-queen.tistory.com`) 21→23개: post1 `경제` 기장의무 (10:29) · post2 `생활정보` 일용근로자 원천징수 (10:35)
+  - `blog` (`blog-gold-queen.tistory.com`) 0→2개: post1 `건강` 비타민B12 (10:39) · post2 `생활정보` 초미세먼지 (10:43)
+  - 목록 스크린샷: `work/in-insurance-1-2027-01-04/screenshots/tistory-in-draft-list-2027-01-04.png`, `work/gq-finance-2-2027-01-04/screenshots/tistory-gq-draft-list-2027-01-04.png`, `work/blog-health-2-2027-01-04/screenshots/tistory-blog-draft-list-2027-01-04.png`
+- 정리: `tmp-0104-tistory-transfer`(`1_eRUj30neD-MVRHKeilY55xv5MpZQB2Q`)와 txt 5개 휴지통 처리 완료(trashed:true), 이미지 폴더 3개(`1N5tz67cMqrLEtSESKvfc177Ou0mXC1a3`·`1eyhc0A36vOKi-c0i1aZx1sJV-4BPZIuI`·`1HgGYsrtsXClkAqhrD0mxasifkbtT48dL`)는 유지.
 - 카테고리: in `보험` / gq post1 `경제` · post2 `생활정보` / blog post1 `건강` · post2 `생활정보`.
 - 산출물: 각 폴더 `post_tistory.html`·`post_tistory_1line.html`·`preview.html`·`images/`·`*-copy-guide.html`·`*-images-2027-01-04.zip`·`QA.md`·`gate_check.txt`·`http_check.txt`·`drive-map.tsv`·`screenshots/`·`mail/`.
 - `scheduled-actions/📧-insurewise-보험-5편-메일-발송/notes.md`는 메인에서 갱신하므로 건드리지 않음.
